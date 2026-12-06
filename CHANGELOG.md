@@ -3,6 +3,31 @@
 Each release is on the [Releases](https://github.com/chefranov/mhi2-au37x-carplay/releases)
 page, with a ready-made SD card archive.
 
+## v1.1.14 — 2026-12-06
+
+**Fixes**
+
+- **Fault 01556 / B200087 "software incompatible" in the MMI (address 5F).** The
+  fault text names `IplMmx2`, and it comes back right after every clear. The cluster
+  map opened the `/mnt/app` partition for writing as the CarPlay session started.
+  When the phone connected straight after power-on, that collided with the head
+  unit's own software check: the check could not read the partition, took its
+  version as 0 and stored the fault. Nothing is opened for writing at start-up any
+  more. The steering-wheel switch for the cluster map opens the partition only when
+  you press it. **After updating, clear the fault once in address 5F.** It should
+  not come back.
+- **The OK button on the steering wheel answers a CarPlay call on the first press.**
+  Commands to the iPhone could wait for the phone's next message, and a ringing
+  iPhone sends few. They now go out at once, from a sender of their own. The same
+  change fixes CarPlay hanging after several replugs (#79).
+
+**New**
+
+- **A second call during a CarPlay call can be taken from the cluster:** hold the
+  current call and answer, or end it and answer. Switching between two calls is
+  offered too. This could not be tried with a real second call yet; please report
+  in an issue if it misbehaves.
+
 ## v1.1.13 — 2026-11-16
 
 A robustness release: no new features. The fixes below come from a review of the

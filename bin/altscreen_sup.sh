@@ -23,10 +23,11 @@ if [ -f "$LOCK" ]; then
 fi
 echo $$ > "$LOCK"
 
-# /mnt/app is read-only after every boot, and then the steering-wheel on/off
-# choice cannot be saved.  Open it for the session; mount -uw on an already
-# writable mount is harmless.
-mount -uw /mnt/app 2>/dev/null
+# Never mount -uw /mnt/app here.  This starts with the iAP2 session, which at
+# power-on is the same seconds swdlclient checks the partitions: with /mnt/app
+# writable it reads the app version as 0 and the unit stores DTC 01556 /
+# B200087 "software incompatible" (car 06.12.2026).  The steering-wheel
+# switch remounts it itself, at the key press (ScreenModule.togglePhoneMap).
 
 quick=0
 while [ -f "$MARKER" ]; do
