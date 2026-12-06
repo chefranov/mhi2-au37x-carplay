@@ -3,6 +3,28 @@
 Each release is on the [Releases](https://github.com/chefranov/mhi2-au37x-carplay/releases)
 page, with a ready-made SD card archive.
 
+## v1.1.15 — 2026-12-06
+
+**New**
+
+- **Head-up display.** While the CarPlay maneuver tile is on the cluster, the head-up
+  display used to show the turn arrow for about three seconds and then drop it. A new
+  installer option keeps it: an empty `HUD` file on the card, or `HUD=1 sh install.sh`.
+  It stays set across later installs; `NO_HUD` or `HUD=0` switches it off. Without it
+  nothing changes. If the cluster then shows a second arrow over the CarPlay one, switch
+  it off and tell us in #85. (#85, found and fixed by top11r)
+
+**Fixes**
+
+- **The approach bar empties after a turn.** On a long stretch after a turn, the bar on
+  the maneuver tile could stay full until the next maneuver came close. The update that
+  moves on to the next maneuver often carries no distance yet, and the passed turn's last
+  few metres were taken for the new one. Not yet confirmed on our car. (#84, found and
+  fixed by top11r)
+- **Cover art keeps updating after the head unit restarts its phone service.** The new
+  cluster media screen got no covers, because they kept going to the old one. (#88, found
+  and fixed by emotional-lau)
+
 ## v1.1.14 — 2026-12-06
 
 **Fixes**
