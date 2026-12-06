@@ -26,8 +26,10 @@
 # know and you are sure they are harmless, an empty IGNORE_CONFLICTS file lets
 # it go on.  There is no way to pass an environment variable through the
 # M.I.B. menu, and the files combine.
-# SPORT, ETA_DEFAULT and MAP_ONLY stay as they were set until told otherwise:
-# an empty NO_SPORT, NO_ETA_DEFAULT or NO_MAP_ONLY file switches one back off.
+# An empty HUD file keeps the maneuver arrows on a head-up display.
+# SPORT, ETA_DEFAULT, MAP_ONLY and HUD stay as they were set until told
+# otherwise: an empty NO_SPORT, NO_ETA_DEFAULT, NO_MAP_ONLY or NO_HUD file
+# switches one back off.
 
 set -u
 
@@ -110,6 +112,14 @@ else
         echo "NO_MAP_ONLY marker present - route guidance in the cluster again"
         M=0
     fi
+    H=
+    if [ -f "$PAYLOAD/HUD" ]; then
+        echo "HUD marker present - maneuver arrows kept for the head-up display"
+        H=1
+    elif [ -f "$PAYLOAD/NO_HUD" ]; then
+        echo "NO_HUD marker present - no head-up display setting"
+        H=0
+    fi
     W=0
     if [ -f "$PAYLOAD/WIRELESS_MAP" ]; then
         echo "WIRELESS_MAP marker present - offering the cluster map to wireless adapters"
@@ -125,7 +135,7 @@ else
         echo "IGNORE_CONFLICTS marker present - unknown jars will not stop the install"
         I=1
     fi
-    SRC_DIR="$PAYLOAD" RGI=$R SPORT=$S ETA_DEFAULT=$E MAP_ONLY=$M ALTSCREEN=$A WIRELESS_MAP=$W PDC=$P IGNORE_CONFLICTS=$I \
+    SRC_DIR="$PAYLOAD" RGI=$R SPORT=$S ETA_DEFAULT=$E MAP_ONLY=$M HUD=$H ALTSCREEN=$A WIRELESS_MAP=$W PDC=$P IGNORE_CONFLICTS=$I \
         sh "$PAYLOAD/install.sh"
     RC=$?
     RUN_LOG=/tmp/carplay_install.log

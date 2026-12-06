@@ -101,6 +101,11 @@ ETA_DEFAULT=${ETA_DEFAULT:-}
 # (#22, #38).  Unset leaves what is there, as with SPORT.
 MAP_ONLY=${MAP_ONLY:-}
 
+# A head-up display (1): keep the real maneuver symbol on BAP while the
+# cluster tile is ours - the HUD draws its arrow from it and drops it
+# otherwise (#85).  Unset leaves what is there, as with SPORT.
+HUD=${HUD:-}
+
 # No `dirname` either - see the note in custom.sh.  ${0%/*} strips the last
 # /component, but leaves $0 untouched when it has no slash at all, so the
 # no-slash case has to pick "." explicitly.
@@ -738,6 +743,16 @@ SUP
         say "ok: route guidance in the cluster"
     elif [ -f /mnt/app/rgd_map_only ]; then
         say "keeping the cluster map without route guidance (/mnt/app/rgd_map_only is present)"
+    fi
+
+    if [ "$HUD" = "1" ]; then
+        touch /mnt/app/rgd_keep_bap_symbol || die "could not create /mnt/app/rgd_keep_bap_symbol"
+        say "ok: maneuver arrows kept for the head-up display (/mnt/app/rgd_keep_bap_symbol)"
+    elif [ "$HUD" = "0" ]; then
+        rm -f /mnt/app/rgd_keep_bap_symbol
+        say "ok: no head-up display setting"
+    elif [ -f /mnt/app/rgd_keep_bap_symbol ]; then
+        say "keeping the maneuver arrows for the head-up display (/mnt/app/rgd_keep_bap_symbol is present)"
     fi
 
     # The shim.  mm-ipod is started by usblauncher out of a config on flash,
