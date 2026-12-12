@@ -167,7 +167,8 @@ rm -f /mnt/app/rgd_disable /mnt/app/rgd_cluster_ctx /mnt/app/rgd_rgtype \
 
 # The CarPlay map in the cluster: its renderer, supervisor, shaders, its on
 # switch and the steering-wheel choice.
-for f in "$LIB_DIR/altscreen_render" "$LIB_DIR/altscreen_sup.sh"; do
+for f in "$LIB_DIR/altscreen_render" "$LIB_DIR/altscreen_sup.sh" \
+         "$LIB_DIR/cursor_render" "$LIB_DIR/cursor_sup.sh" "$JARS_DIR/cursor_hook.jar"; do
     [ -f "$f" ] && { rm -f "$f" && say "removed: $f" || say "!! could not remove $f"; }
 done
 if [ -d "$LIB_DIR/altscreen_shaders" ]; then
@@ -176,7 +177,7 @@ if [ -d "$LIB_DIR/altscreen_shaders" ]; then
     say "removed: $LIB_DIR/altscreen_shaders"
 fi
 rm -f /mnt/app/altscreen_inject /mnt/app/altscreen_force /mnt/app/altscreen_cluster_off \
-      /mnt/app/altscreen_no_cluster_night \
+      /mnt/app/altscreen_no_cluster_night /mnt/app/carplay_cursor \
       /mnt/app/altscreen_render.log /mnt/app/altscreen_probe.log \
       /mnt/app/altscreen_sw /mnt/app/altscreen_url /mnt/app/altscreen_toggle_key 2>/dev/null
 

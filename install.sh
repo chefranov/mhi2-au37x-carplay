@@ -286,6 +286,19 @@ if [ "$PDC" = "1" ] && [ ! -f "$BIN_DIR/pdc_hook.jar" ]; then
     die "missing payload file: $BIN_DIR/pdc_hook.jar (or set PDC=0)"
 fi
 
+# The touchpad cursor on the CarPlay screen. Installed switched off; the
+# CarPlay settings screen turns it on. Its overlay of the phone-service proxy
+# is checked on P5089 only (on CN builds the class differs).
+CURSOR=0
+case "$TRAIN" in
+    MHI2_ER_AU37[xX]_P5089*)
+        CURSOR=1
+        for f in cursor_render cursor_sup.sh cursor_hook.jar; do
+            [ -f "$BIN_DIR/$f" ] || die "missing payload file: $BIN_DIR/$f"
+        done ;;
+    *) say "touchpad cursor: not checked on this firmware - left out" ;;
+esac
+
 if [ ! -f /mnt/app/armle/usr/lib/libiap2client.so.1 ]; then
     say "!! WARNING: libiap2client.so.1 not found."
     say "!! Cover art needs the HARMAN iAP2 stack. The DPAD patch is unaffected."
@@ -395,7 +408,7 @@ for j in "$JARS_DIR"/*.jar "$JARS_DIR"/*.zip; do
         lang_data.zip|locale.zip|xEventRecorder.jar|xEventRecorderEvo.jar|\
         xTcpKeyPanel.jar|xTcpLog.jar)
             ;;  # stock
-        dpad_hook.jar|coverart_hook.jar|rgd_hook.jar|pdc_hook.jar|vehdata_hook.jar)
+        dpad_hook.jar|coverart_hook.jar|rgd_hook.jar|pdc_hook.jar|vehdata_hook.jar|cursor_hook.jar)
             ;;  # this project
         NavActiveIgnore.jar|navignore_audi.jar|navignore_vw.jar)
             NAVIGNORE="$NAVIGNORE $n" ;;
@@ -541,6 +554,17 @@ else
             || say "!! could not remove $JARS_DIR/pdc_hook.jar"
     fi
     rm -f "$PDC_BG_DIR/2199999.png" 2>/dev/null
+fi
+if [ "$CURSOR" = "1" ]; then
+    put_file "$BIN_DIR/cursor_hook.jar" "$JARS_DIR/cursor_hook.jar" 755 || die "copy cursor_hook.jar failed"
+    put_file "$BIN_DIR/cursor_render" "$LIB_DIR/cursor_render" 755 || die "copy cursor_render failed"
+    put_file "$BIN_DIR/cursor_sup.sh" "$LIB_DIR/cursor_sup.sh" 755 || die "copy cursor_sup.sh failed"
+    say "ok: touchpad cursor (switch it on in the CarPlay settings)"
+else
+    for f in "$JARS_DIR/cursor_hook.jar" "$LIB_DIR/cursor_render" "$LIB_DIR/cursor_sup.sh"; do
+        [ -f "$f" ] && { rm -f "$f" && say "removed: $f" || say "!! could not remove $f"; }
+    done
+    rm -f /mnt/app/carplay_cursor 2>/dev/null
 fi
 say "ok: $SO_DEST"
 
@@ -694,6 +718,8 @@ echo $$ > "$LOCK"
 # The CarPlay map in the cluster rides the same start: its own script decides
 # whether to run (it is installed and switched on) and keeps itself single.
 [ -x /mnt/app/eso/hmi/lib/altscreen_sup.sh ] && /mnt/app/eso/hmi/lib/altscreen_sup.sh &
+# The touchpad cursor likewise, when it is installed and switched on.
+[ -x /mnt/app/eso/hmi/lib/cursor_sup.sh ] && /mnt/app/eso/hmi/lib/cursor_sup.sh &
 
 while [ ! -f /mnt/app/rgd_disable ]; do
     "$BIN" >> "$LOG" 2>&1

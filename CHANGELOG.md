@@ -14,6 +14,11 @@ page, with a ready-made SD card archive.
   adapters. The two map rows appear only when the map was installed (`ALTSCREEN`). The
   same screen has an *About the patch* block with the installed version. Most options
   apply after the iPhone reconnects; the screen says so for each.
+- **Touchpad cursor** (A3 on P5089). A pointer on the CarPlay screen, moved with the
+  MMI touchpad: slide a finger to move it, press the control knob to tap under it
+  (hold to drag). Turning the knob or pressing any key hides it. It is installed
+  switched off: tick *Touchpad cursor* in the CarPlay settings, then restart the MMI
+  and reconnect the iPhone.
 
 **Fixes**
 
