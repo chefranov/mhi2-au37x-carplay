@@ -105,13 +105,12 @@ Running the installer again upgrades in place.
 | offer the cluster map to a wireless adapter that does not ask for it | `WIRELESS_MAP=1 sh install.sh` | `WIRELESS_MAP` |
 | start the line under the maneuver on the arrival time | `ETA_DEFAULT=1 sh install.sh` | `ETA_DEFAULT` |
 | the cluster map without route guidance (no maneuver tile) | `MAP_ONLY=1 sh install.sh` | `MAP_ONLY` |
-| keep the maneuver arrow on a head-up display | `HUD=1 sh install.sh` | `HUD` |
 | install the parking popup beside CarPlay (P5089 and Q2 P5088 only; off by default) | `PDC=1 sh install.sh` | `PDC` |
 | let unknown jars through | `IGNORE_CONFLICTS=1 sh install.sh` | `IGNORE_CONFLICTS` |
 
-`SPORT`, `ETA_DEFAULT`, `MAP_ONLY` and `HUD` stay set across later installs. To switch one
-back off: `SPORT=0`, `ETA_DEFAULT=0`, `MAP_ONLY=0` or `HUD=0` by cable, or an empty
-`NO_SPORT`, `NO_ETA_DEFAULT`, `NO_MAP_ONLY` or `NO_HUD` file on the card.
+`SPORT`, `ETA_DEFAULT` and `MAP_ONLY` stay set across later installs. To switch one
+back off: `SPORT=0`, `ETA_DEFAULT=0` or `MAP_ONLY=0` by cable, or an empty
+`NO_SPORT`, `NO_ETA_DEFAULT` or `NO_MAP_ONLY` file on the card.
 
 Step by step, and what gets changed on the unit:
 **[Installation](https://github.com/chefranov/mhi2-au37x-carplay/wiki/Installation)**.

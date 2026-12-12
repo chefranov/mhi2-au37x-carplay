@@ -3,6 +3,15 @@
 Each release is on the [Releases](https://github.com/chefranov/mhi2-au37x-carplay/releases)
 page, with a ready-made SD card archive.
 
+## Unreleased
+
+**Changes**
+
+- **Head-up display.** The maneuver arrow now reaches a head-up display without any
+  option: the `HUD` installer option is gone, and an old `HUD` or `NO_HUD` file on the
+  card is ignored. On the car the cluster no longer draws a second arrow over the
+  CarPlay one. (#85)
+
 ## v1.1.15 — 2026-12-06
 
 **New**
