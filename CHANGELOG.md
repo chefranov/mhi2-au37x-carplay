@@ -3,7 +3,28 @@
 Each release is on the [Releases](https://github.com/chefranov/mhi2-au37x-carplay/releases)
 page, with a ready-made SD card archive.
 
-## Unreleased
+## v1.1.16 — 2026-12-12
+
+**New**
+
+- **CarPlay settings in the MMI.** *Connection manager → Options → CarPlay settings*
+  replaces the stock *About CarPlay* entry. It lists the patch's options as tick boxes,
+  in the language the MMI is set to: maneuvers in the cluster, the CarPlay map in the
+  cluster, arrival time first, CarPlay calls in the cluster, and the map for wireless
+  adapters. The two map rows appear only when the map was installed (`ALTSCREEN`). The
+  same screen has an *About the patch* block with the installed version. Most options
+  apply after the iPhone reconnects; the screen says so for each.
+
+**Fixes**
+
+- **The phone key on the steering wheel acts once.** On some cars one press of the
+  phone key reached a CarPlay call twice, so pressing it to answer an incoming call
+  could reject the call instead. Now one press acts once. (#24)
+- **Off the road, no empty tile.** When a route starts while the car is off the mapped
+  road, the cluster no longer shows an empty maneuver tile for about 20 seconds. The
+  tile opens with the first maneuver it can draw.
+- **Contact names with emoji** reach the cluster: the emoji are taken out of the name.
+- **U-turn lane arrows** are wider, with a longer leg. (#24)
 
 **Changes**
 
