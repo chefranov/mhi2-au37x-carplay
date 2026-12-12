@@ -7,8 +7,8 @@ page, with a ready-made SD card archive.
 
 **New**
 
-- **CarPlay settings in the MMI.** *Connection manager → Options → CarPlay settings*
-  replaces the stock *About CarPlay* entry. It lists the patch's options as tick boxes,
+- **CarPlay settings in the MMI.** A new entry, *Connection manager → Options → CarPlay
+  settings*, just above the stock *About CarPlay*, which stays as it was. It lists the patch's options as tick boxes,
   in the language the MMI is set to: maneuvers in the cluster, the CarPlay map in the
   cluster, arrival time first, CarPlay calls in the cluster, and the map for wireless
   adapters. The two map rows appear only when the map was installed (`ALTSCREEN`). The
