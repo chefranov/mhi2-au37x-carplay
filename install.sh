@@ -898,6 +898,19 @@ if [ -d "$FRAMES_DIR" ]; then
     fi
 fi
 
+# The release, for the "About" block of the CarPlay settings screen.  Without
+# a VERSION file (a run from a git checkout) an older number is taken away
+# rather than left to name the wrong release.
+if [ -n "${VERSION:-}" ]; then
+    if echo "$VERSION" > /mnt/app/carplay_version; then
+        say "ok: release $VERSION noted in /mnt/app/carplay_version"
+    else
+        say "!! could not write /mnt/app/carplay_version (the settings screen shows no version)"
+    fi
+else
+    rm -f /mnt/app/carplay_version 2>/dev/null
+fi
+
 # Files earlier releases read or wrote and this one does not.
 rm -f /mnt/app/carplay_verbose /mnt/app/carplay_log_persist \
       /mnt/app/rgd_hook.log /mnt/app/rgd_hook.log.prev /mnt/app/rgd_render.log 2>/dev/null
