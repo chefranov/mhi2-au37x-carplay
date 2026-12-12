@@ -27,7 +27,10 @@ jobs:
           mkdir -p stage/mod/carplay dist
           cp custom.sh command.sh stage/mod/
           cp -r install.sh uninstall.sh bin stage/mod/carplay/
-          echo "$VER" > stage/mod/carplay/VERSION
+          # The release date goes with the tag: the installer copies this
+          # line to /mnt/app/carplay_version, and the CarPlay settings
+          # screen shows it under "About".
+          echo "$VER ($(date -u +%d.%m.%Y))" > stage/mod/carplay/VERSION
           (cd stage && zip -q -r -X ../dist/mhi2-au37x-carplay-$VER-sd.zip mod)
           # The same card with the UNINSTALL marker: running the script removes
           # everything instead of installing.
