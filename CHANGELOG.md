@@ -3,6 +3,15 @@
 Each release is on the [Releases](https://github.com/chefranov/mhi2-au37x-carplay/releases)
 page, with a ready-made SD card archive.
 
+## v1.1.17 — 2026-12-13
+
+**Fixes**
+
+- **CarPlay settings in Chinese and Japanese.** The settings screen was shown in English
+  when the MMI was set to Chinese or Japanese. It now follows the MMI language: simplified
+  Chinese, traditional Chinese (MMI set to Taiwan or Hong Kong Chinese) and Japanese.
+  Only `rgd_hook.jar` changed.
+
 ## v1.1.16 — 2026-12-12
 
 **New**
