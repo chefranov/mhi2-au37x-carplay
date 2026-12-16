@@ -288,16 +288,21 @@ fi
 
 # The touchpad cursor on the CarPlay screen. Installed switched off; the
 # CarPlay settings screen turns it on. Its overlay of the phone-service proxy
-# is checked on P5089 only (on CN builds the class differs).
+# has to match the stock class: CN builds name the superclass differently and
+# get a jar of their own. Only builds whose classes were compared are listed.
 CURSOR=0
+CURSOR_JAR=cursor_hook.jar
 case "$TRAIN" in
-    MHI2_ER_AU37[xX]_P5089*)
-        CURSOR=1
-        for f in cursor_render cursor_sup.sh cursor_hook.jar; do
-            [ -f "$BIN_DIR/$f" ] || die "missing payload file: $BIN_DIR/$f"
-        done ;;
+    MHI2_ER_AU37[xX]_P5089*) CURSOR=1 ;;
+    MHI2_CN_AU37[xX]_P0817*|MHI2_CN_AU37[xX]_P0916*|MHI2_CN_AU37[xX]_P1003*)
+        CURSOR=1; CURSOR_JAR=cursor_hook_cn.jar ;;
     *) say "touchpad cursor: not checked on this firmware - left out" ;;
 esac
+if [ "$CURSOR" = "1" ]; then
+    for f in cursor_render cursor_sup.sh $CURSOR_JAR; do
+        [ -f "$BIN_DIR/$f" ] || die "missing payload file: $BIN_DIR/$f"
+    done
+fi
 
 if [ ! -f /mnt/app/armle/usr/lib/libiap2client.so.1 ]; then
     say "!! WARNING: libiap2client.so.1 not found."
@@ -556,7 +561,7 @@ else
     rm -f "$PDC_BG_DIR/2199999.png" 2>/dev/null
 fi
 if [ "$CURSOR" = "1" ]; then
-    put_file "$BIN_DIR/cursor_hook.jar" "$JARS_DIR/cursor_hook.jar" 755 || die "copy cursor_hook.jar failed"
+    put_file "$BIN_DIR/$CURSOR_JAR" "$JARS_DIR/cursor_hook.jar" 755 || die "copy $CURSOR_JAR failed"
     put_file "$BIN_DIR/cursor_render" "$LIB_DIR/cursor_render" 755 || die "copy cursor_render failed"
     put_file "$BIN_DIR/cursor_sup.sh" "$LIB_DIR/cursor_sup.sh" 755 || die "copy cursor_sup.sh failed"
     say "ok: touchpad cursor (switch it on in the CarPlay settings)"
