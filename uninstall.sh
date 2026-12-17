@@ -103,6 +103,52 @@ elif [ ! -f "$CFG.orig" ]; then
     say "no LD_PRELOAD in the config - nothing to undo"
 fi
 
+# ---------------------------------------------------------------- wireless CarPlay
+# Only ours: the same .carplay-stock names are used by another mod, and its
+# backups are its own business.  The programs go back first; with them stock,
+# nothing of the rest is started.
+put_back() {
+    cp "$1" "$2.new" && chmod 755 "$2.new" && mv "$2.new" "$2"
+}
+APPS=/mnt/app/eso/bin/apps
+WL_H=/mnt/app/root/hooks
+if [ -f /mnt/app/carplay_wireless ] || [ -f /mnt/app/carplay_wireless_off ]; then
+    say ""
+    say "--- wireless CarPlay ---"
+    for f in "$APPS/btstack" "$APPS/smartphone_integrator"; do
+        if [ -f "$f.carplay-stock" ]; then
+            put_back "$f.carplay-stock" "$f" && rm -f "$f.carplay-stock" \
+                && say "restored $f" || say "!! could not restore $f - copy $f.carplay-stock over it by hand"
+        fi
+    done
+    if [ -f "$WL_H/rc_local_manage.sh" ]; then
+        PATH=$PATH:/mnt/app/armle/usr/bin sh "$WL_H/rc_local_manage.sh" rollback \
+            /mnt/app/root/rc.local /mnt/system/etc/boot/boot.sh >> "$LOG" 2>&1 \
+            && say "restored /mnt/system/etc/boot/boot.sh" \
+            || say "!! could not restore boot.sh - see $LOG"
+    fi
+    for p in pf.conf pf.ecm0.conf pf.mlan0.conf pf.ppp0.conf; do
+        if [ -f "/mnt/system/etc/$p.carplay-stock" ]; then
+            cp -p "/mnt/system/etc/$p.carplay-stock" "/mnt/system/etc/$p" \
+                && rm -f "/mnt/system/etc/$p.carplay-stock" \
+                && say "restored /mnt/system/etc/$p" || say "!! could not restore /mnt/system/etc/$p"
+        fi
+    done
+    for n in dio_owner_exec mdns_probe rc_local_manage.sh wireless-daemon wireless_autoconf \
+             wireless_runtime wireless_si_runtime.sh conf/dio_manager.json; do
+        rm -f "$WL_H/$n"
+    done
+    rm -r "$WL_H/conf" 2>/dev/null
+    rm -f /mnt/app/root/si-wireless/smartphone_integrator /mnt/app/root/si-wireless/libsi_adapter.so \
+          /mnt/app/root/si-wireless/wifi_visible 2>/dev/null
+    rm -r /mnt/app/root/si-wireless 2>/dev/null
+    # Phones paired for wireless CarPlay: their keys go with it.
+    rm -r /mnt/persist/carplay/pairing 2>/dev/null
+    say "removed: wireless CarPlay"
+fi
+rm -f "$LIB_DIR/librgd_wireless.so" "$JARS_DIR/wireless_resume.jar" "$JARS_DIR/touchpad_widget.jar" \
+      /mnt/app/carplay_wireless /mnt/app/carplay_wireless_off /mnt/app/carplay_bt_keep 2>/dev/null
+
 # ---------------------------------------------------------------- files
 # ---------------------------------------------------------------- route guidance
 # The shim goes first, for the same reason the config did: if anything below

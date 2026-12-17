@@ -3,6 +3,31 @@
 Each release is on the [Releases](https://github.com/chefranov/mhi2-au37x-carplay/releases)
 page, with a ready-made SD card archive.
 
+## v1.2.0 — 2026-12-17
+
+**New**
+
+- **Wireless CarPlay** (beta, A3 on P5089). The iPhone connects over the MMI's own
+  Wi-Fi hotspot, with no cable and no adapter, after a Bluetooth pairing. The cluster
+  map, route guidance, cover art and track title, the phone tab and Siri work over it.
+  Opt-in: an empty `WIRELESS_CARPLAY` file on the card (`WIRELESS_CARPLAY=1` by cable);
+  `NO_WIRELESS_CARPLAY` removes it again. It patches the stock `btstack` and
+  `smartphone_integrator`, adds hotspot rules to the firewall profiles and a start line
+  to `boot.sh`, keeping every stock file as `*.carplay-stock`. See the README,
+  *Wireless CarPlay*.
+- **Two fingers on the touchpad** (A3 on P5089, with the touchpad cursor on): drag to
+  move the CarPlay map, pinch to zoom.
+- **Maneuver card position on the cluster map**: left, centre or right, in the CarPlay
+  settings.
+- **Touchpad cursor on CN P0817, P0916 and P1003**, with a jar of their own.
+
+**Changes**
+
+- **CarPlay settings** are grouped by topic, the card position is a drop-down, and the
+  screen is green like the other CarPlay screens.
+- **Siri on a short press** listens until you finish speaking; before, it could close
+  halfway through the question.
+
 ## v1.1.17 — 2026-12-13
 
 **Fixes**

@@ -18,7 +18,7 @@ jobs:
       - name: Check the scripts parse
         run: |
           set -eu
-          for f in install.sh uninstall.sh custom.sh command.sh bin/altscreen_sup.sh bin/cursor_sup.sh; do sh -n "$f"; done
+          for f in install.sh uninstall.sh custom.sh command.sh bin/altscreen_sup.sh bin/cursor_sup.sh bin/wireless/hooks/rc_local_manage.sh bin/wireless/hooks/wireless_si_runtime.sh; do sh -n "$f"; done
 
       - name: Build the SD card archives
         run: |

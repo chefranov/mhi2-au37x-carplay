@@ -304,6 +304,118 @@ if [ "$CURSOR" = "1" ]; then
     done
 fi
 
+# Two-finger drag and pinch on the touchpad: a patch of the stock touchpad
+# widget, compared against P5089 only.
+TOUCHPAD=0
+case "$TRAIN" in
+    MHI2_ER_AU37[xX]_P5089*) [ -f "$BIN_DIR/touchpad_widget.jar" ] && TOUCHPAD=1 ;;
+esac
+
+# fsize FILE - the size in bytes, or nothing.  No stat or wc on the unit.
+fsize() {
+    set -- $(ls -l "$1" 2>/dev/null)
+    echo "${5:-}"
+}
+
+# ---------------------------------------------------------------- wireless CarPlay
+# The phone connects over the unit's own Wi-Fi hotspot.  It replaces two stock
+# programs, btstack and smartphone_integrator, with patched copies; the release
+# carries only the patched byte ranges, applied here to the unit's own stock
+# files, and only to files of exactly the stock size of the one build they were
+# made from (P5089).  It also adds rules for the hotspot to the four firewall
+# profiles and one line to boot.sh, both on /mnt/system, each with a
+# .carplay-stock copy that uninstall puts back.
+#   WIRELESS_CARPLAY=1   install it          (an empty WIRELESS_CARPLAY file)
+#   WIRELESS_CARPLAY=0   remove it           (an empty NO_WIRELESS_CARPLAY file)
+#   unset                refresh it if it is there, otherwise leave it out
+WIRELESS_CARPLAY=${WIRELESS_CARPLAY:-}
+APPS=/mnt/app/eso/bin/apps
+WL_BT=$APPS/btstack
+WL_SI=$APPS/smartphone_integrator
+WL_H=/mnt/app/root/hooks
+WL_SIW=/mnt/app/root/si-wireless
+WL_PAY=$BIN_DIR/wireless
+WL_PF="pf.conf pf.ecm0.conf pf.mlan0.conf pf.ppp0.conf"
+WL_BT_STOCK=1846756
+WL_SI_STOCK=811600
+WL_INSTALLED=0
+[ -f "$WL_SI.carplay-stock" ] && { [ -f /mnt/app/carplay_wireless ] || [ -f /mnt/app/carplay_wireless_off ]; } \
+    && WL_INSTALLED=1
+WL=0
+case "$WIRELESS_CARPLAY" in
+    1) WL=1 ;;
+    0) ;;
+    *) WL=$WL_INSTALLED ;;
+esac
+
+# wl_why REASON - wireless cannot go on: say why and leave it out.  An install
+# that is already there is not half-removed by a failed check: stop instead.
+wl_why() {
+    say "!! wireless CarPlay: $*"
+    if [ "$WL_INSTALLED" = "1" ]; then
+        die "wireless CarPlay is installed but cannot be refreshed - run with NO_WIRELESS_CARPLAY to remove it"
+    fi
+    say "!! wireless CarPlay left out; everything else installs as usual."
+    WL=0
+}
+
+# wl_stock_ok FILE STOCK_SIZE - the stock file is here or kept aside.
+wl_stock_ok() {
+    [ "$(fsize "$1")" = "$2" ] || [ "$(fsize "$1.carplay-stock")" = "$2" ]
+}
+
+if [ "$WL" = "1" ]; then
+    case "$TRAIN" in
+        MHI2_ER_AU37[xX]_P5089*) ;;
+        *) wl_why "made for MHI2_ER_AU37x_P5089 only, this unit runs $TRAIN" ;;
+    esac
+fi
+if [ "$WL" = "1" ] && [ "$RGI" = "0" ]; then
+    wl_why "needs route guidance (it carries the wireless session), and RGI=0 is set"
+fi
+if [ "$WL" = "1" ]; then
+    for f in lib/libcarplay_hook.so lib/librgd_wireless.so si/libsi_adapter.so si/si_startup \
+             si/wifi_visible hooks/rc_local_manage.sh hooks/wireless_si_runtime.sh \
+             hooks/wireless-daemon hooks/wireless_runtime hooks/wireless_autoconf \
+             patch/btstack/list patch/smartphone_integrator/list pf/stock-sizes; do
+        [ -f "$WL_PAY/$f" ] || { wl_why "missing payload file $WL_PAY/$f"; break; }
+    done
+    [ "$WL" = "1" ] && [ ! -f "$BIN_DIR/wireless_resume.jar" ] && wl_why "missing payload file $BIN_DIR/wireless_resume.jar"
+fi
+if [ "$WL" = "1" ]; then
+    wl_stock_ok "$WL_BT" "$WL_BT_STOCK" || \
+        wl_why "$WL_BT is not the stock P5089 file (size $(fsize "$WL_BT")) - another mod?"
+fi
+if [ "$WL" = "1" ]; then
+    wl_stock_ok "$WL_SI" "$WL_SI_STOCK" || \
+        wl_why "$WL_SI is not the stock P5089 file (size $(fsize "$WL_SI")) - another mod?"
+fi
+if [ "$WL" = "1" ]; then
+    while read -r p sz; do
+        [ -n "$p" ] || continue
+        wl_stock_ok "/mnt/system/etc/$p" "$sz" || \
+            { wl_why "/mnt/system/etc/$p is not the stock firewall profile"; break; }
+    done < "$WL_PAY/pf/stock-sizes"
+fi
+if [ "$WL" = "1" ]; then
+    for f in /mnt/app/armle/usr/bin/awk /mnt/app/armle/usr/bin/sed /mnt/app/armle/usr/bin/dirname \
+             /mnt/app/armle/sbin/uaputl /mnt/app/armle/usr/sbin/mdnsd; do
+        [ -x "$f" ] || { wl_why "$f not found on the unit"; break; }
+    done
+fi
+if [ "$WL" = "1" ]; then
+    PATH=$PATH:/mnt/app/armle/usr/bin sh "$WL_PAY/hooks/rc_local_manage.sh" preflight \
+        /mnt/app/root/rc.local /mnt/system/etc/boot/boot.sh >> "$LOG" 2>&1 || \
+        wl_why "/mnt/system/etc/boot/boot.sh has no place for the start line"
+fi
+if [ "$WL" = "1" ]; then
+    say "wireless CarPlay: ON (NO_WIRELESS_CARPLAY removes it)"
+elif [ "$WIRELESS_CARPLAY" = "0" ] && [ "$WL_INSTALLED" = "1" ]; then
+    say "wireless CarPlay: will be removed"
+else
+    say "wireless CarPlay: off (WIRELESS_CARPLAY installs it on P5089)"
+fi
+
 if [ ! -f /mnt/app/armle/usr/lib/libiap2client.so.1 ]; then
     say "!! WARNING: libiap2client.so.1 not found."
     say "!! Cover art needs the HARMAN iAP2 stack. The DPAD patch is unaffected."
@@ -350,8 +462,10 @@ fi
 
 # mib2q-carplay-rgi and its forks: their own startup hooks and a patched
 # smartphone_integrator.
+# Our own wireless CarPlay keeps the same .carplay-stock copy; its markers
+# tell it apart.
 if [ -f /mnt/app/root/hooks/carplay_startup.sh ] || \
-   [ -f /mnt/app/eso/bin/apps/smartphone_integrator.carplay-stock ]; then
+   { [ -f /mnt/app/eso/bin/apps/smartphone_integrator.carplay-stock ] && [ "$WL_INSTALLED" = "0" ]; }; then
     say "!! Another CarPlay mod is installed (mib2q-carplay-rgi or a fork, /mnt/app/root/hooks/)."
     say "!!   Uninstall it first."
     CONFLICT=1
@@ -413,7 +527,8 @@ for j in "$JARS_DIR"/*.jar "$JARS_DIR"/*.zip; do
         lang_data.zip|locale.zip|xEventRecorder.jar|xEventRecorderEvo.jar|\
         xTcpKeyPanel.jar|xTcpLog.jar)
             ;;  # stock
-        dpad_hook.jar|coverart_hook.jar|rgd_hook.jar|pdc_hook.jar|vehdata_hook.jar|cursor_hook.jar)
+        dpad_hook.jar|coverart_hook.jar|rgd_hook.jar|pdc_hook.jar|vehdata_hook.jar|cursor_hook.jar|\
+        touchpad_widget.jar|wireless_resume.jar)
             ;;  # this project
         NavActiveIgnore.jar|navignore_audi.jar|navignore_vw.jar)
             NAVIGNORE="$NAVIGNORE $n" ;;
@@ -529,7 +644,11 @@ put_file "$BIN_DIR/coverart_hook.jar" "$JARS_DIR/coverart_hook.jar" 755 || die "
 # through that file would be modifying a live process image. rename() swaps
 # the directory entry instead: the running process keeps the inode it mapped
 # and picks up the new one when it is next started.
-cp "$BIN_DIR/libcarplay_hook.so" "$SO_DEST.new" || die "copy libcarplay_hook.so failed"
+# With wireless CarPlay the hook is its own build: it carries the wireless
+# session's audio and the bridge to the daemon as well.
+HOOK_SRC=$BIN_DIR/libcarplay_hook.so
+[ "$WL" = "1" ] && HOOK_SRC=$WL_PAY/lib/libcarplay_hook.so
+cp "$HOOK_SRC" "$SO_DEST.new" || die "copy libcarplay_hook.so failed"
 chmod 755 "$SO_DEST.new"
 mv "$SO_DEST.new" "$SO_DEST" || die "could not put libcarplay_hook.so in place"
 
@@ -565,7 +684,15 @@ if [ "$CURSOR" = "1" ]; then
     put_file "$BIN_DIR/cursor_render" "$LIB_DIR/cursor_render" 755 || die "copy cursor_render failed"
     put_file "$BIN_DIR/cursor_sup.sh" "$LIB_DIR/cursor_sup.sh" 755 || die "copy cursor_sup.sh failed"
     say "ok: touchpad cursor (switch it on in the CarPlay settings)"
+    if [ "$TOUCHPAD" = "1" ]; then
+        put_file "$BIN_DIR/touchpad_widget.jar" "$JARS_DIR/touchpad_widget.jar" 755 \
+            || die "copy touchpad_widget.jar failed"
+        say "ok: two-finger drag and pinch under the cursor"
+    else
+        rm -f "$JARS_DIR/touchpad_widget.jar" 2>/dev/null
+    fi
 else
+    rm -f "$JARS_DIR/touchpad_widget.jar" 2>/dev/null
     for f in "$JARS_DIR/cursor_hook.jar" "$LIB_DIR/cursor_render" "$LIB_DIR/cursor_sup.sh"; do
         [ -f "$f" ] && { rm -f "$f" && say "removed: $f" || say "!! could not remove $f"; }
     done
@@ -866,6 +993,122 @@ else
         fi
         say "ok: removed"
     fi
+fi
+
+# ---------------------------------------------------------------- wireless CarPlay
+# wl_build NAME STOCK DEST - the stock file with the release's byte ranges
+# written over it.  list: "stock_size patched_size", then "offset length" per
+# range, each range in <offset>.bin.  Built beside DEST and renamed over it.
+wl_build() {
+    _d=$WL_PAY/patch/$1
+    read -r _ss _ps < "$_d/list"
+    [ "$(fsize "$2")" = "$_ss" ] || return 1
+    cp "$2" "$3.new" || return 1
+    _first=1
+    while read -r _o _l; do
+        [ "$_first" = "1" ] && { _first=0; continue; }
+        [ -n "$_o" ] || continue
+        dd if="$_d/$_o.bin" of="$3.new" bs=1 seek="$_o" conv=notrunc 2>/dev/null || { rm -f "$3.new"; return 1; }
+    done < "$_d/list"
+    [ "$(fsize "$3.new")" = "$_ps" ] || { rm -f "$3.new"; return 1; }
+    chmod 755 "$3.new"
+    mv "$3.new" "$3" || { rm -f "$3.new"; return 1; }
+}
+
+# wl_keep_stock FILE STOCK_SIZE - FILE.carplay-stock holds the stock file.
+wl_keep_stock() {
+    if [ "$(fsize "$1")" = "$2" ]; then
+        cp -p "$1" "$1.carplay-stock.new" && mv "$1.carplay-stock.new" "$1.carplay-stock" \
+            || { rm -f "$1.carplay-stock.new"; return 1; }
+    fi
+    [ "$(fsize "$1.carplay-stock")" = "$2" ]
+}
+
+if [ "$WL" = "1" ]; then
+    say ""
+    say "--- wireless CarPlay ---"
+    wl_keep_stock "$WL_BT" "$WL_BT_STOCK" || die "could not keep the stock btstack aside"
+    wl_keep_stock "$WL_SI" "$WL_SI_STOCK" || die "could not keep the stock smartphone_integrator aside"
+    say "ok: stock copies $WL_BT.carplay-stock, $WL_SI.carplay-stock"
+
+    mkdir -p "$WL_H/conf" "$WL_SIW" || die "could not create $WL_H and $WL_SIW"
+    for f in "$WL_PAY"/hooks/*; do
+        put_file "$f" "$WL_H/${f##*/}" 755 || die "copy ${f##*/} failed"
+    done
+    put_file "$WL_PAY/si/libsi_adapter.so" "$WL_SIW/libsi_adapter.so" 755 || die "copy libsi_adapter.so failed"
+    put_file "$WL_PAY/si/wifi_visible" "$WL_SIW/wifi_visible" 755 || die "copy wifi_visible failed"
+    wl_build smartphone_integrator "$WL_SI.carplay-stock" "$WL_SIW/smartphone_integrator" \
+        || die "could not build the patched smartphone_integrator"
+    say "ok: $WL_H, $WL_SIW"
+
+    # The daemon wants iap2.accessoryIdentification.displayName, which the
+    # stock dio_manager.json lacks; it reads a copy with the field added.
+    LD_LIBRARY_PATH=/mnt/app/armle/lib:/mnt/app/armle/usr/lib /mnt/app/armle/usr/bin/sed \
+        's/"accessoryIdentification":{/"accessoryIdentification":{ "displayName":"AUDI MMI",/' \
+        /etc/eso/production/dio_manager.json > "$WL_H/conf/dio_manager.json.new" \
+        && grep -q displayName "$WL_H/conf/dio_manager.json.new" \
+        && mv "$WL_H/conf/dio_manager.json.new" "$WL_H/conf/dio_manager.json" \
+        || { rm -f "$WL_H/conf/dio_manager.json.new"; die "could not write $WL_H/conf/dio_manager.json"; }
+
+    # The programs themselves, last of the /mnt/app part: btstack patched in
+    # place, smartphone_integrator replaced by a launcher that starts the
+    # patched copy in $WL_SIW with the adapter.
+    wl_build btstack "$WL_BT.carplay-stock" "$WL_BT" || die "could not build the patched btstack"
+    put_file "$WL_PAY/si/si_startup" "$WL_SI" 755 || die "could not put the smartphone_integrator launcher in place"
+    put_file "$WL_PAY/lib/librgd_wireless.so" "$LIB_DIR/librgd_wireless.so" 755 || die "copy librgd_wireless.so failed"
+    put_file "$BIN_DIR/wireless_resume.jar" "$JARS_DIR/wireless_resume.jar" 755 || die "copy wireless_resume.jar failed"
+    say "ok: btstack, smartphone_integrator, $LIB_DIR/librgd_wireless.so, $JARS_DIR/wireless_resume.jar"
+
+    mkdir -p /mnt/persist/carplay/pairing && chmod 700 /mnt/persist/carplay /mnt/persist/carplay/pairing \
+        || say "!! could not create /mnt/persist/carplay/pairing - phones may have to pair again"
+    touch /mnt/app/carplay_wireless /mnt/app/carplay_bt_keep || die "could not create the wireless markers"
+
+    # Flash: the hotspot's firewall rules and the start line in boot.sh.
+    while read -r p sz; do
+        [ -n "$p" ] || continue
+        wl_keep_stock "/mnt/system/etc/$p" "$sz" || die "could not keep /mnt/system/etc/$p aside"
+        put_file "$WL_PAY/pf/$p" "/mnt/system/etc/$p" 755 || die "could not put /mnt/system/etc/$p in place"
+    done < "$WL_PAY/pf/stock-sizes"
+    PATH=$PATH:/mnt/app/armle/usr/bin sh "$WL_H/rc_local_manage.sh" install \
+        /mnt/app/root/rc.local /mnt/system/etc/boot/boot.sh >> "$LOG" 2>&1 \
+        || die "could not add the start line to /mnt/system/etc/boot/boot.sh"
+    say "ok: firewall profiles and the start line in boot.sh (stock copies *.carplay-stock)"
+
+    # The hotspot has to announce its name for the phone to find it.  Not fatal.
+    if "$WL_SIW/wifi_visible" --ssid-visible 1 --flush-db 1 >> "$LOG" 2>&1; then
+        say "ok: the hotspot announces its name"
+    else
+        say "note: could not check that the hotspot announces its name (the MMI did not answer) - not needed if it does"
+    fi
+elif [ "$WIRELESS_CARPLAY" = "0" ] && [ "$WL_INSTALLED" = "1" ]; then
+    say ""
+    say "--- wireless CarPlay: removing it ---"
+    # The programs first: with them stock, nothing of the rest is started.
+    for f in "$WL_BT" "$WL_SI"; do
+        if [ -f "$f.carplay-stock" ]; then
+            put_file "$f.carplay-stock" "$f" 755 && rm -f "$f.carplay-stock" \
+                && say "restored $f" || die "could not restore $f"
+        fi
+    done
+    if [ -x "$WL_H/rc_local_manage.sh" ]; then
+        PATH=$PATH:/mnt/app/armle/usr/bin sh "$WL_H/rc_local_manage.sh" rollback \
+            /mnt/app/root/rc.local /mnt/system/etc/boot/boot.sh >> "$LOG" 2>&1 \
+            && say "restored /mnt/system/etc/boot/boot.sh" || say "!! could not restore boot.sh - see the log"
+    fi
+    for p in $WL_PF; do
+        if [ -f "/mnt/system/etc/$p.carplay-stock" ]; then
+            cp -p "/mnt/system/etc/$p.carplay-stock" "/mnt/system/etc/$p" && rm -f "/mnt/system/etc/$p.carplay-stock" \
+                && say "restored /mnt/system/etc/$p" || say "!! could not restore /mnt/system/etc/$p"
+        fi
+    done
+    for f in "$WL_PAY"/hooks/*; do rm -f "$WL_H/${f##*/}"; done
+    rm -f "$WL_H/conf/dio_manager.json" "$WL_SIW/smartphone_integrator" "$WL_SIW/libsi_adapter.so" \
+          "$WL_SIW/wifi_visible" "$LIB_DIR/librgd_wireless.so" "$JARS_DIR/wireless_resume.jar" \
+          /mnt/app/carplay_wireless /mnt/app/carplay_wireless_off /mnt/app/carplay_bt_keep 2>/dev/null
+    rm -r "$WL_H/conf" "$WL_SIW" 2>/dev/null
+    say "ok: removed"
+else
+    rm -f "$JARS_DIR/wireless_resume.jar" "$LIB_DIR/librgd_wireless.so" 2>/dev/null
 fi
 
 # ---------------------------------------------------------------- RGI=0

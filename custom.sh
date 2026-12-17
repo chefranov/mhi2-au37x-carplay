@@ -22,7 +22,8 @@
 # cluster, one named NO_ALTSCREEN.  An empty WIRELESS_MAP file offers the
 # cluster map to a wireless adapter that does not ask for it (see the wiki,
 # Compatibility).  An empty PDC file installs the parking popup beside CarPlay
-# (P5089 and Q2 P5088 only).  If the installer stops on jars it does not
+# (P5089 and Q2 P5088 only), an empty WIRELESS_CARPLAY file wireless CarPlay
+# (P5089 only; NO_WIRELESS_CARPLAY removes it again).  If the installer stops on jars it does not
 # know and you are sure they are harmless, an empty IGNORE_CONFLICTS file lets
 # it go on.  There is no way to pass an environment variable through the
 # M.I.B. menu, and the files combine.
@@ -121,12 +122,20 @@ else
         echo "PDC marker present - installing the parking popup beside CarPlay (P5089 / Q2 P5088 only)"
         P=1
     fi
+    WC=
+    if [ -f "$PAYLOAD/WIRELESS_CARPLAY" ]; then
+        echo "WIRELESS_CARPLAY marker present - installing wireless CarPlay (P5089 only)"
+        WC=1
+    elif [ -f "$PAYLOAD/NO_WIRELESS_CARPLAY" ]; then
+        echo "NO_WIRELESS_CARPLAY marker present - removing wireless CarPlay"
+        WC=0
+    fi
     I=0
     if [ -f "$PAYLOAD/IGNORE_CONFLICTS" ]; then
         echo "IGNORE_CONFLICTS marker present - unknown jars will not stop the install"
         I=1
     fi
-    SRC_DIR="$PAYLOAD" RGI=$R SPORT=$S ETA_DEFAULT=$E MAP_ONLY=$M ALTSCREEN=$A WIRELESS_MAP=$W PDC=$P IGNORE_CONFLICTS=$I \
+    SRC_DIR="$PAYLOAD" RGI=$R SPORT=$S ETA_DEFAULT=$E MAP_ONLY=$M ALTSCREEN=$A WIRELESS_MAP=$W PDC=$P WIRELESS_CARPLAY=$WC IGNORE_CONFLICTS=$I \
         sh "$PAYLOAD/install.sh"
     RC=$?
     RUN_LOG=/tmp/carplay_install.log

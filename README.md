@@ -23,6 +23,9 @@ CarPlay additions for Audi MHI2 head units on the **`MHI2_ER_AU37x`** train:
   Bluetooth phone: caller, call state and timer, accept, end, hold, mute, recents and
   favourites, signal and carrier. The **Tel** key and the phone menu go straight to
   CarPlay, and a **short press of the voice key** starts Siri.
+- **Wireless CarPlay** (beta, A3 on P5089, opt-in) — the iPhone connects over the MMI's
+  own Wi-Fi hotspot, no cable and no adapter. The cluster map, route guidance, cover art,
+  the phone tab and Siri work over it too.
 - **Parking sensors over CarPlay** — the side sensors open their small popup beside
   CarPlay instead of taking the whole screen. Installed by default on the firmware it
   was checked against (P5089, Q2 P5088).
@@ -106,9 +109,11 @@ Running the installer again upgrades in place.
 | start the line under the maneuver on the arrival time | `ETA_DEFAULT=1 sh install.sh` | `ETA_DEFAULT` |
 | the cluster map without route guidance (no maneuver tile) | `MAP_ONLY=1 sh install.sh` | `MAP_ONLY` |
 | install the parking popup beside CarPlay (P5089 and Q2 P5088 only; off by default) | `PDC=1 sh install.sh` | `PDC` |
+| install wireless CarPlay (P5089 only, beta) | `WIRELESS_CARPLAY=1 sh install.sh` | `WIRELESS_CARPLAY` |
+| remove wireless CarPlay again | `WIRELESS_CARPLAY=0 sh install.sh` | `NO_WIRELESS_CARPLAY` |
 | let unknown jars through | `IGNORE_CONFLICTS=1 sh install.sh` | `IGNORE_CONFLICTS` |
 
-`SPORT`, `ETA_DEFAULT` and `MAP_ONLY` stay set across later installs. To switch one
+`SPORT`, `ETA_DEFAULT`, `MAP_ONLY` and `WIRELESS_CARPLAY` stay set across later installs. To switch one
 back off: `SPORT=0`, `ETA_DEFAULT=0` or `MAP_ONLY=0` by cable, or an empty
 `NO_SPORT`, `NO_ETA_DEFAULT` or `NO_MAP_ONLY` file on the card.
 
@@ -134,6 +139,23 @@ Step by step, and what gets changed on the unit:
 - **Sport layout** is detected by itself. To force it: `touch /mnt/app/rgd_sport`
   (`SPORT=1` / an empty `SPORT` file at install time).
 
+### Wireless CarPlay
+
+Beta, `MHI2_ER_AU37x_P5089` only, installed on request (`WIRELESS_CARPLAY`).
+
+- **Switch the MMI's Wi-Fi hotspot on** and leave it on its 2.4 GHz band. The iPhone
+  joins it by itself; the hotspot's name and password are in the MMI's Wi-Fi menu.
+- **Pair the iPhone with the MMI over Bluetooth** as usual. The phone then offers
+  wireless CarPlay; accept it. Next time it connects by itself a few seconds after the
+  MMI starts. The cable keeps working as before.
+- *Connection manager → Options → CarPlay settings* has a switch to turn it off
+  without uninstalling.
+- What it changes on the unit: the stock `btstack` and `smartphone_integrator` are
+  patched (the release carries only the changed bytes and applies them to the stock
+  files of P5089, after checking their size), the firewall profiles get rules for the
+  hotspot, and `boot.sh` one start line. Each stock file is kept beside it as
+  `*.carplay-stock`; `NO_WIRELESS_CARPLAY` or the uninstall puts them back.
+
 Something not right: **[Troubleshooting](https://github.com/chefranov/mhi2-au37x-carplay/wiki/Troubleshooting)**.
 
 ## Uninstall
@@ -156,6 +178,11 @@ This project is free and stays free. Donations are optional and don't change wha
   patch pattern, the cover-art pipeline, the route-guidance BAP work, the maneuver
   renderer and lane guidance, the cluster phone tab and Siri, and the parking popup,
   here ported to the HARMAN iAP2 stack.
+- [luka-dev/mib2q-carplay-rgi](https://github.com/luka-dev/mib2q-carplay-rgi) again —
+  the wireless CarPlay daemon, the Bluetooth graft and the smartphone_integrator adapter
+  (GPL-3.0; the daemon here is built from his source).
+- [emotional-lau](https://github.com/emotional-lau/Audi-MHI2-Wireless-CarPlay) — the
+  idea behind steady wireless audio: a short stock buffer fed by its play position.
 - [Mich795](https://github.com/Mich795) — cover-art fixes from a version of their own.
 - [aberbic](https://github.com/aberbic/Audi-MHI2-Virtual-Cockpit-Altscreen-CarPlay-AndroidAuto)
   — the hardware-decoder layer setup that lit the cluster map.
