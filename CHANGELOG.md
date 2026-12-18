@@ -3,6 +3,17 @@
 Each release is on the [Releases](https://github.com/chefranov/mhi2-au37x-carplay/releases)
 page, with a ready-made SD card archive.
 
+## v1.2.1 — 2026-12-18
+
+**Fixes**
+
+- **CarPlay over the cable and through wireless adapters works again.** In v1.2.0 the
+  route guidance hook could not load into `mm-ipod`, the process that talks to the
+  iPhone over USB, so `mm-ipod` did not start: the phone showed up in the Connection
+  manager, but CarPlay never came up. It affected every unit, with or without wireless
+  CarPlay. Built-in wireless CarPlay does not use `mm-ipod` and was not affected.
+  Install v1.2.1 over v1.2.0 the usual way, with the same option files, and reboot.
+
 ## v1.2.0 — 2026-12-17
 
 **New**
