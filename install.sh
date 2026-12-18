@@ -83,8 +83,9 @@ ALT_FORCE=/mnt/app/altscreen_force
 # up (#27), on Q2 P5600 two of them differ too, and forcing it onto such
 # firmware is what kept leaving units on the start logo.  So it is off unless
 # asked for: PDC=1 (an empty PDC file on the card) installs it, and only on
-# firmware whose classes were checked against it.  Left out, an earlier copy is
-# removed.
+# firmware whose classes were checked against it - Q2 P5600 gets a build made
+# from its own classes (pdc_hook_p5600.jar, installed as pdc_hook.jar).  Left
+# out, an earlier copy is removed.
 PDC=${PDC:-0}
 
 # Force the sport cluster layout (1) or the classic one (0). Unset means "leave
@@ -272,18 +273,20 @@ else
     say "route guidance: SKIPPED (RGI=0)"
 fi
 
+PDC_JAR=pdc_hook.jar
 if [ "$PDC" = "1" ]; then
     case "$TRAIN" in
         MHI2_ER_AU37[xX]_P5089*|MHI2_ER_AU276_P5088*) ;;
+        MHI2_ER_AU276_P5600*) PDC_JAR=pdc_hook_p5600.jar ;;
         *) PDC=0
            say "parking popup beside CarPlay: not checked on this firmware - left out" ;;
     esac
 else
     PDC=0
-    say "parking popup beside CarPlay: off (PDC=1 installs it on P5089 / Q2 P5088)"
+    say "parking popup beside CarPlay: off (PDC=1 installs it on P5089 / Q2 P5088 / Q2 P5600)"
 fi
-if [ "$PDC" = "1" ] && [ ! -f "$BIN_DIR/pdc_hook.jar" ]; then
-    die "missing payload file: $BIN_DIR/pdc_hook.jar (or set PDC=0)"
+if [ "$PDC" = "1" ] && [ ! -f "$BIN_DIR/$PDC_JAR" ]; then
+    die "missing payload file: $BIN_DIR/$PDC_JAR (or set PDC=0)"
 fi
 
 # The touchpad cursor on the CarPlay screen. Installed switched off; the
@@ -293,7 +296,8 @@ fi
 CURSOR=0
 CURSOR_JAR=cursor_hook.jar
 case "$TRAIN" in
-    MHI2_ER_AU37[xX]_P5089*) CURSOR=1 ;;
+    # Q2 P5088 and P5600: the proxy class is P5089's byte for byte.
+    MHI2_ER_AU37[xX]_P5089*|MHI2_ER_AU276_P5088*|MHI2_ER_AU276_P5600*) CURSOR=1 ;;
     MHI2_CN_AU37[xX]_P0817*|MHI2_CN_AU37[xX]_P0916*|MHI2_CN_AU37[xX]_P1003*|\
     MHI2_CN_AU276_P1215*|MHI2_TW_AU276_P0901*)
         CURSOR=1; CURSOR_JAR=cursor_hook_cn.jar ;;
@@ -306,10 +310,11 @@ if [ "$CURSOR" = "1" ]; then
 fi
 
 # Two-finger drag and pinch on the touchpad: a patch of the stock touchpad
-# widget, compared against P5089 only.
+# widget, made for P5089's class (Q2 P5088 and P5600 carry the same one).
 TOUCHPAD=0
 case "$TRAIN" in
-    MHI2_ER_AU37[xX]_P5089*) [ -f "$BIN_DIR/touchpad_widget.jar" ] && TOUCHPAD=1 ;;
+    MHI2_ER_AU37[xX]_P5089*|MHI2_ER_AU276_P5088*|MHI2_ER_AU276_P5600*)
+        [ -f "$BIN_DIR/touchpad_widget.jar" ] && TOUCHPAD=1 ;;
 esac
 
 # fsize FILE - the size in bytes, or nothing.  No stat or wc on the unit.
@@ -372,6 +377,11 @@ case "$TRAIN" in
         WL_BT_STOCK=1846436; WL_BT_PATCH=btstack.1846436
         WL_SI_STOCK=806516; WL_SI_PATCH=smartphone_integrator.806516
         WL_RESUME_JAR=wireless_resume_cn0817.jar ;;
+    # Q2 P5600: P5089's HMI classes (the resume hook is P5089's), its own
+    # btstack and smartphone_integrator.
+    MHI2_ER_AU276_P5600*)
+        WL_BT_STOCK=1854449; WL_BT_PATCH=btstack.1854449
+        WL_SI_STOCK=813027; WL_SI_PATCH=smartphone_integrator.813027 ;;
 esac
 WL_INSTALLED=0
 [ -f "$WL_SI.carplay-stock" ] && { [ -f /mnt/app/carplay_wireless ] || [ -f /mnt/app/carplay_wireless_off ]; } \
@@ -417,10 +427,10 @@ wl_pf() {
 
 if [ "$WL" = "1" ]; then
     case "$TRAIN" in
-        MHI2_ER_AU37[xX]_P5089*|MHI2_ER_AU37[xX]_P4203*|MHI2_ER_AU276_P5088*) ;;
+        MHI2_ER_AU37[xX]_P5089*|MHI2_ER_AU37[xX]_P4203*|MHI2_ER_AU276_P5088*|MHI2_ER_AU276_P5600*) ;;
         MHI2_CN_AU37[xX]_P0817*|MHI2_CN_AU37[xX]_P0916*|MHI2_CN_AU37[xX]_P1003*) ;;
         MHI2_CN_AU276_P1215*|MHI2_TW_AU276_P0901*) ;;
-        *) wl_why "made for A3 P5089/P4203, CN P0817/P0916/P1003, Q2 P5088, CN P1215 and TW P0901 only, this unit runs $TRAIN" ;;
+        *) wl_why "made for A3 P5089/P4203, CN P0817/P0916/P1003, Q2 P5088/P5600, CN P1215 and TW P0901 only, this unit runs $TRAIN" ;;
     esac
 fi
 if [ "$WL" = "1" ] && [ "$RGI" = "0" ]; then
@@ -468,7 +478,7 @@ if [ "$WL" = "1" ]; then
 elif [ "$WIRELESS_CARPLAY" = "0" ] && [ "$WL_INSTALLED" = "1" ]; then
     say "wireless CarPlay: will be removed"
 else
-    say "wireless CarPlay: off (WIRELESS_CARPLAY installs it on A3 P5089/P4203, CN P0817/P0916/P1003, Q2 P5088/CN P1215/TW P0901)"
+    say "wireless CarPlay: off (WIRELESS_CARPLAY installs it on A3 P5089/P4203, CN P0817/P0916/P1003, Q2 P5088/P5600/CN P1215/TW P0901)"
 fi
 
 if [ ! -f /mnt/app/armle/usr/lib/libiap2client.so.1 ]; then
@@ -721,7 +731,7 @@ say "ok: $JARS_DIR/coverart_hook.jar"
 # directory is missing and the stock background stays.
 PDC_BG_DIR=/mnt/app/eso/hmi/lsd/images/HMIEarlyAppsEvoHighScale
 if [ "$PDC" = "1" ]; then
-    put_file "$BIN_DIR/pdc_hook.jar" "$JARS_DIR/pdc_hook.jar" 755 || die "copy pdc_hook.jar failed"
+    put_file "$BIN_DIR/$PDC_JAR" "$JARS_DIR/pdc_hook.jar" 755 || die "copy $PDC_JAR failed"
     say "ok: $JARS_DIR/pdc_hook.jar"
     if [ -d "$PDC_BG_DIR" ] && [ -f "$BIN_DIR/2199999.png" ]; then
         cp "$BIN_DIR/2199999.png" "$PDC_BG_DIR/2199999.png" && chmod 644 "$PDC_BG_DIR/2199999.png" \

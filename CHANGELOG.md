@@ -3,6 +3,18 @@
 Each release is on the [Releases](https://github.com/chefranov/mhi2-au37x-carplay/releases)
 page, with a ready-made SD card archive.
 
+## v1.2.5 — 2026-12-18
+
+**New** (beta, not yet tried on a car)
+
+- **Wireless CarPlay on Q2 `MHI2_ER_AU276_P5600`**, with patches of its own for that
+  build. Thanks to aliyigittas for the files
+  ([#99](https://github.com/chefranov/mhi2-au37x-carplay/issues/99))!
+- **Touchpad cursor and two-finger drag and pinch on Q2 `P5088` and `P5600`.** Their
+  touchpad classes are the same as P5089's.
+- **Parking popup beside CarPlay on Q2 `P5600`** (`PDC` option), built from that
+  firmware's own classes.
+
 ## v1.2.4 — 2026-12-18
 
 **Fixes**

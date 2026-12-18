@@ -23,7 +23,7 @@ CarPlay additions for Audi MHI2 head units on the **`MHI2_ER_AU37x`** train:
   Bluetooth phone: caller, call state and timer, accept, end, hold, mute, recents and
   favourites, signal and carrier. The **Tel** key and the phone menu go straight to
   CarPlay, and a **short press of the voice key** starts Siri.
-- **Wireless CarPlay** (beta, opt-in; A3 on P5089 and P4203, Q2 on P5088, Chinese and Taiwanese firmware listed below) — the iPhone connects over the MMI's
+- **Wireless CarPlay** (beta, opt-in; A3 on P5089 and P4203, Q2 on P5088 and P5600, Chinese and Taiwanese firmware listed below) — the iPhone connects over the MMI's
   own Wi-Fi hotspot, no cable and no adapter. The cluster map, route guidance, cover art,
   the phone tab and Siri work over it too.
 - **Parking sensors over CarPlay** — the side sensors open their small popup beside
@@ -108,7 +108,7 @@ Running the installer again upgrades in place.
 | offer the cluster map to a wireless adapter that does not ask for it | `WIRELESS_MAP=1 sh install.sh` | `WIRELESS_MAP` |
 | start the line under the maneuver on the arrival time | `ETA_DEFAULT=1 sh install.sh` | `ETA_DEFAULT` |
 | the cluster map without route guidance (no maneuver tile) | `MAP_ONLY=1 sh install.sh` | `MAP_ONLY` |
-| install the parking popup beside CarPlay (P5089 and Q2 P5088 only; off by default) | `PDC=1 sh install.sh` | `PDC` |
+| install the parking popup beside CarPlay (P5089, Q2 P5088 and P5600 only; off by default) | `PDC=1 sh install.sh` | `PDC` |
 | install wireless CarPlay (firmware listed below; beta) | `WIRELESS_CARPLAY=1 sh install.sh` | `WIRELESS_CARPLAY` |
 | remove wireless CarPlay again | `WIRELESS_CARPLAY=0 sh install.sh` | `NO_WIRELESS_CARPLAY` |
 | let unknown jars through | `IGNORE_CONFLICTS=1 sh install.sh` | `IGNORE_CONFLICTS` |
@@ -145,9 +145,10 @@ Beta, installed on request (`WIRELESS_CARPLAY`), on:
 
 - A3: `MHI2_ER_AU37x_P5089`, `MHI2_ER_AU37x_P4203`, `MHI2_CN_AU37x_P0817`,
   `MHI2_CN_AU37x_P0916`, `MHI2_CN_AU37x_P1003`;
-- Q2: `MHI2_ER_AU276_P5088`, `MHI2_CN_AU276_P1215`, `MHI2_TW_AU276_P0901`.
+- Q2: `MHI2_ER_AU276_P5088`, `MHI2_ER_AU276_P5600`, `MHI2_CN_AU276_P1215`,
+  `MHI2_TW_AU276_P0901`.
 
-Only P5089 has been tried on a car so far. Other firmware needs its own patch:
+Tried on a car so far: P5089, TW P0901 and CN P1215. Other firmware needs its own patch:
 see [#99](https://github.com/chefranov/mhi2-au37x-carplay/issues/99) if you can help.
 
 - **Switch the MMI's Wi-Fi hotspot on** and leave it on its 2.4 GHz band. The iPhone

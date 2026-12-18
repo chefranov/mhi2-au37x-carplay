@@ -26,3 +26,7 @@ pf.conf 10435 cn0817-factory
 pf.ecm0.conf 10779 cn0817-factory
 pf.mlan0.conf 11421 cn0817-factory
 pf.ppp0.conf 10411 cn0817-factory
+pf.conf 10231 q2p5600-factory
+pf.ecm0.conf 10575 q2p5600-factory
+pf.mlan0.conf 11217 q2p5600-factory
+pf.ppp0.conf 10146 q2p5600-factory
