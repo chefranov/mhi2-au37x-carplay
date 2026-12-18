@@ -154,7 +154,9 @@ see [#99](https://github.com/chefranov/mhi2-au37x-carplay/issues/99) if you can 
   joins it by itself; the hotspot's name and password are in the MMI's Wi-Fi menu.
 - **Pair the iPhone with the MMI over Bluetooth** as usual. The phone then offers
   wireless CarPlay; accept it. Next time it connects by itself a few seconds after the
-  MMI starts. The cable keeps working as before.
+  MMI starts. The cable keeps working as before. **An iPhone paired before installing
+  has to be paired again once:** delete the pairing on both the MMI and the iPhone
+  (and forget the hotspot on the iPhone), then pair again.
 - *Connection manager → Options → CarPlay settings* has a switch to turn it off
   without uninstalling.
 - What it changes on the unit: the stock `btstack` and `smartphone_integrator` are

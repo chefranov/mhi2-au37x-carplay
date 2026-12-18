@@ -3,6 +3,22 @@
 Each release is on the [Releases](https://github.com/chefranov/mhi2-au37x-carplay/releases)
 page, with a ready-made SD card archive.
 
+## v1.2.4 — 2026-12-18
+
+**Fixes**
+
+- **Wireless CarPlay starts on Taiwanese Q2 `P0901`**
+  ([#104](https://github.com/chefranov/mhi2-au37x-carplay/issues/104)). Its MMI writes the
+  hotspot channel as `Channel=11,4`, and the wireless setup only accepted a plain number, so
+  it kept waiting for the hotspot settings. Found and confirmed on a car by Lyan0421, thanks!
+
+**Changes**
+
+- **Installer:** if wireless CarPlay was switched off in the CarPlay settings, it now says so.
+  That switch survives a reinstall.
+- **README:** an iPhone paired before installing has to be paired again once for wireless
+  CarPlay.
+
 ## v1.2.3 — 2026-12-18
 
 **Fixes**

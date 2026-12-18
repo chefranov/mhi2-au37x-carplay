@@ -462,6 +462,9 @@ if [ "$WL" = "1" ]; then
 fi
 if [ "$WL" = "1" ]; then
     say "wireless CarPlay: ON (NO_WIRELESS_CARPLAY removes it)"
+    # The switch in the CarPlay settings outlives a reinstall (issue #104).
+    [ -f /mnt/app/carplay_wireless_off ] && \
+        say "note: wireless CarPlay is switched off in Connection manager -> Options -> CarPlay settings; switch it on there"
 elif [ "$WIRELESS_CARPLAY" = "0" ] && [ "$WL_INSTALLED" = "1" ]; then
     say "wireless CarPlay: will be removed"
 else
