@@ -23,7 +23,7 @@ CarPlay additions for Audi MHI2 head units on the **`MHI2_ER_AU37x`** train:
   Bluetooth phone: caller, call state and timer, accept, end, hold, mute, recents and
   favourites, signal and carrier. The **Tel** key and the phone menu go straight to
   CarPlay, and a **short press of the voice key** starts Siri.
-- **Wireless CarPlay** (beta, A3 on P5089, opt-in) — the iPhone connects over the MMI's
+- **Wireless CarPlay** (beta, A3 on P5089 and Q2 on P5088, opt-in) — the iPhone connects over the MMI's
   own Wi-Fi hotspot, no cable and no adapter. The cluster map, route guidance, cover art,
   the phone tab and Siri work over it too.
 - **Parking sensors over CarPlay** — the side sensors open their small popup beside
@@ -109,7 +109,7 @@ Running the installer again upgrades in place.
 | start the line under the maneuver on the arrival time | `ETA_DEFAULT=1 sh install.sh` | `ETA_DEFAULT` |
 | the cluster map without route guidance (no maneuver tile) | `MAP_ONLY=1 sh install.sh` | `MAP_ONLY` |
 | install the parking popup beside CarPlay (P5089 and Q2 P5088 only; off by default) | `PDC=1 sh install.sh` | `PDC` |
-| install wireless CarPlay (P5089 only, beta) | `WIRELESS_CARPLAY=1 sh install.sh` | `WIRELESS_CARPLAY` |
+| install wireless CarPlay (A3 P5089, Q2 P5088; beta) | `WIRELESS_CARPLAY=1 sh install.sh` | `WIRELESS_CARPLAY` |
 | remove wireless CarPlay again | `WIRELESS_CARPLAY=0 sh install.sh` | `NO_WIRELESS_CARPLAY` |
 | let unknown jars through | `IGNORE_CONFLICTS=1 sh install.sh` | `IGNORE_CONFLICTS` |
 
@@ -141,7 +141,9 @@ Step by step, and what gets changed on the unit:
 
 ### Wireless CarPlay
 
-Beta, `MHI2_ER_AU37x_P5089` only, installed on request (`WIRELESS_CARPLAY`).
+Beta, installed on request (`WIRELESS_CARPLAY`), on `MHI2_ER_AU37x_P5089` and
+`MHI2_ER_AU276_P5088` (Q2: not yet tried on a car). Other firmware needs its own patch:
+see [#99](https://github.com/chefranov/mhi2-au37x-carplay/issues/99) if you can help.
 
 - **Switch the MMI's Wi-Fi hotspot on** and leave it on its 2.4 GHz band. The iPhone
   joins it by itself; the hotspot's name and password are in the MMI's Wi-Fi menu.
@@ -152,8 +154,9 @@ Beta, `MHI2_ER_AU37x_P5089` only, installed on request (`WIRELESS_CARPLAY`).
   without uninstalling.
 - What it changes on the unit: the stock `btstack` and `smartphone_integrator` are
   patched (the release carries only the changed bytes and applies them to the stock
-  files of P5089, after checking their size), the firewall profiles get rules for the
-  hotspot, and `boot.sh` one start line. Each stock file is kept beside it as
+  files, after checking their size), the firewall profiles get rules for the hotspot
+  (the factory profiles as well as those M.I.B. has changed; it never opens SSH), and
+  `boot.sh` one start line. Each stock file is kept beside it as
   `*.carplay-stock`; `NO_WIRELESS_CARPLAY` or the uninstall puts them back.
 
 Something not right: **[Troubleshooting](https://github.com/chefranov/mhi2-au37x-carplay/wiki/Troubleshooting)**.

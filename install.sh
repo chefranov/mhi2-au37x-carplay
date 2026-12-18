@@ -337,7 +337,14 @@ WL_SIW=/mnt/app/root/si-wireless
 WL_PAY=$BIN_DIR/wireless
 WL_PF="pf.conf pf.ecm0.conf pf.mlan0.conf pf.ppp0.conf"
 WL_BT_STOCK=1846756
+# smartphone_integrator differs per build: the stock size and the patch made
+# for it (patch/<dir>).  btstack is the same on both (six bytes of build stamp
+# apart, outside the patched ranges).
 WL_SI_STOCK=811600
+WL_SI_PATCH=smartphone_integrator
+case "$TRAIN" in
+    MHI2_ER_AU276_P5088*) WL_SI_STOCK=811560; WL_SI_PATCH=smartphone_integrator.811560 ;;
+esac
 WL_INSTALLED=0
 [ -f "$WL_SI.carplay-stock" ] && { [ -f /mnt/app/carplay_wireless ] || [ -f /mnt/app/carplay_wireless_off ]; } \
     && WL_INSTALLED=1
@@ -364,10 +371,26 @@ wl_stock_ok() {
     [ "$(fsize "$1")" = "$2" ] || [ "$(fsize "$1.carplay-stock")" = "$2" ]
 }
 
+# wl_pf PROFILE - which known stock this firewall profile is: "SIZE DIR", DIR
+# the payload folder of our profile made from it (. = M.I.B.'s, with its SSH
+# rules; factory = the factory one).  Nothing when the stock is unknown.  A
+# copy kept aside by an earlier install decides first.
+wl_pf() {
+    while read -r _p _sz _dir; do
+        [ "$_p" = "$1" ] || continue
+        [ "$(fsize "/mnt/system/etc/$1.carplay-stock")" = "$_sz" ] && { echo "$_sz $_dir"; return 0; }
+    done < "$WL_PAY/pf/stock-sizes"
+    while read -r _p _sz _dir; do
+        [ "$_p" = "$1" ] || continue
+        [ "$(fsize "/mnt/system/etc/$1")" = "$_sz" ] && { echo "$_sz $_dir"; return 0; }
+    done < "$WL_PAY/pf/stock-sizes"
+    return 1
+}
+
 if [ "$WL" = "1" ]; then
     case "$TRAIN" in
-        MHI2_ER_AU37[xX]_P5089*) ;;
-        *) wl_why "made for MHI2_ER_AU37x_P5089 only, this unit runs $TRAIN" ;;
+        MHI2_ER_AU37[xX]_P5089*|MHI2_ER_AU276_P5088*) ;;
+        *) wl_why "made for MHI2_ER_AU37x_P5089 and MHI2_ER_AU276_P5088 only, this unit runs $TRAIN" ;;
     esac
 fi
 if [ "$WL" = "1" ] && [ "$RGI" = "0" ]; then
@@ -377,25 +400,24 @@ if [ "$WL" = "1" ]; then
     for f in lib/libcarplay_hook.so lib/librgd_wireless.so si/libsi_adapter.so si/si_startup \
              si/wifi_visible hooks/rc_local_manage.sh hooks/wireless_si_runtime.sh \
              hooks/wireless-daemon hooks/wireless_runtime hooks/wireless_autoconf \
-             patch/btstack/list patch/smartphone_integrator/list pf/stock-sizes; do
+             patch/btstack/list patch/$WL_SI_PATCH/list pf/stock-sizes; do
         [ -f "$WL_PAY/$f" ] || { wl_why "missing payload file $WL_PAY/$f"; break; }
     done
     [ "$WL" = "1" ] && [ ! -f "$BIN_DIR/wireless_resume.jar" ] && wl_why "missing payload file $BIN_DIR/wireless_resume.jar"
 fi
 if [ "$WL" = "1" ]; then
     wl_stock_ok "$WL_BT" "$WL_BT_STOCK" || \
-        wl_why "$WL_BT is not the stock P5089 file (size $(fsize "$WL_BT")) - another mod?"
+        wl_why "$WL_BT is not the stock file (size $(fsize "$WL_BT")) - another mod?"
 fi
 if [ "$WL" = "1" ]; then
     wl_stock_ok "$WL_SI" "$WL_SI_STOCK" || \
-        wl_why "$WL_SI is not the stock P5089 file (size $(fsize "$WL_SI")) - another mod?"
+        wl_why "$WL_SI is not the stock file (size $(fsize "$WL_SI")) - another mod?"
 fi
 if [ "$WL" = "1" ]; then
-    while read -r p sz; do
-        [ -n "$p" ] || continue
-        wl_stock_ok "/mnt/system/etc/$p" "$sz" || \
-            { wl_why "/mnt/system/etc/$p is not the stock firewall profile"; break; }
-    done < "$WL_PAY/pf/stock-sizes"
+    for p in $WL_PF; do
+        wl_pf "$p" > /dev/null || \
+            { wl_why "/mnt/system/etc/$p is not a stock firewall profile we know (size $(fsize "/mnt/system/etc/$p"))"; break; }
+    done
 fi
 if [ "$WL" = "1" ]; then
     for f in /mnt/app/armle/usr/bin/awk /mnt/app/armle/usr/bin/sed /mnt/app/armle/usr/bin/dirname \
@@ -413,7 +435,7 @@ if [ "$WL" = "1" ]; then
 elif [ "$WIRELESS_CARPLAY" = "0" ] && [ "$WL_INSTALLED" = "1" ]; then
     say "wireless CarPlay: will be removed"
 else
-    say "wireless CarPlay: off (WIRELESS_CARPLAY installs it on P5089)"
+    say "wireless CarPlay: off (WIRELESS_CARPLAY installs it on A3 P5089 and Q2 P5088)"
 fi
 
 if [ ! -f /mnt/app/armle/usr/lib/libiap2client.so.1 ]; then
@@ -1037,7 +1059,7 @@ if [ "$WL" = "1" ]; then
     done
     put_file "$WL_PAY/si/libsi_adapter.so" "$WL_SIW/libsi_adapter.so" 755 || die "copy libsi_adapter.so failed"
     put_file "$WL_PAY/si/wifi_visible" "$WL_SIW/wifi_visible" 755 || die "copy wifi_visible failed"
-    wl_build smartphone_integrator "$WL_SI.carplay-stock" "$WL_SIW/smartphone_integrator" \
+    wl_build "$WL_SI_PATCH" "$WL_SI.carplay-stock" "$WL_SIW/smartphone_integrator" \
         || die "could not build the patched smartphone_integrator"
     say "ok: $WL_H, $WL_SIW"
 
@@ -1064,11 +1086,13 @@ if [ "$WL" = "1" ]; then
     touch /mnt/app/carplay_wireless /mnt/app/carplay_bt_keep || die "could not create the wireless markers"
 
     # Flash: the hotspot's firewall rules and the start line in boot.sh.
-    while read -r p sz; do
-        [ -n "$p" ] || continue
-        wl_keep_stock "/mnt/system/etc/$p" "$sz" || die "could not keep /mnt/system/etc/$p aside"
-        put_file "$WL_PAY/pf/$p" "/mnt/system/etc/$p" 755 || die "could not put /mnt/system/etc/$p in place"
-    done < "$WL_PAY/pf/stock-sizes"
+    for p in $WL_PF; do
+        _pf=$(wl_pf "$p") || die "/mnt/system/etc/$p: stock profile not recognised"
+        _pf_sz=${_pf%% *}
+        _pf_dir=${_pf#* }
+        wl_keep_stock "/mnt/system/etc/$p" "$_pf_sz" || die "could not keep /mnt/system/etc/$p aside"
+        put_file "$WL_PAY/pf/$_pf_dir/$p" "/mnt/system/etc/$p" 755 || die "could not put /mnt/system/etc/$p in place"
+    done
     PATH=$PATH:/mnt/app/armle/usr/bin sh "$WL_H/rc_local_manage.sh" install \
         /mnt/app/root/rc.local /mnt/system/etc/boot/boot.sh >> "$LOG" 2>&1 \
         || die "could not add the start line to /mnt/system/etc/boot/boot.sh"

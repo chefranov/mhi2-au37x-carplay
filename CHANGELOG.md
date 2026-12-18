@@ -3,6 +3,25 @@
 Each release is on the [Releases](https://github.com/chefranov/mhi2-au37x-carplay/releases)
 page, with a ready-made SD card archive.
 
+## v1.2.2 — 2026-12-18
+
+**Fixes**
+
+- **Wireless CarPlay installs with factory firewall profiles.** v1.2.0 and v1.2.1 only
+  knew the profiles that M.I.B. had already changed, and on other units left wireless
+  out with "pf.conf is not the stock firewall profile". It adds only its own rules,
+  and never opens SSH.
+
+**New**
+
+- **Wireless CarPlay on Q2 `MHI2_ER_AU276_P5088`** (beta, not yet tried on a car), with
+  a patch of its own for that build's `smartphone_integrator`.
+
+**Changes**
+
+- **CarPlay settings:** every hint fits on one line and says when the setting takes
+  effect.
+
 ## v1.2.1 — 2026-12-18
 
 **Fixes**
