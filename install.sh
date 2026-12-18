@@ -337,6 +337,8 @@ WL_SIW=/mnt/app/root/si-wireless
 WL_PAY=$BIN_DIR/wireless
 WL_PF="pf.conf pf.ecm0.conf pf.mlan0.conf pf.ppp0.conf"
 WL_BT_STOCK=1846756
+WL_BT_PATCH=btstack
+WL_RESUME_JAR=wireless_resume.jar
 # smartphone_integrator differs per build: the stock size and the patch made
 # for it (patch/<dir>).  btstack is the same on both (six bytes of build stamp
 # apart, outside the patched ranges).
@@ -344,6 +346,12 @@ WL_SI_STOCK=811600
 WL_SI_PATCH=smartphone_integrator
 case "$TRAIN" in
     MHI2_ER_AU276_P5088*) WL_SI_STOCK=811560; WL_SI_PATCH=smartphone_integrator.811560 ;;
+    # CN P0916 and P1003 carry the same programs; their btstack differs too,
+    # and the resume hook is built from their own TerminalMode classes.
+    MHI2_CN_AU37[xX]_P0916*|MHI2_CN_AU37[xX]_P1003*)
+        WL_BT_STOCK=1846432; WL_BT_PATCH=btstack.1846432
+        WL_SI_STOCK=806703; WL_SI_PATCH=smartphone_integrator.806703
+        WL_RESUME_JAR=wireless_resume_cn.jar ;;
 esac
 WL_INSTALLED=0
 [ -f "$WL_SI.carplay-stock" ] && { [ -f /mnt/app/carplay_wireless ] || [ -f /mnt/app/carplay_wireless_off ]; } \
@@ -390,7 +398,8 @@ wl_pf() {
 if [ "$WL" = "1" ]; then
     case "$TRAIN" in
         MHI2_ER_AU37[xX]_P5089*|MHI2_ER_AU276_P5088*) ;;
-        *) wl_why "made for MHI2_ER_AU37x_P5089 and MHI2_ER_AU276_P5088 only, this unit runs $TRAIN" ;;
+        MHI2_CN_AU37[xX]_P0916*|MHI2_CN_AU37[xX]_P1003*) ;;
+        *) wl_why "made for A3 P5089, Q2 P5088 and CN P0916/P1003 only, this unit runs $TRAIN" ;;
     esac
 fi
 if [ "$WL" = "1" ] && [ "$RGI" = "0" ]; then
@@ -400,10 +409,10 @@ if [ "$WL" = "1" ]; then
     for f in lib/libcarplay_hook.so lib/librgd_wireless.so si/libsi_adapter.so si/si_startup \
              si/wifi_visible hooks/rc_local_manage.sh hooks/wireless_si_runtime.sh \
              hooks/wireless-daemon hooks/wireless_runtime hooks/wireless_autoconf \
-             patch/btstack/list patch/$WL_SI_PATCH/list pf/stock-sizes; do
+             patch/$WL_BT_PATCH/list patch/$WL_SI_PATCH/list pf/stock-sizes; do
         [ -f "$WL_PAY/$f" ] || { wl_why "missing payload file $WL_PAY/$f"; break; }
     done
-    [ "$WL" = "1" ] && [ ! -f "$BIN_DIR/wireless_resume.jar" ] && wl_why "missing payload file $BIN_DIR/wireless_resume.jar"
+    [ "$WL" = "1" ] && [ ! -f "$BIN_DIR/$WL_RESUME_JAR" ] && wl_why "missing payload file $BIN_DIR/$WL_RESUME_JAR"
 fi
 if [ "$WL" = "1" ]; then
     wl_stock_ok "$WL_BT" "$WL_BT_STOCK" || \
@@ -435,7 +444,7 @@ if [ "$WL" = "1" ]; then
 elif [ "$WIRELESS_CARPLAY" = "0" ] && [ "$WL_INSTALLED" = "1" ]; then
     say "wireless CarPlay: will be removed"
 else
-    say "wireless CarPlay: off (WIRELESS_CARPLAY installs it on A3 P5089 and Q2 P5088)"
+    say "wireless CarPlay: off (WIRELESS_CARPLAY installs it on A3 P5089, Q2 P5088, CN P0916/P1003)"
 fi
 
 if [ ! -f /mnt/app/armle/usr/lib/libiap2client.so.1 ]; then
@@ -1075,10 +1084,10 @@ if [ "$WL" = "1" ]; then
     # The programs themselves, last of the /mnt/app part: btstack patched in
     # place, smartphone_integrator replaced by a launcher that starts the
     # patched copy in $WL_SIW with the adapter.
-    wl_build btstack "$WL_BT.carplay-stock" "$WL_BT" || die "could not build the patched btstack"
+    wl_build "$WL_BT_PATCH" "$WL_BT.carplay-stock" "$WL_BT" || die "could not build the patched btstack"
     put_file "$WL_PAY/si/si_startup" "$WL_SI" 755 || die "could not put the smartphone_integrator launcher in place"
     put_file "$WL_PAY/lib/librgd_wireless.so" "$LIB_DIR/librgd_wireless.so" 755 || die "copy librgd_wireless.so failed"
-    put_file "$BIN_DIR/wireless_resume.jar" "$JARS_DIR/wireless_resume.jar" 755 || die "copy wireless_resume.jar failed"
+    put_file "$BIN_DIR/$WL_RESUME_JAR" "$JARS_DIR/wireless_resume.jar" 755 || die "copy $WL_RESUME_JAR failed"
     say "ok: btstack, smartphone_integrator, $LIB_DIR/librgd_wireless.so, $JARS_DIR/wireless_resume.jar"
 
     mkdir -p /mnt/persist/carplay/pairing && chmod 700 /mnt/persist/carplay /mnt/persist/carplay/pairing \
