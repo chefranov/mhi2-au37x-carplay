@@ -352,6 +352,10 @@ case "$TRAIN" in
         WL_BT_STOCK=1846432; WL_BT_PATCH=btstack.1846432
         WL_SI_STOCK=806703; WL_SI_PATCH=smartphone_integrator.806703
         WL_RESUME_JAR=wireless_resume_cn.jar ;;
+    MHI2_CN_AU37[xX]_P0817*)
+        WL_BT_STOCK=1846440; WL_BT_PATCH=btstack.1846440
+        WL_SI_STOCK=806523; WL_SI_PATCH=smartphone_integrator.806523
+        WL_RESUME_JAR=wireless_resume_cn0817.jar ;;
 esac
 WL_INSTALLED=0
 [ -f "$WL_SI.carplay-stock" ] && { [ -f /mnt/app/carplay_wireless ] || [ -f /mnt/app/carplay_wireless_off ]; } \
@@ -398,8 +402,8 @@ wl_pf() {
 if [ "$WL" = "1" ]; then
     case "$TRAIN" in
         MHI2_ER_AU37[xX]_P5089*|MHI2_ER_AU276_P5088*) ;;
-        MHI2_CN_AU37[xX]_P0916*|MHI2_CN_AU37[xX]_P1003*) ;;
-        *) wl_why "made for A3 P5089, Q2 P5088 and CN P0916/P1003 only, this unit runs $TRAIN" ;;
+        MHI2_CN_AU37[xX]_P0817*|MHI2_CN_AU37[xX]_P0916*|MHI2_CN_AU37[xX]_P1003*) ;;
+        *) wl_why "made for A3 P5089, Q2 P5088 and CN P0817/P0916/P1003 only, this unit runs $TRAIN" ;;
     esac
 fi
 if [ "$WL" = "1" ] && [ "$RGI" = "0" ]; then
@@ -444,7 +448,7 @@ if [ "$WL" = "1" ]; then
 elif [ "$WIRELESS_CARPLAY" = "0" ] && [ "$WL_INSTALLED" = "1" ]; then
     say "wireless CarPlay: will be removed"
 else
-    say "wireless CarPlay: off (WIRELESS_CARPLAY installs it on A3 P5089, Q2 P5088, CN P0916/P1003)"
+    say "wireless CarPlay: off (WIRELESS_CARPLAY installs it on A3 P5089, Q2 P5088, CN P0817/P0916/P1003)"
 fi
 
 if [ ! -f /mnt/app/armle/usr/lib/libiap2client.so.1 ]; then
