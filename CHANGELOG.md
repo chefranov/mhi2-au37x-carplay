@@ -3,6 +3,24 @@
 Each release is on the [Releases](https://github.com/chefranov/mhi2-au37x-carplay/releases)
 page, with a ready-made SD card archive.
 
+## v1.2.3 — 2026-12-18
+
+**Fixes**
+
+- **Calls over wireless CarPlay no longer sound high-pitched to the other person**
+  ([#98](https://github.com/chefranov/mhi2-au37x-carplay/issues/98)). The head unit records
+  the microphone at 16 kHz only, but the iPhone was also offered faster voice formats.
+- **Wireless CarPlay on Q2 P5088 can start.** v1.2.2 installed it there, but the receiver
+  did not recognise that build and stayed off.
+
+**New** (beta, not yet tried on a car)
+
+- **Wireless CarPlay on more firmware:** A3 `MHI2_ER_AU37x_P4203`, Chinese A3
+  `P0817`/`P0916`/`P1003`, Chinese Q2 `MHI2_CN_AU276_P1215` and Taiwanese Q2
+  `MHI2_TW_AU276_P0901`, each with patches of its own. Thanks to everyone who sent
+  files in [#99](https://github.com/chefranov/mhi2-au37x-carplay/issues/99).
+- **Touchpad cursor on Q2 `P1215` and `P0901`.**
+
 ## v1.2.2 — 2026-12-18
 
 **Fixes**
