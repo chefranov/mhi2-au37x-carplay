@@ -122,7 +122,13 @@ h3 { font-size: 19px; margin-bottom: 8px; }
   -webkit-background-clip: text; background-clip: text; color: transparent;
 }
 .hero .lead { margin: 0 auto clamp(16px, 3.5vh, 32px); font-size: 19px; }
-.hero-cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.hero-cta { gap: 12px; }
+/* button pairs: one row, every button as wide as the widest; stacked on phones */
+.hero-cta, .donate-buttons {
+  display: grid; grid-auto-flow: column; grid-auto-columns: 1fr;
+  width: max-content; max-width: 100%; margin-left: auto; margin-right: auto;
+}
+.hero-cta .btn, .donate-buttons .btn { justify-content: center; }
 .hero-points {
   list-style: none; margin: clamp(14px, 2.5vh, 22px) auto 0; padding: 0;
   display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 22px;
@@ -291,7 +297,7 @@ h3 { font-size: 19px; margin-bottom: 8px; }
 /* ------------------------------------------------------------ donate */
 .donate { text-align: center; }
 .donate .lead { margin: 0 auto 32px; }
-.donate-buttons { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+.donate-buttons { gap: 14px; }
 .btn-kofi { background: #ff5e5b; border-color: transparent; color: #fff; }
 .btn-kofi:hover { background: #ff7471; border-color: transparent; }
 .btn-mono { background: #111; border-color: #333; }
@@ -354,6 +360,9 @@ footer p { margin: 0 0 6px; }
   .brand { font-size: 15px; gap: 8px; min-width: 0; }
   .lang { flex-shrink: 0; }
   .lang a { padding-left: 8px; padding-right: 8px; }
+}
+@media (max-width: 640px) {
+  .hero-cta, .donate-buttons { grid-auto-flow: row; width: min(100%, 320px); }
 }
 @media (max-width: 360px) {
   .brand-text { display: none; }
