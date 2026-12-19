@@ -57,6 +57,29 @@
     }
   }
 
+  /* ------------------------------------------------------ hero points
+   * Never a lone label on a second line: one row, or three over two, or a
+   * column, whichever is the first that fits without wrapping. */
+  var points = document.querySelector(".hero-points");
+  function rowsOf(ul) {
+    var tops = [], li = ul.children;
+    for (var i = 0; i < li.length; i++)
+      if (tops.indexOf(li[i].offsetTop) < 0) tops.push(li[i].offsetTop);
+    return tops.length;
+  }
+  function layoutPoints() {
+    if (!points) return;
+    points.className = "hero-points";
+    if (rowsOf(points) <= 1) return;
+    points.className = "hero-points two";
+    if (rowsOf(points) <= 2) return;
+    points.className = "hero-points col";
+  }
+  layoutPoints();
+  window.addEventListener("resize", layoutPoints);
+  window.addEventListener("load", layoutPoints);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(layoutPoints);
+
   var CACHE = "mhi2cp-release";
   try {
     var cached = JSON.parse(sessionStorage.getItem(CACHE) || "null");
@@ -73,6 +96,7 @@
             return { name: a.name, size: a.size, browser_download_url: a.browser_download_url };
           }) };
         applyRelease(slim);
+        layoutPoints();
         try { sessionStorage.setItem(CACHE, JSON.stringify(slim)); } catch (e) { }
       })["catch"](function () { });
   }

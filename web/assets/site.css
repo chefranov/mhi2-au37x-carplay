@@ -125,9 +125,15 @@ h3 { font-size: 19px; margin-bottom: 8px; }
 .hero-points {
   list-style: none; margin: clamp(14px, 2.5vh, 22px) auto 0; padding: 0;
   display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 22px;
-  width: max-content; max-width: min(1120px, 94vw); position: relative; left: 50%; transform: translateX(-50%);
+  width: max-content; max-width: min(1280px, 96vw); position: relative; left: 50%; transform: translateX(-50%);
   color: var(--dim); font-size: 14px;
 }
+.hero-points li { white-space: nowrap; }
+/* site.js picks the layout: one row if it fits, else three over two, else a column */
+.hero-points.two::after { content: ""; flex-basis: 100%; order: 1; }
+.hero-points.two li:nth-child(n+4) { order: 2; }
+.hero-points.col { flex-direction: column; align-items: flex-start; gap: 6px; left: auto; transform: none; }
+.hero-points.col li { white-space: normal; }
 .hero-points b { color: var(--muted); font-weight: 600; }
 .hero-points i { width: 6px; height: 6px; border-radius: 50%; background: var(--ok); display: inline-block; vertical-align: middle; margin: -2px 7px 0 0; }
 
