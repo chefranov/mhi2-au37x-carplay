@@ -1,0 +1,157 @@
+/* MHI2 AU37x CarPlay patches - landing page.  Shared by every language. */
+(function () {
+  "use strict";
+
+  var REPO = "chefranov/mhi2-au37x-carplay";
+  var lang = document.documentElement.lang || "en";
+
+  /* ---------------------------------------------------------- latest release
+   * The page ships with the last release written in; the API only refreshes
+   * it, so the buttons work without JavaScript or when the API says no. */
+  function setText(sel, text) {
+    var els = document.querySelectorAll(sel);
+    for (var i = 0; i < els.length; i++) els[i].textContent = text;
+  }
+  function setHref(sel, href) {
+    var els = document.querySelectorAll(sel);
+    for (var i = 0; i < els.length; i++) els[i].href = href;
+  }
+  function mb(bytes) {
+    return (bytes / 1048576).toFixed(1).replace(".", lang === "en" ? "." : ",") + (lang === "en" ? " MB" : " МБ");
+  }
+
+  function applyRelease(rel) {
+    if (!rel || !rel.tag_name) return;
+    setText("[data-version]", rel.tag_name);
+    if (rel.published_at) {
+      var d = new Date(rel.published_at);
+      try {
+        setText("[data-date]", d.toLocaleDateString(lang, { year: "numeric", month: "long", day: "numeric" }));
+      } catch (e) {
+        setText("[data-date]", d.toISOString().slice(0, 10));
+      }
+    }
+    setHref("[data-release-page]", rel.html_url);
+    var assets = rel.assets || [];
+    for (var i = 0; i < assets.length; i++) {
+      var a = assets[i];
+      if (/-uninstall-sd\.zip$/.test(a.name)) {
+        setHref("[data-asset-uninstall]", a.browser_download_url);
+        setText("[data-size-uninstall]", mb(a.size));
+      } else if (/-sd\.zip$/.test(a.name)) {
+        setHref("[data-asset-sd]", a.browser_download_url);
+        setText("[data-size-sd]", mb(a.size));
+      } else if (a.name === "SHA256SUMS") {
+        setHref("[data-asset-sums]", a.browser_download_url);
+      }
+    }
+  }
+
+  var CACHE = "mhi2cp-release";
+  try {
+    var cached = JSON.parse(sessionStorage.getItem(CACHE) || "null");
+    if (cached) applyRelease(cached);
+  } catch (e) { /* private mode */ }
+  if (window.fetch) {
+    fetch("https://api.github.com/repos/" + REPO + "/releases/latest", {
+      headers: { Accept: "application/vnd.github+json" }
+    }).then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (rel) {
+        if (!rel) return;
+        var slim = { tag_name: rel.tag_name, published_at: rel.published_at, html_url: rel.html_url,
+          assets: (rel.assets || []).map(function (a) {
+            return { name: a.name, size: a.size, browser_download_url: a.browser_download_url };
+          }) };
+        applyRelease(slim);
+        try { sessionStorage.setItem(CACHE, JSON.stringify(slim)); } catch (e) { }
+      })["catch"](function () { });
+  }
+
+  /* ---------------------------------------------------------- hero maneuver
+   * One 9 s loop, read off the SVG's own clock so it stays in step with the
+   * scrolling map: the distance counts down on the card, the tile and the
+   * phone, and the tile's bar empties as the turn gets closer. */
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var svg = document.getElementById("hero-svg");
+  var card = document.getElementById("c-dist");
+  var dists = [card, document.getElementById("t-dist"), document.getElementById("m-dist")];
+  var bars = document.querySelectorAll("#t-bars rect");
+  /* the tile's frames: 135 of them (15 fps over the loop), 9 to a row,
+   * 315x230 each, captured from native/maneuver_render */
+  var tframes = document.getElementById("t-frames");
+  var FRAMES = 135, COLS = 9, FW = 315, FH = 230, lastFrame = -1;
+  var spd = document.getElementById("spd");
+  var needle = document.getElementById("spd-needle");
+  var unit = card ? card.getAttribute("data-unit") || " m" : " m";
+  var nowWord = card ? card.getAttribute("data-now") || "Now" : "Now";
+  var LOOP = 9, START = 400, last = "";
+  function frame() {
+    var p = (svg.getCurrentTime() % LOOP) / LOOP;
+    /* distance over the drive (0..0.92); the frames were captured on the
+     * same timeline, the fill running 0.22..0.92 */
+    var k = Math.min(1, p / 0.92);
+    var m = Math.max(0, Math.round(START * (1 - k) / 10) * 10);
+    var text = m > 0 ? m + unit : nowWord;
+    var n = Math.min(FRAMES - 1, Math.floor(p * FRAMES));
+    if (tframes && n !== lastFrame) {
+      lastFrame = n;
+      tframes.setAttribute("viewBox", (n % COLS) * FW + " " + Math.floor(n / COLS) * FH + " " + FW + " " + FH);
+    }
+    if (text !== last) {
+      last = text;
+      for (var i = 0; i < dists.length; i++) if (dists[i]) dists[i].textContent = text;
+      var lit = Math.ceil(bars.length * (1 - k));
+      for (var b = 0; b < bars.length; b++) bars[b].setAttribute("opacity", b >= bars.length - lit ? "1" : ".15");
+      var v = Math.round(k < 0.6 ? 48 : 48 - (k - 0.6) / 0.4 * 26);
+      if (spd) spd.textContent = String(v);
+      if (needle) needle.setAttribute("transform", "rotate(" + (135 + v * 1.05) + ")");
+    }
+    requestAnimationFrame(frame);
+  }
+  if (!reduce && svg && svg.getCurrentTime && card) requestAnimationFrame(frame);
+
+  /* ---------------------------------------------------------- install route
+   * Laid out top to bottom, the road has to end at the last stop's centre;
+   * how far that is from the bottom depends on the wrapped text. */
+  var route = document.querySelector(".route");
+  function routeEnd() {
+    var stops = route.querySelectorAll(".stop");
+    var last = stops[stops.length - 1], node = last && last.querySelector(".node");
+    if (!node) return;
+    route.style.setProperty("--route-end", (last.offsetHeight - node.offsetHeight / 2) + "px");
+  }
+  if (route) { routeEnd(); window.addEventListener("resize", routeEnd); }
+
+  /* ---------------------------------------------------------- lightbox
+   * A screenshot opens full size over the page; a click anywhere or Esc
+   * closes it.  Without <dialog> the link simply opens the image. */
+  var box = document.querySelector(".lightbox");
+  if (box && typeof box.showModal === "function") {
+    var big = box.querySelector("img");
+    var zooms = document.querySelectorAll(".shot .zoom");
+    for (var z = 0; z < zooms.length; z++) {
+      zooms[z].addEventListener("click", function (e) {
+        e.preventDefault();
+        var img = this.querySelector("img");
+        big.src = this.getAttribute("href");
+        big.alt = img ? img.alt : "";
+        box.showModal();
+      });
+    }
+    box.addEventListener("click", function () { box.close(); });
+    box.addEventListener("close", function () { big.removeAttribute("src"); });
+  }
+
+  /* ---------------------------------------------------------- reveal */
+  var items = document.querySelectorAll(".reveal");
+  if (reduce || !("IntersectionObserver" in window)) {
+    for (var j = 0; j < items.length; j++) items[j].classList.add("in");
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+      });
+    }, { rootMargin: "0px 0px -8% 0px" });
+    for (var n = 0; n < items.length; n++) io.observe(items[n]);
+  }
+})();

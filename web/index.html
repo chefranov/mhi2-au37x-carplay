@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CarPlay patches for Audi A3 8V and Q2 (MHI2) — map and maneuvers in the Virtual Cockpit</title>
+<meta name="description" content="Free patches for the MHI2 head unit of the Audi A3 8V and Q2: the CarPlay map and turn-by-turn maneuvers in the Virtual Cockpit, cover art, calls in the cluster, wireless CarPlay without an adapter.">
+<meta property="og:title" content="CarPlay patches for Audi A3 8V and Q2">
+<meta property="og:description" content="The CarPlay map and maneuvers in the Virtual Cockpit, cover art, calls in the cluster, wireless CarPlay. Free.">
+<meta property="og:image" content="https://chefranov.github.io/mhi2-au37x-carplay/assets/img/og-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The CarPlay map and a turn arrow in the Audi Virtual Cockpit">
+<meta name="twitter:image" content="https://chefranov.github.io/mhi2-au37x-carplay/assets/img/og-en.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://chefranov.github.io/mhi2-au37x-carplay/">
+<meta property="og:site_name" content="A3/Q2 CarPlay Patches">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0a0c0f">
+<link rel="canonical" href="https://chefranov.github.io/mhi2-au37x-carplay/">
+<!-- schema:begin (written by web/i18n/build.py) -->
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebSite",
+   "@id": "https://chefranov.github.io/mhi2-au37x-carplay/#site",
+   "url": "https://chefranov.github.io/mhi2-au37x-carplay/",
+   "name": "A3/Q2 CarPlay Patches",
+   "inLanguage": [
+    "en",
+    "uk",
+    "ru"
+   ]
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://chefranov.github.io/mhi2-au37x-carplay/#page",
+   "url": "https://chefranov.github.io/mhi2-au37x-carplay/",
+   "name": "CarPlay patches for Audi A3 8V and Q2 (MHI2) — map and maneuvers in the Virtual Cockpit",
+   "description": "Free patches for the MHI2 head unit of the Audi A3 8V and Q2: the CarPlay map and turn-by-turn maneuvers in the Virtual Cockpit, cover art, calls in the cluster, wireless CarPlay without an adapter.",
+   "inLanguage": "en",
+   "isPartOf": {
+    "@id": "https://chefranov.github.io/mhi2-au37x-carplay/#site"
+   },
+   "primaryImageOfPage": "https://chefranov.github.io/mhi2-au37x-carplay/assets/img/og-en.png",
+   "mainEntity": {
+    "@id": "https://chefranov.github.io/mhi2-au37x-carplay/#app"
+   }
+  },
+  {
+   "@type": "SoftwareApplication",
+   "@id": "https://chefranov.github.io/mhi2-au37x-carplay/#app",
+   "name": "A3/Q2 CarPlay Patches",
+   "alternateName": "mhi2-au37x-carplay",
+   "description": "Free patches for the MHI2 head unit of the Audi A3 8V and Q2: the CarPlay map and turn-by-turn maneuvers in the Virtual Cockpit, cover art, calls in the cluster, wireless CarPlay without an adapter.",
+   "url": "https://chefranov.github.io/mhi2-au37x-carplay/",
+   "image": "https://chefranov.github.io/mhi2-au37x-carplay/assets/img/og-en.png",
+   "applicationCategory": "UtilitiesApplication",
+   "operatingSystem": "Audi MHI2 (MIB2 High) head unit, QNX",
+   "softwareVersion": "1.2.6",
+   "datePublished": "2026-12-19",
+   "downloadUrl": "https://github.com/chefranov/mhi2-au37x-carplay/releases/download/v1.2.6/mhi2-au37x-carplay-v1.2.6-sd.zip",
+   "installUrl": "https://chefranov.github.io/mhi2-au37x-carplay/#install",
+   "releaseNotes": "https://github.com/chefranov/mhi2-au37x-carplay/releases/tag/v1.2.6",
+   "license": "https://github.com/chefranov/mhi2-au37x-carplay/blob/main/LICENSE",
+   "sameAs": "https://github.com/chefranov/mhi2-au37x-carplay",
+   "isAccessibleForFree": true,
+   "inLanguage": "en",
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "author": {
+    "@type": "Person",
+    "name": "Yevhen Chefranov",
+    "url": "https://github.com/chefranov"
+   },
+   "publisher": {
+    "@type": "Person",
+    "name": "Yevhen Chefranov",
+    "url": "https://github.com/chefranov"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://chefranov.github.io/mhi2-au37x-carplay/#faq",
+   "inLanguage": "en",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Can it damage the MMI?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The installer only adds files and keeps the originals beside them, and the uninstall archive puts everything back. If the MMI ever fails to start, the recovery guide gets it back. Use it at your own risk all the same."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does it work with a wireless adapter?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "CarPlay itself, cover art and the arrows do. The map in the cluster needs the iPhone by cable or the built-in wireless CarPlay: most adapters don't pass the cluster's video stream."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Will my phone still have internet on wireless CarPlay?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes, over mobile data. While wireless CarPlay runs, the iPhone's Wi-Fi is taken by the car, as in any car with wireless CarPlay."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Which navigation apps show up in the cluster?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Any app that draws a CarPlay map: Apple Maps, Google Maps, Waze and others. Arrows come from the apps that send maneuvers to the car; Apple Maps and Google Maps do."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do I need M.I.B.?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "For the SD-card install, yes: M.I.B. is what runs the script. With a network cable and SSH you can install without it."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Something doesn't work. Where do I ask?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Open an issue on GitHub with your firmware version. Logs can be copied to an SD card right from the CarPlay settings."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+<!-- schema:end -->
+<link rel="alternate" hreflang="en" href="https://chefranov.github.io/mhi2-au37x-carplay/">
+<link rel="alternate" hreflang="uk" href="https://chefranov.github.io/mhi2-au37x-carplay/uk/">
+<link rel="alternate" hreflang="ru" href="https://chefranov.github.io/mhi2-au37x-carplay/ru/">
+<link rel="alternate" hreflang="x-default" href="https://chefranov.github.io/mhi2-au37x-carplay/">
+<link rel="stylesheet" href="assets/site.css?v=11">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2330d158'/%3E%3Cpath d='M9 21l7-11 7 11-7-3z' fill='white'/%3E%3C/svg%3E">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#">
+      <span class="brand-mark"><svg width="16" height="16" viewBox="0 0 24 24" fill="#fff"><path d="M5 19l7-14 7 14-7-4z"/></svg></span>
+      A3/Q2 CarPlay Patches
+    </a>
+    <nav>
+      <a href="#features">Features</a>
+      <a href="#install">Install</a>
+      <a href="#compatibility">Compatibility</a>
+      <a href="#faq">FAQ</a>
+      <a href="https://github.com/chefranov/mhi2-au37x-carplay">GitHub</a>
+    </nav>
+    <div class="lang" aria-label="Language">
+      <a href="./" aria-current="page" hreflang="en" lang="en">EN</a>
+      <a href="uk/" hreflang="uk" lang="uk">UK</a>
+      <a href="ru/" hreflang="ru" lang="ru">RU</a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- ============================================================ hero -->
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-text">
+      <p class="eyebrow">Audi A3 8V · Q2 · MHI2 head unit</p>
+      <h1>Your iPhone's map,<br><span class="grad">right in the Virtual Cockpit</span></h1>
+      <p class="lead">Free patches for the MMI: the CarPlay map and turn-by-turn arrows in the cluster, album art, calls on the cluster's phone tab, and CarPlay without a cable.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" data-asset-sd href="https://github.com/chefranov/mhi2-au37x-carplay/releases/download/v1.2.6/mhi2-au37x-carplay-v1.2.6-sd.zip">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 19h16"/></svg>
+          Download <span data-version>v1.2.6</span>
+        </a>
+        <a class="btn" href="#install">How to install</a>
+      </div>
+      <ul class="hero-points">
+        <li><i></i>Latest <b data-version>v1.2.6</b> · <span data-date>December 19, 2026</span></li>
+        <li><i></i><b>Apple Maps, Google Maps, Waze</b> in the cluster</li>
+        <li><i></i>Installed from an <b>SD card</b></li>
+        <li><i></i>Fully <b>reversible</b></li>
+        <li><i></i><b>Free</b></li>
+      </ul>
+    </div>
+
+    <div class="stage" aria-hidden="true">
+      <svg id="hero-svg" viewBox="0 0 830 316">
+        <defs>
+          <linearGradient id="g-hood" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#1c2128"/><stop offset=".45" stop-color="#0c0f13"/><stop offset="1" stop-color="#060709"/>
+          </linearGradient>
+          <linearGradient id="g-glass" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#ffffff" stop-opacity=".10"/><stop offset=".25" stop-color="#ffffff" stop-opacity="0"/>
+          </linearGradient>
+          <linearGradient id="g-chrome" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#e9edf2"/><stop offset=".5" stop-color="#8b939d"/><stop offset="1" stop-color="#d5dae0"/>
+          </linearGradient>
+          <linearGradient id="g-sky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#1d3f97"/><stop offset="1" stop-color="#2a5bd0"/>
+          </linearGradient>
+          <!-- the cluster's map, in the photo's pixel space (the cluster group is scaled) -->
+          <pattern id="p-vc" x="984" y="120" width="220" height="200" patternUnits="userSpaceOnUse">
+            <rect width="220" height="200" fill="#2d68dc"/>
+            <rect x="22" y="22" width="80" height="62" rx="3" fill="#4a86ee"/>
+            <rect x="120" y="22" width="78" height="40" rx="3" fill="#3f7be8"/>
+            <rect x="22" y="104" width="54" height="74" rx="3" fill="#3f7be8"/>
+            <rect x="96" y="84" width="102" height="94" rx="3" fill="#2660d2"/>
+            <rect x="118" y="104" width="40" height="30" rx="2" fill="#4f8bf0"/>
+            <path d="M0 0H220M0 0V200" stroke="#bcd3fb" stroke-width="11"/>
+            <path d="M110 0V200" stroke="#86acf0" stroke-width="4" opacity=".55"/>
+          </pattern>
+          <!-- the visible display: the factory A3/Q2 active-area outline
+               (stage3/testtools/test_images_bosch/A3Q2_active_area_1440x540.png),
+               mirrored to be exactly symmetric and smoothed through its vertices -->
+          <path id="vc-shape" d="M774.0 533.0C696.5 533.0 607.4 533.6 541.5 538.5C475.6 543.3 417.1 558.4 378.5 562.1C340.0 565.9 338.2 562.6 310.3 561.0C282.3 559.5 236.7 556.2 210.9 552.7C185.1 549.2 168.7 544.2 155.5 540.0C142.3 535.8 141.7 534.9 131.9 527.5C122.1 520.2 107.6 509.5 96.8 495.9C85.9 482.4 76.0 463.7 66.9 446.1C57.8 428.4 48.8 408.1 42.0 390.1C35.2 372.0 30.7 359.8 26.4 337.8C22.0 315.9 17.2 275.5 15.8 258.1C14.3 240.8 15.6 243.5 17.7 233.6C19.8 223.8 22.7 210.0 28.4 199.0C34.0 187.9 41.8 178.2 51.6 167.4C61.4 156.6 72.2 145.8 87.0 134.1C101.7 122.4 125.1 106.8 140.1 97.4C155.0 88.0 159.3 85.7 176.7 77.9C194.0 70.0 222.7 57.9 244.0 50.1C265.3 42.2 277.7 37.7 304.5 30.7C331.2 23.7 382.2 9.7 404.3 8.1C426.5 6.6 424.0 17.6 437.6 21.5C451.3 25.3 430.1 28.4 486.1 31.1C542.2 33.8 678.0 37.6 774.0 37.6C870.0 37.6 1005.8 33.8 1061.9 31.1C1117.9 28.4 1096.7 25.3 1110.4 21.5C1124.0 17.6 1121.5 6.6 1143.7 8.1C1165.8 9.7 1216.8 23.7 1243.5 30.7C1270.3 37.7 1282.7 42.2 1304.0 50.1C1325.3 57.9 1354.0 70.0 1371.3 77.9C1388.7 85.7 1393.0 88.0 1407.9 97.4C1422.9 106.8 1446.3 122.4 1461.0 134.1C1475.8 145.8 1486.6 156.6 1496.4 167.4C1506.2 178.2 1514.0 187.9 1519.6 199.0C1525.3 210.0 1528.2 223.8 1530.3 233.6C1532.4 243.5 1533.7 240.8 1532.2 258.1C1530.8 275.5 1526.0 315.9 1521.6 337.8C1517.3 359.8 1512.8 372.0 1506.0 390.1C1499.2 408.1 1490.2 428.4 1481.1 446.1C1472.0 463.7 1462.1 482.4 1451.2 495.9C1440.4 509.5 1425.9 520.2 1416.1 527.5C1406.3 534.9 1405.7 535.8 1392.5 540.0C1379.3 544.2 1362.9 549.2 1337.1 552.7C1311.3 556.2 1265.7 559.5 1237.7 561.0C1209.8 562.6 1208.0 565.9 1169.5 562.1C1130.9 558.4 1072.4 543.3 1006.5 538.5C940.6 533.6 851.5 533.0 774.0 533.0Z"/>
+          <clipPath id="clip-vc"><use href="#vc-shape"/></clipPath>
+          <clipPath id="clip-dial-l"><use href="#vc-shape" transform="translate(-250 -420)"/></clipPath>
+          <clipPath id="clip-dial-r"><use href="#vc-shape" transform="translate(-1298 -420)"/></clipPath>
+          <clipPath id="clip-ahead"><rect x="0" y="-400" width="1548" height="738"/></clipPath>
+          <clipPath id="clip-vc-map"><rect width="1548" height="476"/></clipPath>
+          <clipPath id="clip-mmi"><rect x="782" y="132" width="376" height="222" rx="4"/></clipPath>
+          <linearGradient id="g-road-v" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#484d56" stop-opacity="0"/><stop offset=".35" stop-color="#484d56"/><stop offset="1" stop-color="#4b5059"/>
+          </linearGradient>
+          <linearGradient id="g-edge-v" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#c3cad6" stop-opacity="0"/><stop offset=".4" stop-color="#c3cad6"/>
+          </linearGradient>
+          <linearGradient id="g-road-h" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#484d56" stop-opacity="0"/><stop offset=".22" stop-color="#484d56"/><stop offset=".78" stop-color="#484d56"/><stop offset="1" stop-color="#484d56" stop-opacity="0"/>
+          </linearGradient>
+          <linearGradient id="g-edge-h" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#c3cad6" stop-opacity="0"/><stop offset=".22" stop-color="#c3cad6"/><stop offset=".78" stop-color="#c3cad6"/><stop offset="1" stop-color="#c3cad6" stop-opacity="0"/>
+          </linearGradient>
+          <linearGradient id="g-tile" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#55575b"/><stop offset="1" stop-color="#3e4044"/>
+          </linearGradient>
+          <filter id="f-soft" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="4"/></filter>
+          <path id="turn-left" d="M30 34V18Q30 12 24 12H10V5L0 15 10 25V18H24V34Z"/>
+        </defs>
+
+        <!-- ======================= Virtual Cockpit ======================= -->
+        <g transform="translate(12 10) scale(.52)">
+          <use href="#vc-shape" fill="#020304"/>
+          <g clip-path="url(#clip-vc)">
+            <!-- map: everything above the black band -->
+            <g clip-path="url(#clip-vc-map)">
+              <rect x="0" y="0" width="1548" height="476" fill="#2c69dc"/>
+              <g>
+                <g>
+                  <rect x="-106" y="-286" width="45" height="43" rx="2" fill="#4a8ff2"/>
+                  <rect x="-106" y="-235" width="45" height="70" rx="2" fill="#3b7fea"/>
+                  <rect x="-106" y="-157" width="45" height="45" rx="2" fill="#4287ee"/>
+                  <rect x="-53" y="-286" width="30" height="23" rx="2" fill="#4a8ff2"/>
+                  <rect x="-53" y="-255" width="30" height="33" rx="2" fill="#5598f4"/>
+                  <rect x="-53" y="-152" width="30" height="40" rx="2" fill="#4a8ff2"/>
+                  <rect x="-15" y="-286" width="99" height="55" rx="2" fill="#4287ee"/>
+                  <rect x="-15" y="-223" width="99" height="20" rx="2" fill="#4287ee"/>
+                  <rect x="-15" y="-195" width="99" height="36" rx="2" fill="#4a8ff2"/>
+                  <rect x="-15" y="-151" width="99" height="39" rx="2" fill="#4287ee"/>
+                  <rect x="92" y="-286" width="39" height="55" rx="2" fill="#4287ee"/>
+                  <rect x="92" y="-223" width="39" height="41" rx="2" fill="#4a8ff2"/>
+                  <rect x="92" y="-174" width="39" height="54" rx="2" fill="#4287ee"/>
+                  <rect x="-106" y="-76" width="94" height="45" rx="2" fill="#5598f4"/>
+                  <rect x="-106" y="40" width="94" height="41" rx="2" fill="#4287ee"/>
+                  <rect x="-4" y="-76" width="57" height="23" rx="2" fill="#5598f4"/>
+                  <rect x="-4" y="-45" width="57" height="39" rx="2" fill="#3b7fea"/>
+                  <rect x="-4" y="66" width="57" height="25" rx="2" fill="#4287ee"/>
+                  <rect x="61" y="-41" width="69" height="44" rx="2" fill="#4a8ff2"/>
+                  <rect x="61" y="11" width="69" height="66" rx="2" fill="#3b7fea"/>
+                  <rect x="-106" y="131" width="70" height="56" rx="2" fill="#5598f4"/>
+                  <rect x="-106" y="225" width="70" height="21" rx="2" fill="#4a8ff2"/>
+                  <rect x="-28" y="131" width="33" height="64" rx="2" fill="#5598f4"/>
+                  <rect x="-28" y="203" width="33" height="36" rx="2" fill="#3b7fea"/>
+                  <rect x="13" y="131" width="28" height="47" rx="2" fill="#4a8ff2"/>
+                  <rect x="13" y="186" width="28" height="49" rx="2" fill="#3b7fea"/>
+                  <rect x="49" y="131" width="42" height="65" rx="2" fill="#5598f4"/>
+                  <rect x="49" y="204" width="42" height="42" rx="2" fill="#5598f4"/>
+                  <rect x="99" y="131" width="39" height="53" rx="2" fill="#4287ee"/>
+                  <rect x="99" y="192" width="39" height="54" rx="2" fill="#3b7fea"/>
+                  <rect x="-106" y="351" width="71" height="32" rx="2" fill="#4287ee"/>
+                  <rect x="-27" y="282" width="45" height="32" rx="2" fill="#4a8ff2"/>
+                  <rect x="-27" y="379" width="45" height="19" rx="2" fill="#4a8ff2"/>
+                  <rect x="26" y="282" width="44" height="44" rx="2" fill="#3b7fea"/>
+                  <rect x="26" y="334" width="44" height="26" rx="2" fill="#4a8ff2"/>
+                  <rect x="78" y="282" width="60" height="43" rx="2" fill="#5598f4"/>
+                  <rect x="78" y="333" width="60" height="24" rx="2" fill="#5598f4"/>
+                  <rect x="78" y="365" width="60" height="21" rx="2" fill="#4287ee"/>
+                  <rect x="-106" y="434" width="40" height="39" rx="2" fill="#4a8ff2"/>
+                  <rect x="-106" y="481" width="40" height="18" rx="2" fill="#4a8ff2"/>
+                  <rect x="-106" y="507" width="40" height="41" rx="2" fill="#4a8ff2"/>
+                  <rect x="-106" y="556" width="40" height="31" rx="2" fill="#4287ee"/>
+                  <rect x="-58" y="434" width="58" height="40" rx="2" fill="#5598f4"/>
+                  <rect x="-58" y="482" width="58" height="25" rx="2" fill="#5598f4"/>
+                  <rect x="-58" y="515" width="58" height="47" rx="2" fill="#3b7fea"/>
+                  <rect x="-58" y="570" width="58" height="23" rx="2" fill="#3b7fea"/>
+                  <rect x="8" y="490" width="59" height="28" rx="2" fill="#4287ee"/>
+                  <rect x="8" y="526" width="59" height="51" rx="2" fill="#4a8ff2"/>
+                  <rect x="75" y="479" width="63" height="23" rx="2" fill="#3b7fea"/>
+                  <rect x="75" y="510" width="63" height="51" rx="2" fill="#4287ee"/>
+                  <rect x="75" y="569" width="63" height="29" rx="2" fill="#3b7fea"/>
+                  <rect x="174" y="-286" width="50" height="69" rx="2" fill="#5598f4"/>
+                  <rect x="174" y="-136" width="50" height="24" rx="2" fill="#3b7fea"/>
+                  <rect x="232" y="-259" width="29" height="48" rx="2" fill="#3b7fea"/>
+                  <rect x="269" y="-286" width="72" height="23" rx="2" fill="#4287ee"/>
+                  <rect x="269" y="-255" width="72" height="48" rx="2" fill="#4287ee"/>
+                  <rect x="269" y="-199" width="72" height="48" rx="2" fill="#4a8ff2"/>
+                  <rect x="349" y="-286" width="49" height="69" rx="2" fill="#4a8ff2"/>
+                  <rect x="349" y="-159" width="49" height="47" rx="2" fill="#4287ee"/>
+                  <rect x="174" y="-45" width="68" height="64" rx="2" fill="#5598f4"/>
+                  <rect x="250" y="-40" width="46" height="19" rx="2" fill="#5598f4"/>
+                  <rect x="250" y="-13" width="46" height="69" rx="2" fill="#5598f4"/>
+                  <rect x="304" y="-76" width="45" height="53" rx="2" fill="#4a8ff2"/>
+                  <rect x="304" y="11" width="45" height="64" rx="2" fill="#4287ee"/>
+                  <rect x="357" y="-38" width="41" height="31" rx="2" fill="#4287ee"/>
+                  <rect x="357" y="1" width="41" height="36" rx="2" fill="#3b7fea"/>
+                  <rect x="357" y="45" width="41" height="34" rx="2" fill="#4287ee"/>
+                  <rect x="174" y="131" width="232" height="123" rx="3" fill="#2458c8" opacity=".55"/>
+                  <rect x="174" y="131" width="71" height="47" rx="2" fill="#5598f4"/>
+                  <rect x="253" y="131" width="90" height="26" rx="2" fill="#4a8ff2"/>
+                  <rect x="253" y="165" width="90" height="46" rx="2" fill="#4a8ff2"/>
+                  <rect x="351" y="131" width="47" height="27" rx="2" fill="#4a8ff2"/>
+                  <rect x="351" y="166" width="47" height="53" rx="2" fill="#5598f4"/>
+                  <rect x="351" y="227" width="47" height="19" rx="2" fill="#4a8ff2"/>
+                  <rect x="174" y="282" width="232" height="124" rx="3" fill="#2458c8" opacity=".55"/>
+                  <rect x="174" y="282" width="61" height="20" rx="2" fill="#5598f4"/>
+                  <rect x="174" y="310" width="61" height="53" rx="2" fill="#4a8ff2"/>
+                  <rect x="174" y="371" width="61" height="27" rx="2" fill="#4287ee"/>
+                  <rect x="243" y="282" width="61" height="46" rx="2" fill="#5598f4"/>
+                  <rect x="312" y="362" width="86" height="26" rx="2" fill="#5598f4"/>
+                  <rect x="174" y="434" width="35" height="60" rx="2" fill="#4a8ff2"/>
+                  <rect x="174" y="502" width="35" height="31" rx="2" fill="#4a8ff2"/>
+                  <rect x="174" y="541" width="35" height="57" rx="2" fill="#3b7fea"/>
+                  <rect x="217" y="476" width="44" height="47" rx="2" fill="#4a8ff2"/>
+                  <rect x="269" y="502" width="46" height="28" rx="2" fill="#5598f4"/>
+                  <rect x="269" y="538" width="46" height="39" rx="2" fill="#3b7fea"/>
+                  <rect x="323" y="434" width="66" height="23" rx="2" fill="#4a8ff2"/>
+                  <rect x="323" y="465" width="66" height="39" rx="2" fill="#5598f4"/>
+                  <rect x="323" y="512" width="66" height="63" rx="2" fill="#3b7fea"/>
+                  <rect x="434" y="-195" width="63" height="68" rx="2" fill="#4a8ff2"/>
+                  <rect x="505" y="-286" width="36" height="34" rx="2" fill="#4287ee"/>
+                  <rect x="505" y="-244" width="36" height="35" rx="2" fill="#5598f4"/>
+                  <rect x="549" y="-286" width="59" height="43" rx="2" fill="#5598f4"/>
+                  <rect x="549" y="-235" width="59" height="62" rx="2" fill="#3b7fea"/>
+                  <rect x="549" y="-136" width="59" height="24" rx="2" fill="#4a8ff2"/>
+                  <rect x="616" y="-286" width="28" height="19" rx="2" fill="#3b7fea"/>
+                  <rect x="616" y="-259" width="28" height="23" rx="2" fill="#4287ee"/>
+                  <rect x="616" y="-228" width="28" height="22" rx="2" fill="#4a8ff2"/>
+                  <rect x="616" y="-198" width="28" height="47" rx="2" fill="#5598f4"/>
+                  <rect x="616" y="-143" width="28" height="31" rx="2" fill="#4a8ff2"/>
+                  <rect x="434" y="-43" width="56" height="34" rx="2" fill="#4287ee"/>
+                  <rect x="434" y="-1" width="56" height="37" rx="2" fill="#4287ee"/>
+                  <rect x="434" y="44" width="56" height="36" rx="2" fill="#4287ee"/>
+                  <rect x="498" y="-28" width="60" height="34" rx="2" fill="#4a8ff2"/>
+                  <rect x="498" y="14" width="60" height="64" rx="2" fill="#4287ee"/>
+                  <rect x="566" y="-76" width="78" height="48" rx="2" fill="#5598f4"/>
+                  <rect x="566" y="-20" width="78" height="24" rx="2" fill="#5598f4"/>
+                  <rect x="566" y="12" width="78" height="60" rx="2" fill="#5598f4"/>
+                  <rect x="434" y="131" width="65" height="62" rx="2" fill="#4287ee"/>
+                  <rect x="434" y="201" width="65" height="39" rx="2" fill="#4287ee"/>
+                  <rect x="507" y="179" width="77" height="67" rx="2" fill="#4a8ff2"/>
+                  <rect x="592" y="131" width="52" height="45" rx="2" fill="#4a8ff2"/>
+                  <rect x="434" y="282" width="62" height="56" rx="2" fill="#3b7fea"/>
+                  <rect x="434" y="346" width="62" height="20" rx="2" fill="#4287ee"/>
+                  <rect x="434" y="374" width="62" height="24" rx="2" fill="#3b7fea"/>
+                  <rect x="504" y="329" width="72" height="53" rx="2" fill="#4a8ff2"/>
+                  <rect x="584" y="282" width="60" height="31" rx="2" fill="#4a8ff2"/>
+                  <rect x="584" y="321" width="60" height="39" rx="2" fill="#5598f4"/>
+                  <rect x="584" y="368" width="60" height="30" rx="2" fill="#4287ee"/>
+                  <rect x="434" y="434" width="218" height="172" rx="3" fill="#2458c8" opacity=".55"/>
+                  <rect x="434" y="434" width="26" height="23" rx="2" fill="#4a8ff2"/>
+                  <rect x="434" y="465" width="26" height="27" rx="2" fill="#4a8ff2"/>
+                  <rect x="434" y="500" width="26" height="43" rx="2" fill="#3b7fea"/>
+                  <rect x="434" y="551" width="26" height="47" rx="2" fill="#4287ee"/>
+                  <rect x="468" y="434" width="102" height="42" rx="2" fill="#5598f4"/>
+                  <rect x="468" y="484" width="102" height="27" rx="2" fill="#4287ee"/>
+                  <rect x="578" y="434" width="66" height="64" rx="2" fill="#4287ee"/>
+                  <rect x="578" y="506" width="66" height="51" rx="2" fill="#4a8ff2"/>
+                  <rect x="578" y="565" width="66" height="33" rx="2" fill="#4287ee"/>
+                  <rect x="680" y="-286" width="275" height="182" rx="3" fill="#2458c8" opacity=".55"/>
+                  <rect x="680" y="-286" width="31" height="26" rx="2" fill="#4a8ff2"/>
+                  <rect x="680" y="-202" width="31" height="53" rx="2" fill="#4a8ff2"/>
+                  <rect x="680" y="-141" width="31" height="29" rx="2" fill="#4287ee"/>
+                  <rect x="719" y="-286" width="88" height="34" rx="2" fill="#4a8ff2"/>
+                  <rect x="719" y="-171" width="88" height="52" rx="2" fill="#4a8ff2"/>
+                  <rect x="815" y="-244" width="86" height="72" rx="2" fill="#4287ee"/>
+                  <rect x="815" y="-164" width="86" height="32" rx="2" fill="#5598f4"/>
+                  <rect x="909" y="-286" width="38" height="72" rx="2" fill="#5598f4"/>
+                  <rect x="909" y="-206" width="38" height="61" rx="2" fill="#4a8ff2"/>
+                  <rect x="909" y="-137" width="38" height="25" rx="2" fill="#4287ee"/>
+                  <rect x="680" y="-76" width="275" height="179" rx="3" fill="#2458c8" opacity=".55"/>
+                  <rect x="680" y="-76" width="44" height="39" rx="2" fill="#3b7fea"/>
+                  <rect x="680" y="-29" width="44" height="57" rx="2" fill="#4a8ff2"/>
+                  <rect x="680" y="36" width="44" height="48" rx="2" fill="#3b7fea"/>
+                  <rect x="732" y="-76" width="38" height="62" rx="2" fill="#5598f4"/>
+                  <rect x="732" y="-6" width="38" height="36" rx="2" fill="#3b7fea"/>
+                  <rect x="732" y="38" width="38" height="47" rx="2" fill="#4a8ff2"/>
+                  <rect x="778" y="-76" width="96" height="30" rx="2" fill="#4a8ff2"/>
+                  <rect x="778" y="-38" width="96" height="48" rx="2" fill="#5598f4"/>
+                  <rect x="882" y="-37" width="65" height="31" rx="2" fill="#4a8ff2"/>
+                  <rect x="882" y="2" width="65" height="27" rx="2" fill="#3b7fea"/>
+                  <rect x="882" y="37" width="65" height="41" rx="2" fill="#3b7fea"/>
+                  <rect x="680" y="131" width="72" height="32" rx="2" fill="#5598f4"/>
+                  <rect x="680" y="171" width="72" height="43" rx="2" fill="#4a8ff2"/>
+                  <rect x="680" y="222" width="72" height="24" rx="2" fill="#5598f4"/>
+                  <rect x="760" y="131" width="64" height="64" rx="2" fill="#3b7fea"/>
+                  <rect x="760" y="203" width="64" height="42" rx="2" fill="#3b7fea"/>
+                  <rect x="832" y="131" width="26" height="38" rx="2" fill="#5598f4"/>
+                  <rect x="832" y="210" width="26" height="30" rx="2" fill="#3b7fea"/>
+                  <rect x="866" y="131" width="58" height="41" rx="2" fill="#5598f4"/>
+                  <rect x="866" y="180" width="58" height="55" rx="2" fill="#5598f4"/>
+                  <rect x="680" y="282" width="32" height="35" rx="2" fill="#3b7fea"/>
+                  <rect x="720" y="282" width="57" height="35" rx="2" fill="#3b7fea"/>
+                  <rect x="720" y="325" width="57" height="30" rx="2" fill="#5598f4"/>
+                  <rect x="785" y="282" width="77" height="53" rx="2" fill="#4a8ff2"/>
+                  <rect x="785" y="372" width="77" height="26" rx="2" fill="#4287ee"/>
+                  <rect x="870" y="282" width="62" height="49" rx="2" fill="#4287ee"/>
+                  <rect x="870" y="339" width="62" height="28" rx="2" fill="#3b7fea"/>
+                  <rect x="870" y="375" width="62" height="23" rx="2" fill="#3b7fea"/>
+                  <rect x="680" y="434" width="56" height="37" rx="2" fill="#5598f4"/>
+                  <rect x="680" y="479" width="56" height="25" rx="2" fill="#4287ee"/>
+                  <rect x="680" y="512" width="56" height="22" rx="2" fill="#5598f4"/>
+                  <rect x="680" y="542" width="56" height="53" rx="2" fill="#3b7fea"/>
+                  <rect x="744" y="434" width="83" height="45" rx="2" fill="#4287ee"/>
+                  <rect x="744" y="487" width="83" height="33" rx="2" fill="#3b7fea"/>
+                  <rect x="744" y="528" width="83" height="53" rx="2" fill="#4287ee"/>
+                  <rect x="916" y="434" width="31" height="44" rx="2" fill="#4287ee"/>
+                  <rect x="916" y="486" width="31" height="42" rx="2" fill="#4a8ff2"/>
+                  <rect x="916" y="536" width="31" height="49" rx="2" fill="#3b7fea"/>
+                  <rect x="983" y="-286" width="228" height="182" rx="3" fill="#2458c8" opacity=".55"/>
+                  <rect x="983" y="-286" width="90" height="51" rx="2" fill="#4287ee"/>
+                  <rect x="983" y="-227" width="90" height="23" rx="2" fill="#4287ee"/>
+                  <rect x="983" y="-196" width="90" height="42" rx="2" fill="#5598f4"/>
+                  <rect x="1081" y="-286" width="28" height="26" rx="2" fill="#5598f4"/>
+                  <rect x="1081" y="-252" width="28" height="55" rx="2" fill="#4a8ff2"/>
+                  <rect x="1081" y="-138" width="28" height="26" rx="2" fill="#5598f4"/>
+                  <rect x="1117" y="-245" width="83" height="32" rx="2" fill="#4a8ff2"/>
+                  <rect x="1117" y="-205" width="83" height="70" rx="2" fill="#5598f4"/>
+                  <rect x="983" y="-76" width="228" height="179" rx="3" fill="#2458c8" opacity=".55"/>
+                  <rect x="983" y="-50" width="31" height="32" rx="2" fill="#4a8ff2"/>
+                  <rect x="983" y="-10" width="31" height="59" rx="2" fill="#4287ee"/>
+                  <rect x="983" y="57" width="31" height="38" rx="2" fill="#5598f4"/>
+                  <rect x="1022" y="-76" width="40" height="24" rx="2" fill="#4287ee"/>
+                  <rect x="1022" y="-44" width="40" height="42" rx="2" fill="#4a8ff2"/>
+                  <rect x="1022" y="6" width="40" height="18" rx="2" fill="#5598f4"/>
+                  <rect x="1070" y="-76" width="57" height="48" rx="2" fill="#4287ee"/>
+                  <rect x="1070" y="7" width="57" height="63" rx="2" fill="#4a8ff2"/>
+                  <rect x="1135" y="-76" width="28" height="30" rx="2" fill="#5598f4"/>
+                  <rect x="1135" y="-38" width="28" height="23" rx="2" fill="#5598f4"/>
+                  <rect x="1135" y="-7" width="28" height="41" rx="2" fill="#4a8ff2"/>
+                  <rect x="1135" y="42" width="28" height="53" rx="2" fill="#5598f4"/>
+                  <rect x="1171" y="-76" width="32" height="61" rx="2" fill="#4a8ff2"/>
+                  <rect x="1171" y="-7" width="32" height="69" rx="2" fill="#4a8ff2"/>
+                  <rect x="1171" y="70" width="32" height="25" rx="2" fill="#4287ee"/>
+                  <rect x="983" y="131" width="50" height="32" rx="2" fill="#3b7fea"/>
+                  <rect x="1041" y="131" width="39" height="57" rx="2" fill="#4287ee"/>
+                  <rect x="1041" y="196" width="39" height="32" rx="2" fill="#4a8ff2"/>
+                  <rect x="1088" y="166" width="102" height="21" rx="2" fill="#4287ee"/>
+                  <rect x="1088" y="195" width="102" height="44" rx="2" fill="#4a8ff2"/>
+                  <rect x="983" y="282" width="228" height="124" rx="3" fill="#2458c8" opacity=".55"/>
+                  <rect x="983" y="353" width="83" height="45" rx="2" fill="#4a8ff2"/>
+                  <rect x="1074" y="282" width="47" height="39" rx="2" fill="#5598f4"/>
+                  <rect x="1074" y="329" width="47" height="20" rx="2" fill="#5598f4"/>
+                  <rect x="1074" y="357" width="47" height="41" rx="2" fill="#3b7fea"/>
+                  <rect x="1129" y="282" width="74" height="28" rx="2" fill="#4a8ff2"/>
+                  <rect x="1129" y="318" width="74" height="35" rx="2" fill="#5598f4"/>
+                  <rect x="1129" y="361" width="74" height="25" rx="2" fill="#4287ee"/>
+                  <rect x="983" y="512" width="65" height="23" rx="2" fill="#5598f4"/>
+                  <rect x="983" y="543" width="65" height="30" rx="2" fill="#5598f4"/>
+                  <rect x="1056" y="434" width="50" height="38" rx="2" fill="#5598f4"/>
+                  <rect x="1056" y="480" width="50" height="19" rx="2" fill="#4287ee"/>
+                  <rect x="1056" y="507" width="50" height="69" rx="2" fill="#5598f4"/>
+                  <rect x="1114" y="434" width="31" height="42" rx="2" fill="#4a8ff2"/>
+                  <rect x="1114" y="561" width="31" height="34" rx="2" fill="#4a8ff2"/>
+                  <rect x="1153" y="434" width="50" height="41" rx="2" fill="#4a8ff2"/>
+                  <rect x="1153" y="483" width="50" height="34" rx="2" fill="#3b7fea"/>
+                  <rect x="1153" y="525" width="50" height="35" rx="2" fill="#4a8ff2"/>
+                  <rect x="1239" y="-286" width="307" height="182" rx="3" fill="#2458c8" opacity=".55"/>
+                  <rect x="1239" y="-286" width="85" height="67" rx="2" fill="#3b7fea"/>
+                  <rect x="1332" y="-260" width="49" height="65" rx="2" fill="#4287ee"/>
+                  <rect x="1332" y="-187" width="49" height="56" rx="2" fill="#3b7fea"/>
+                  <rect x="1389" y="-237" width="84" height="56" rx="2" fill="#4287ee"/>
+                  <rect x="1389" y="-173" width="84" height="43" rx="2" fill="#4287ee"/>
+                  <rect x="1481" y="-286" width="57" height="22" rx="2" fill="#5598f4"/>
+                  <rect x="1481" y="-256" width="57" height="53" rx="2" fill="#4287ee"/>
+                  <rect x="1481" y="-142" width="57" height="22" rx="2" fill="#4a8ff2"/>
+                  <rect x="1239" y="-76" width="307" height="179" rx="3" fill="#2458c8" opacity=".55"/>
+                  <rect x="1239" y="-19" width="79" height="46" rx="2" fill="#4287ee"/>
+                  <rect x="1239" y="35" width="79" height="44" rx="2" fill="#4287ee"/>
+                  <rect x="1326" y="-76" width="94" height="72" rx="2" fill="#4a8ff2"/>
+                  <rect x="1428" y="-76" width="63" height="35" rx="2" fill="#3b7fea"/>
+                  <rect x="1428" y="-33" width="63" height="34" rx="2" fill="#4287ee"/>
+                  <rect x="1428" y="9" width="63" height="46" rx="2" fill="#4287ee"/>
+                  <rect x="1428" y="63" width="63" height="32" rx="2" fill="#4287ee"/>
+                  <rect x="1499" y="-76" width="39" height="22" rx="2" fill="#4287ee"/>
+                  <rect x="1499" y="-46" width="39" height="50" rx="2" fill="#4a8ff2"/>
+                  <rect x="1499" y="12" width="39" height="59" rx="2" fill="#4a8ff2"/>
+                  <rect x="1239" y="131" width="307" height="123" rx="3" fill="#2458c8" opacity=".55"/>
+                  <rect x="1239" y="131" width="86" height="70" rx="2" fill="#5598f4"/>
+                  <rect x="1239" y="209" width="86" height="37" rx="2" fill="#3b7fea"/>
+                  <rect x="1333" y="131" width="55" height="25" rx="2" fill="#4287ee"/>
+                  <rect x="1333" y="164" width="55" height="22" rx="2" fill="#4287ee"/>
+                  <rect x="1333" y="194" width="55" height="46" rx="2" fill="#4a8ff2"/>
+                  <rect x="1396" y="131" width="39" height="58" rx="2" fill="#3b7fea"/>
+                  <rect x="1396" y="197" width="39" height="31" rx="2" fill="#3b7fea"/>
+                  <rect x="1443" y="131" width="44" height="20" rx="2" fill="#3b7fea"/>
+                  <rect x="1443" y="159" width="44" height="20" rx="2" fill="#4287ee"/>
+                  <rect x="1443" y="187" width="44" height="59" rx="2" fill="#3b7fea"/>
+                  <rect x="1495" y="131" width="43" height="61" rx="2" fill="#3b7fea"/>
+                  <rect x="1495" y="200" width="43" height="22" rx="2" fill="#5598f4"/>
+                  <rect x="1239" y="282" width="34" height="44" rx="2" fill="#5598f4"/>
+                  <rect x="1239" y="334" width="34" height="60" rx="2" fill="#4a8ff2"/>
+                  <rect x="1281" y="282" width="46" height="43" rx="2" fill="#5598f4"/>
+                  <rect x="1281" y="333" width="46" height="36" rx="2" fill="#5598f4"/>
+                  <rect x="1281" y="377" width="46" height="21" rx="2" fill="#3b7fea"/>
+                  <rect x="1335" y="282" width="79" height="44" rx="2" fill="#3b7fea"/>
+                  <rect x="1335" y="334" width="79" height="59" rx="2" fill="#5598f4"/>
+                  <rect x="1422" y="282" width="52" height="18" rx="2" fill="#4287ee"/>
+                  <rect x="1422" y="308" width="52" height="45" rx="2" fill="#4a8ff2"/>
+                  <rect x="1422" y="361" width="52" height="37" rx="2" fill="#3b7fea"/>
+                  <rect x="1482" y="282" width="56" height="67" rx="2" fill="#4a8ff2"/>
+                  <rect x="1482" y="357" width="56" height="21" rx="2" fill="#5598f4"/>
+                  <rect x="1239" y="434" width="307" height="172" rx="3" fill="#2458c8" opacity=".55"/>
+                  <rect x="1239" y="434" width="73" height="65" rx="2" fill="#4287ee"/>
+                  <rect x="1239" y="507" width="73" height="40" rx="2" fill="#4287ee"/>
+                  <rect x="1239" y="555" width="73" height="22" rx="2" fill="#5598f4"/>
+                  <rect x="1320" y="434" width="51" height="37" rx="2" fill="#4a8ff2"/>
+                  <rect x="1320" y="479" width="51" height="48" rx="2" fill="#5598f4"/>
+                  <rect x="1320" y="566" width="51" height="32" rx="2" fill="#4287ee"/>
+                  <rect x="1379" y="434" width="54" height="57" rx="2" fill="#4287ee"/>
+                  <rect x="1379" y="499" width="54" height="71" rx="2" fill="#4287ee"/>
+                  <rect x="1379" y="578" width="54" height="20" rx="2" fill="#4287ee"/>
+                  <rect x="1441" y="434" width="75" height="40" rx="2" fill="#4287ee"/>
+                  <rect x="1441" y="554" width="75" height="30" rx="2" fill="#4a8ff2"/>
+                  <rect x="1574" y="-286" width="67" height="25" rx="2" fill="#5598f4"/>
+                  <rect x="1574" y="-192" width="67" height="67" rx="2" fill="#5598f4"/>
+                  <rect x="1649" y="-286" width="29" height="55" rx="2" fill="#5598f4"/>
+                  <rect x="1649" y="-223" width="29" height="60" rx="2" fill="#5598f4"/>
+                  <rect x="1649" y="-155" width="29" height="29" rx="2" fill="#5598f4"/>
+                  <rect x="1574" y="-76" width="83" height="66" rx="2" fill="#5598f4"/>
+                  <rect x="1574" y="-2" width="83" height="71" rx="2" fill="#5598f4"/>
+                  <rect x="1574" y="131" width="34" height="26" rx="2" fill="#3b7fea"/>
+                  <rect x="1574" y="196" width="34" height="50" rx="2" fill="#4a8ff2"/>
+                  <rect x="1616" y="131" width="31" height="58" rx="2" fill="#3b7fea"/>
+                  <rect x="1616" y="197" width="31" height="49" rx="2" fill="#4a8ff2"/>
+                  <rect x="1655" y="131" width="23" height="66" rx="2" fill="#5598f4"/>
+                  <rect x="1574" y="282" width="112" height="124" rx="3" fill="#2458c8" opacity=".55"/>
+                  <rect x="1574" y="282" width="34" height="57" rx="2" fill="#4a8ff2"/>
+                  <rect x="1574" y="347" width="34" height="30" rx="2" fill="#5598f4"/>
+                  <rect x="1616" y="359" width="62" height="28" rx="2" fill="#4287ee"/>
+                  <rect x="1574" y="434" width="112" height="172" rx="3" fill="#2458c8" opacity=".55"/>
+                  <rect x="1574" y="434" width="70" height="57" rx="2" fill="#4287ee"/>
+                  <rect x="1652" y="434" width="26" height="27" rx="2" fill="#5598f4"/>
+                  <rect x="1652" y="469" width="26" height="31" rx="2" fill="#4287ee"/>
+                  <rect x="1652" y="508" width="26" height="38" rx="2" fill="#4287ee"/>
+                  <rect x="1652" y="554" width="26" height="29" rx="2" fill="#3b7fea"/>
+                  <path d="M-120 -340V700" stroke="#86abee" stroke-width="9"/>
+                  <path d="M160 -340V700" stroke="#86abee" stroke-width="9"/>
+                  <path d="M420 -340V700" stroke="#86abee" stroke-width="9"/>
+                  <path d="M666 -340V700" stroke="#b3cff8" stroke-width="16"/>
+                  <path d="M969 -340V700" stroke="#b3cff8" stroke-width="16"/>
+                  <path d="M1225 -340V700" stroke="#86abee" stroke-width="9"/>
+                  <path d="M1560 -340V700" stroke="#86abee" stroke-width="9"/>
+                  <path d="M1700 -340V700" stroke="#86abee" stroke-width="9"/>
+                  <path d="M-200 -300H1800" stroke="#86abee" stroke-width="9"/>
+                  <path d="M-200 -90H1800" stroke="#86abee" stroke-width="9"/>
+                  <path d="M-200 117H1800" stroke="#b3cff8" stroke-width="16"/>
+                  <path d="M-200 268H1800" stroke="#86abee" stroke-width="9"/>
+                  <path d="M-200 420H1800" stroke="#86abee" stroke-width="9"/>
+                  <path d="M-200 620H1800" stroke="#86abee" stroke-width="9"/>
+                  <path d="M760 150Q860 150 880 200T880 268" fill="none" stroke="#86abee" stroke-width="8"/>
+                  <path d="M1080 268Q1080 330 1130 345H1225" fill="none" stroke="#86abee" stroke-width="8"/>
+                  <animateTransform attributeName="transform" type="translate" values="0 0;0 200;0 200" keyTimes="0;.92;1" dur="9s" repeatCount="indefinite"/>
+                </g>
+                <!-- the route ahead of the car only: what's driven is gone -->
+                <g clip-path="url(#clip-ahead)">
+                  <g>
+                    <!-- the route: up this street, left at the junction -->
+                    <path d="M969 700V117H-200" fill="none" stroke="#1d55c4" stroke-width="30" stroke-linejoin="round"/>
+                    <path d="M969 700V117H-200" fill="none" stroke="#48e2ff" stroke-width="18" stroke-linejoin="round"/>
+                    <rect x="790" y="102" width="52" height="30" rx="4" fill="#1d6ad8" stroke="#fff" stroke-width="3"/>
+                    <text x="816" y="124" font-size="18" font-weight="700" fill="#fff" text-anchor="middle">M10</text>
+                    <animateTransform attributeName="transform" type="translate" values="0 0;0 200;0 200" keyTimes="0;.92;1" dur="9s" repeatCount="indefinite"/>
+                  </g>
+                </g>
+                <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.04;.94;1" dur="9s" repeatCount="indefinite"/>
+              </g>
+              <!-- car -->
+              <g transform="translate(969 338)">
+                <rect x="-17" y="-30" width="34" height="60" rx="12" fill="#cfd8e6"/>
+                <rect x="-13" y="-14" width="26" height="16" rx="4" fill="#2457b8"/>
+                <rect x="-12" y="12" width="24" height="10" rx="3" fill="#2457b8"/>
+              </g>
+              <!-- street name -->
+              <rect x="893" y="378" width="152" height="30" rx="15" fill="#1d8fe0" stroke="#7fd8ff" stroke-width="2"/>
+              <text x="969" y="399" font-size="17" font-weight="700" fill="#fff" text-anchor="middle">Oak St</text>
+            </g>
+            <!-- maneuver card -->
+            <g transform="translate(413 66)">
+              <rect width="352" height="183" rx="28" fill="#8fb4ee" fill-opacity=".86" stroke="#ffffff" stroke-opacity=".35" stroke-width="2"/>
+              <path d="M95 125V88Q95 70 77 70H45M62 52L42 70 62 88" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+              <text id="c-dist" data-now="Now" data-unit=" m" x="124" y="70" font-size="36" font-weight="700" fill="#fff">400 m</text>
+              <rect x="124" y="87" width="62" height="32" rx="5" fill="#1d6ad8" stroke="#fff" stroke-width="2.5"/>
+              <text x="155" y="111" font-size="20" font-weight="700" fill="#fff" text-anchor="middle">M10</text>
+              <text x="198" y="112" font-size="26" font-weight="700" fill="#fff">Main</text>
+              <text x="124" y="148" font-size="26" font-weight="700" fill="#fff">Street</text>
+            </g>
+            <!-- our maneuver tile: frames of the real renderer (native/maneuver_render,
+                 a left turn at a crossroads over the stock 981 backing: the old maneuver is
+                 pushed out, the junction comes in,
+                 the arrow bends left and fills as the turn gets closer), one 9 s loop
+                 driven by site.js from the SVG's clock -->
+            <g transform="translate(1158 92)">
+              <path d="M6 0H202L224 22V226H6Q0 226 0 220V6Q0 0 6 0Z" fill="#1c1d20" stroke="#4a4d52" stroke-width="1.5"/>
+              <circle cx="19" cy="18" r="6" fill="#48e2ff"/>
+              <text id="t-dist" x="33" y="27" font-size="23" fill="#f2f4f7">400 m</text>
+              <clipPath id="clip-tile"><rect x="1" y="38" width="222" height="162"/></clipPath>
+              <g clip-path="url(#clip-tile)">
+                <svg id="t-frames" x="1" y="38" width="222" height="162" viewBox="1890 2530 315 230" preserveAspectRatio="xMidYMid meet">
+                  <image href="assets/img/maneuver-left.webp" width="2835" height="3450"/>
+                </svg>
+              </g>
+              <rect x="1" y="200" width="222" height="25" fill="#17181a"/>
+            </g>
+            <!-- bottom line of the map -->
+            <rect x="410" y="420" width="728" height="50" rx="4" fill="#0a1322" opacity=".78"/>
+            <g fill="#eef3fa" font-size="26">
+              <path d="M424 458l14-20 10 12 8-8 12 16z" fill="none" stroke="#eef3fa" stroke-width="2.5" stroke-linejoin="round"/>
+              <text x="474" y="458">330 m</text>
+              <text x="774" y="456" text-anchor="middle" font-size="28">← Main St</text>
+              <circle cx="990" cy="443" r="9" fill="none" stroke="#eef3fa" stroke-width="3"/>
+              <path d="M997 450l8 8" stroke="#eef3fa" stroke-width="3"/>
+              <text x="1056" y="452" text-anchor="middle">75 m</text>
+              <path d="M1016 460h80M1016 455v5M1096 455v5" stroke="#eef3fa" stroke-width="2" fill="none"/>
+              <circle cx="1120" cy="445" r="12" fill="none" stroke="#eef3fa" stroke-width="2.5"/>
+            </g>
+            <!-- line under the map: the map's lit lower edge, then the clock, outside
+                 temperature, speed limit and the range marks, centred in the black band
+                 and spaced along the bottom bar as on the car -->
+            <path d="M0 476.5H1548" stroke="#9fb4cf" stroke-opacity=".55" stroke-width="2"/>
+            <g fill="#f2f5f9" text-anchor="middle">
+              <text x="658" y="511" font-size="28">17:25</text>
+              <text x="890" y="511" font-size="26">+18.5°C</text>
+              <circle cx="1000" cy="505" r="18" fill="#fff" stroke="#e0201b" stroke-width="4.5"/>
+              <text x="1000" y="512" font-size="17" font-weight="700" fill="#111">50</text>
+              <path d="M1104 491l-6 22M1144 491l6 22" stroke="#f2f5f9" stroke-width="4"/>
+            </g>
+          </g>
+          <!-- left dial: power meter -->
+          <g transform="translate(250 420)" clip-path="url(#clip-dial-l)">
+            <circle r="128" fill="#05070b"/>
+            <circle r="124" fill="none" stroke="url(#g-chrome)" stroke-width="5"/>
+            <circle r="98" fill="none" stroke="#1a1e25" stroke-width="40"/>
+            <path d="M-108.0 0.0A108 108 0 0 1 85.1 -66.5" fill="none" stroke="#45c843" stroke-width="10" stroke-dasharray="3 3"/>
+            <path d="M-108.0 0.0A108 108 0 0 0 -72.3 80.3" fill="none" stroke="#45c843" stroke-width="10"/>
+            <path d="M93.5 -54.0A108 108 0 0 1 108.0 -0.0" fill="none" stroke="#f0a020" stroke-width="10"/>
+            <path d="M-74.0 0.0L-122.0 0.0M74.0 0.0L122.0 0.0M-67.7 -86.7L-76.3 -97.7M-15.3 -108.9L-17.3 -122.8M55.0 -95.3L62.0 -107.4M97.1 -51.6L109.5 -58.2M-67.7 86.7L-76.3 97.7M-41.2 102.0L-46.5 115.0" stroke="#e8edf3" stroke-width="5" stroke-linecap="round"/>
+            <circle r="74" fill="#0a0d12" stroke="#c9cfd8" stroke-width="6"/>
+            <path id="power-arc" d="M22.9 107.6A110 110 0 0 0 104.6 34.0" fill="none"/>
+            <text font-size="15" font-weight="800" fill="#e8edf3" letter-spacing="1"><textPath href="#power-arc" startOffset="50%" text-anchor="middle">POWER</textPath></text>
+            <text y="16" text-anchor="middle" font-size="54" font-weight="800" fill="#fff">D</text>
+            <text y="44" text-anchor="middle" font-size="15" font-weight="700" fill="#e8edf3" letter-spacing="1">COMFORT</text>
+          </g>
+          <!-- right dial: speed -->
+          <g transform="translate(1298 420)" clip-path="url(#clip-dial-r)">
+            <circle r="128" fill="#05070b"/>
+            <circle r="122" fill="none" stroke="#c9cfd8" stroke-width="3"/>
+            <circle r="108" fill="none" stroke="#f2f5f9" stroke-opacity=".38" stroke-width="16" stroke-dasharray="2.5 16.3" pathLength="680" transform="rotate(130)"/>
+            <g id="spd-needle" transform="rotate(135)"><path d="M74 0H120" stroke="#f2f5f9" stroke-width="6" stroke-linecap="round"/></g>
+            <circle r="72" fill="#080b10" stroke="#e8edf3" stroke-width="5"/>
+            <text id="spd" y="18" text-anchor="middle" font-size="54" font-weight="800" fill="#fff">40</text>
+            <text y="44" text-anchor="middle" font-size="16" fill="#e8edf3">km/h</text>
+          </g>
+          <use href="#vc-shape" fill="url(#g-glass)" stroke="#242424" stroke-width="3"/>
+        </g>
+
+      </svg>
+    </div>
+  </div>
+</section>
+<!-- ============================================================ features -->
+<section id="features">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">What it does</p>
+      <h2>CarPlay, everywhere in the car</h2>
+      <p class="lead">Stock CarPlay on these Audis stays on the centre screen. The patches bring it to the cluster and fill in what Audi left out.</p>
+    </div>
+    <div class="grid">
+      <article class="card wide reveal">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg></div>
+        <h3>The CarPlay map in the Virtual Cockpit</h3>
+        <p>The map of your phone's navigation app (Apple Maps, Google Maps, Waze) takes the place of the stock map in the cluster. It runs smoothly, decoded by the head unit's video hardware, and follows the cluster's large, Sport and Classic views.</p>
+      </article>
+      <article class="card reveal">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20v-8a4 4 0 0 1 4-4h9m0 0l-4-4m4 4l-4 4"/></svg></div>
+        <h3>Turn-by-turn in the cluster</h3>
+        <p>The next turn as the cluster shows it for the built-in navigation: the arrow, the distance, the street and the lanes. The arrow fills blue as the turn gets closer.</p>
+      </article>
+      <article class="card reveal">
+        <div class="icon red"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".5"/></svg></div>
+        <h3>Album art</h3>
+        <p>The cover of what's playing in CarPlay appears on the cluster's media widget, as it does for the radio or a USB stick.</p>
+      </article>
+      <article class="card reveal">
+        <div class="icon green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></div>
+        <h3>Calls in the cluster</h3>
+        <p>CarPlay calls on the cluster's phone tab: who's calling, the call timer, recents and favourites, answering and hanging up from the steering wheel. A short press of the voice key starts Siri.</p>
+      </article>
+      <article class="card reveal">
+        <span class="tag">Beta</span>
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1"/></svg></div>
+        <h3>Wireless CarPlay</h3>
+        <p>The iPhone connects over the MMI's own Wi-Fi hotspot, with no cable and no adapter. The cluster map, the arrows, album art and calls work over it too.</p>
+      </article>
+      <article class="card reveal">
+        <div class="icon red"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="10" rx="5"/><path d="M8 12h.01M16 12h.01"/></svg></div>
+        <h3>Touchpad and keys</h3>
+        <p>The MMI touchpad moves through CarPlay menus, or drives a pointer with two-finger scrolling and pinch. TEL, or a key of your choice, brings CarPlay up.</p>
+      </article>
+      <article class="card wide reveal">
+        <div class="icon green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="3"/></svg></div>
+        <h3>A settings menu in the MMI</h3>
+        <p>Everything is switched on and off in the car, in <em>Connection manager → Options → CarPlay settings</em>: where the maneuver card sits, arrival time first, the parking sensors' popup beside CarPlay, the cursor, wireless CarPlay, and copying logs to an SD card for a bug report.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ screenshots -->
+<section id="screenshots" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">In the car</p>
+      <h2>How it looks</h2>
+    </div>
+    <div class="gallery">
+      <figure class="shot reveal">
+        <a class="zoom" href="shots/altscreen.jpg"><img src="shots/altscreen.jpg" alt="The CarPlay map in the Audi Virtual Cockpit" loading="lazy" width="1589" height="990"></a>
+        <figcaption>The CarPlay map in the Virtual Cockpit</figcaption>
+      </figure>
+      <figure class="shot reveal">
+        <a class="zoom" href="shots/rgi-demo.gif"><img src="shots/rgi-demo.gif" alt="A CarPlay maneuver in the cluster, counting down" loading="lazy" width="600" height="337"></a>
+        <figcaption>Maneuvers, live</figcaption>
+      </figure>
+      <figure class="shot reveal">
+        <a class="zoom" href="shots/coverart.jpg"><img src="shots/coverart.jpg" alt="CarPlay album art on the cluster's media widget" loading="lazy" width="1400" height="752"></a>
+        <figcaption>Album art in the cluster</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ install -->
+<section id="install" style="background:var(--bg-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Install</p>
+      <h2>Five steps</h2>
+      <p class="lead">All it takes is an SD card and M.I.B. on the MMI. No laptop in the car and no coding.</p>
+    </div>
+    <!-- the steps as a route: a dashed road through five stops; once in view a
+         navigation arrow drives it, filling the route, and each stop lights up as
+         it is reached; the last one is the finish flag -->
+    <div class="route reveal">
+      <div class="route-track" aria-hidden="true"><i></i><b><svg viewBox="0 0 24 24"><path d="M3 20.5L12 2.5l9 18-9-5z" fill="#fff"/></svg></b></div>
+      <ol class="stops">
+        <li class="stop"><span class="node">1</span><h3>Have M.I.B. on the MMI</h3>
+          <p><a href="https://github.com/Mr-MIBonk/M.I.B._More-Incredible-Bash">M.I.B.</a> is a free toolbox for this head unit, and it's what runs the installer from the card. Most modded MMIs already have it; if yours doesn't, install it first by its own guide.</p></li>
+        <li class="stop"><span class="node">2</span><h3>Download</h3>
+          <p>Get the latest <code>…-sd.zip</code> below and unpack it. Inside is a single folder, <code>mod</code>.</p></li>
+        <li class="stop"><span class="node">3</span><h3>Copy to a card</h3>
+          <p>Put the <code>mod</code> folder on an empty FAT32 SD card, at the top level. Eject the card properly.</p></li>
+        <li class="stop"><span class="node">4</span><h3>Run it in the car</h3>
+          <p>Insert the card, open M.I.B. in the Green Engineering Menu and choose <em>Advanced Settings → Run Custom Script</em> (on V3.6 and later: <em>Run individual script</em>). Read the log on screen.</p></li>
+        <li class="stop"><span class="node"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M6 4h13l-2.5 4L19 12H6z" fill="currentColor"/><path d="M9 4h3v4H9zM12 8h3v4h-3zM15 4h3v4h-3zM6 8h3v4H6z" fill="#0a0c0f" opacity=".55"/></svg></span><h3>Restart the MMI</h3>
+          <p>Hold <b>NAV/MAP + RADIO + the big knob</b> until the screen goes dark. After the restart, CarPlay settings are in the Connection manager.</p></li>
+      </ol>
+    </div>
+    <div class="notes">
+      <div class="note reveal"><b>It checks before it touches anything</b>The installer checks your firmware and other mods first, and stops without changing a thing if something doesn't match.</div>
+      <div class="note reveal"><b>Updating</b>Run a newer release the same way. Your settings stay as they were.</div>
+      <div class="note reveal"><b>Removing</b>The release has an <code>…-uninstall-sd.zip</code> too. Same card, same menu item, restart, and the MMI is back to stock.</div>
+    </div>
+    <p class="reveal" style="margin-top:28px;color:var(--muted)">Want wireless CarPlay? Add an empty file named <code>WIRELESS_CARPLAY</code> next to <code>install.sh</code> in <code>mod/carplay/</code> before step 4, or switch it on later in the CarPlay settings. Every detail: <a href="https://github.com/chefranov/mhi2-au37x-carplay/wiki/Installation">the installation guide</a>.</p>
+  </div>
+</section>
+
+<!-- ============================================================ compatibility -->
+<section id="compatibility">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Compatibility</p>
+      <h2>Will it work in my car?</h2>
+      <p class="lead">If you have an Audi A3 8V or a Q2 with the large MMI and a Virtual Cockpit, very likely yes. The installer tells you for sure.</p>
+    </div>
+    <div class="compat">
+      <div class="card reveal">
+        <h3>Cars</h3>
+        <ul>
+          <li>Audi A3, S3, RS3 (8V) with MMI Navigation plus</li>
+          <li>Audi Q2 (GA) with MMI Navigation plus</li>
+          <li>Virtual Cockpit for the map and arrows in the cluster</li>
+          <li class="no">Other Audi models: not supported</li>
+        </ul>
+      </div>
+      <div class="card reveal">
+        <h3>Firmware</h3>
+        <ul>
+          <li>Europe / rest of world: <code>MHI2_ER_AU37x</code> and <code>MHI2_ER_AU276</code></li>
+          <li>China and Taiwan builds of the A3 and Q2</li>
+          <li>Wireless CarPlay: A3 P5089/P5153/P5169/P4203, Q2 P5088/P5600, several CN/TW builds</li>
+          <li class="no">The exact list: <a href="https://github.com/chefranov/mhi2-au37x-carplay/wiki/Compatibility">Compatibility</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ download -->
+<section id="download" style="padding-top:0">
+  <div class="wrap">
+    <div class="download reveal">
+      <div>
+        <p class="eyebrow">Latest release</p>
+        <div class="version" data-version data-released="2026-12-19">v1.2.6</div>
+        <div class="version-date">Released <span data-date>December 19, 2026</span></div>
+        <div class="dl-links">
+          <a data-release-page href="https://github.com/chefranov/mhi2-au37x-carplay/releases/tag/v1.2.6">What's new</a>
+          <a href="https://github.com/chefranov/mhi2-au37x-carplay/blob/main/CHANGELOG.md">Changelog</a>
+          <a data-asset-sums href="https://github.com/chefranov/mhi2-au37x-carplay/releases/download/v1.2.6/SHA256SUMS">SHA256SUMS</a>
+          <a href="https://github.com/chefranov/mhi2-au37x-carplay/releases">All releases</a>
+        </div>
+      </div>
+      <div class="dl-buttons">
+        <a class="btn btn-primary" data-asset-sd href="https://github.com/chefranov/mhi2-au37x-carplay/releases/download/v1.2.6/mhi2-au37x-carplay-v1.2.6-sd.zip">
+          <span style="display:inline-flex;gap:10px;align-items:center"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 19h16"/></svg> Install archive</span>
+          <small data-size-sd>2.7 MB</small>
+        </a>
+        <a class="btn" data-asset-uninstall href="https://github.com/chefranov/mhi2-au37x-carplay/releases/download/v1.2.6/mhi2-au37x-carplay-v1.2.6-uninstall-sd.zip">
+          <span>Uninstall archive</span>
+          <small data-size-uninstall>2.7 MB</small>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ faq -->
+<section id="faq" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Questions</p>
+      <h2>Good to know</h2>
+    </div>
+    <div class="faq">
+      <details class="reveal"><summary>Can it damage the MMI?</summary><p>The installer only adds files and keeps the originals beside them, and the uninstall archive puts everything back. If the MMI ever fails to start, the <a href="https://github.com/chefranov/mhi2-au37x-carplay/wiki/Troubleshooting#recovery">recovery guide</a> gets it back. Use it at your own risk all the same.</p></details>
+      <details class="reveal"><summary>Does it work with a wireless adapter?</summary><p>CarPlay itself, cover art and the arrows do. The map in the cluster needs the iPhone by cable or the built-in wireless CarPlay: most adapters don't pass the cluster's video stream.</p></details>
+      <details class="reveal"><summary>Will my phone still have internet on wireless CarPlay?</summary><p>Yes, over mobile data. While wireless CarPlay runs, the iPhone's Wi-Fi is taken by the car, as in any car with wireless CarPlay.</p></details>
+      <details class="reveal"><summary>Which navigation apps show up in the cluster?</summary><p>Any app that draws a CarPlay map: Apple Maps, Google Maps, Waze and others. Arrows come from the apps that send maneuvers to the car; Apple Maps and Google Maps do.</p></details>
+      <details class="reveal"><summary>Do I need M.I.B.?</summary><p>For the SD-card install, yes: M.I.B. is what runs the script. With a network cable and SSH you can install without it.</p></details>
+      <details class="reveal"><summary>Something doesn't work. Where do I ask?</summary><p>Open an issue on <a href="https://github.com/chefranov/mhi2-au37x-carplay/issues">GitHub</a> with your firmware version. Logs can be copied to an SD card right from the CarPlay settings.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ donate -->
+<section id="donate" class="donate" style="background:var(--bg-2);border-top:1px solid var(--line)">
+  <div class="wrap reveal">
+    <p class="eyebrow">Support</p>
+    <h2>Free, and it stays free</h2>
+    <p class="lead">If the patches made your drives better, a coffee helps keep the work going. Donating doesn't change what you get.</p>
+    <div class="donate-buttons">
+      <a class="btn btn-kofi" href="https://ko-fi.com/chefranov">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 9h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3v2M12 3v2"/></svg>
+        Buy me a coffee on Ko-fi
+      </a>
+      <a class="btn btn-mono" href="https://send.monobank.ua/jar/HdecLxjBN">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h3"/></svg>
+        Donate via monobank
+      </a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <p>© 2026 Yevhen Chefranov · <a href="https://github.com/chefranov/mhi2-au37x-carplay">github.com/chefranov/mhi2-au37x-carplay</a></p>
+      <p>Not affiliated with Audi, Volkswagen, HARMAN or Apple. CarPlay is a trademark of Apple Inc.</p>
+    </div>
+    <div>
+      <p><a href="https://github.com/chefranov/mhi2-au37x-carplay/wiki">Wiki</a> · <a href="https://github.com/chefranov/mhi2-au37x-carplay/issues">Issues</a> · <a href="https://github.com/chefranov/mhi2-au37x-carplay/blob/main/LICENSE">License</a></p>
+    </div>
+  </div>
+</footer>
+
+<dialog class="lightbox" aria-label="Screenshot">
+  <img alt="">
+  <button type="button" class="lightbox-close" aria-label="Close">&times;</button>
+</dialog>
+
+<script src="assets/site.js?v=11"></script>
+</body>
+</html>

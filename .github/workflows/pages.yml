@@ -1,0 +1,55 @@
+# The landing page: web/ published to GitHub Pages on every push to main that
+# touches it.  The translated pages are built here from web/index.html
+# (web/i18n/build.py); the generators themselves are not published, and
+# web/shots - a link to docs/, where the README's screenshots live - goes out
+# as real files.
+name: pages
+
+on:
+  push:
+    branches: [main]
+    paths: ['web/**', 'docs/**', '.github/workflows/pages.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build the translations
+        run: python3 web/i18n/build.py
+
+      - name: Assemble the site
+        run: |
+          set -eu
+          mkdir _site
+          # -L: shots/ is a link to docs/, copy what it points at
+          rsync -aL --exclude 'i18n/' web/ _site/
+          test -f _site/index.html -a -f _site/uk/index.html -a -f _site/ru/index.html
+          test -f _site/shots/altscreen.jpg
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

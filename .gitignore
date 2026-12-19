@@ -1,0 +1,5 @@
+# the landing page: translations are built by web/i18n/build.py (locally and
+# in the Pages workflow), so the built pages are not kept
+/web/uk/
+/web/ru/
+__pycache__/
