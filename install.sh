@@ -1251,8 +1251,6 @@ if [ "$RGI" != "0" ]; then
     say "Google Maps on the phone and the maneuver appears in the cluster."
     say "To turn it off later, without uninstalling anything:"
     say "  touch /mnt/app/rgd_disable   (then reboot)"
-    say "force the sport cluster layout / back to automatic, no reboot needed:"
-    say "  touch /mnt/app/rgd_sport  /  rm /mnt/app/rgd_sport"
     say "and to turn it back on, delete that file and reboot."
 fi
 if [ "$ALTSCREEN" != "0" ]; then
