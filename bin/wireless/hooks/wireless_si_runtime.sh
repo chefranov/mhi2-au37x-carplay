@@ -117,4 +117,9 @@ done
 # /dev/shmem), so a later cable session finds it running (notes/carplay/67).
 RSUP=/mnt/app/eso/hmi/lib/rgd_render_sup.sh
 [ -f /mnt/app/rgd_disable ] || [ ! -x "$RSUP" ] || "$RSUP" </dev/null >/dev/null 2>&1 &
+# Destination sharing (an Apple Maps place to the MMI) changes what the
+# accessory identifies with, and a phone that refuses it gives no CarPlay at
+# all: opt-in, by the same marker as over the cable (dest_hook.c).  Luka's
+# daemon has it on unless told otherwise.
+[ -f /mnt/app/rgd_dest ] || export IAP2_DESTINATION_SHARING=0
 exec "$H/wireless_runtime" "$H/wireless-daemon"

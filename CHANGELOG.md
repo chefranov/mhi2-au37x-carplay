@@ -3,7 +3,40 @@
 Each release is on the [Releases](https://github.com/chefranov/mhi2-au37x-carplay/releases)
 page, with a ready-made SD card archive.
 
-## Unreleased
+## v1.2.6 — 2026-12-19
+
+**New** (tried on A3 `P5089`)
+
+- **A console key opens CarPlay.** In the CarPlay settings, pick NAV, MEDIA, RADIO or
+  MENU: that key then brings up CarPlay while an iPhone is connected
+  ([#94](https://github.com/chefranov/mhi2-au37x-carplay/issues/94)).
+- **Copy logs to the SD card** from the CarPlay settings, for a bug report without SSH.
+  The box stays ticked while it copies; the logs go into `carplay_logs/` on the card.
+  They can contain phone numbers and contact names, so look through them before
+  posting.
+
+**Wireless CarPlay** (tried on A3 `P5089`; on other firmware not yet)
+
+- **No "Use Apple CarPlay?" popup** for a phone that has connected wirelessly before.
+- **No Bluetooth username/password prompt** while pairing a CarPlay phone: it is
+  cancelled automatically (not yet seen on a car)
+  ([#102](https://github.com/chefranov/mhi2-au37x-carplay/issues/102)).
+- **No "insert a SIM card" message** while wireless CarPlay runs without internet over
+  Wi-Fi (not yet seen on a car).
+- **A cable or a USB adapter plugged in while wireless CarPlay runs:** the same iPhone
+  moves to the cable; another phone or an adapter only charges, and the wireless session
+  keeps the sound. A wireless adapter left plugged in can still draw the iPhone to
+  itself for a few seconds: it is a wireless CarPlay receiver too.
+- **Reconnecting after a short drop** no longer leaves the phone stuck until an MMI
+  restart, and **an idle wireless iPhone can be deleted** in Connection manager.
+- **Call audio:** the encoder runs with Apple's settings, and short gaps on the Wi-Fi
+  are filled in instead of going silent.
+- **Wireless CarPlay starts with the reversing camera on** and comes to the main screen
+  when the camera closes.
+- **The car's own phone calls** hold a wireless start until the call ends; standby and
+  wake reach the wireless part (not yet tried on a car).
+- Most of these wireless fixes are ported from Luka's
+  [mib2q-carplay-rgi](https://github.com/luka-dev/mib2q-carplay-rgi). Thanks!
 
 **Changes**
 

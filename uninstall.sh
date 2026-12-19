@@ -209,6 +209,7 @@ rm -f /mnt/app/rgd_disable /mnt/app/rgd_cluster_ctx /mnt/app/rgd_rgtype \
       /mnt/app/rgd_render_hold /mnt/app/rgd_no_tel /mnt/app/rgd_eta_default /mnt/app/rgd_map_only /mnt/app/rgd_keep_bap_symbol /mnt/app/rgd_no_bap_symbol "$LIB_DIR/.rgd_render_hold_set" \
       /mnt/app/rgd_no_arrow_fill /mnt/app/rgd_rearm /mnt/app/rgd_maps30 /mnt/app/pdc_log /mnt/app/rgd_tile_log \
       /mnt/app/rgd_hook.log.prev /mnt/app/carplay_hook.log /mnt/app/carplay_version \
+      /mnt/app/carplay_key_nav /mnt/app/carplay_key_media /mnt/app/carplay_key_radio /mnt/app/carplay_key_menu \
       /mnt/app/.mhi2_trace /mnt/app/.mhi2_trace_keep /mnt/app/.mhi2_trace_all 2>/dev/null
 
 # The CarPlay map in the cluster: its renderer, supervisor, shaders, its on

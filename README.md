@@ -139,7 +139,9 @@ Step by step, and what gets changed on the unit:
 | CarPlay calls in the cluster | on | after reconnecting the iPhone |
 | Parking aid over CarPlay (on firmware it was checked against) | off | after an MMI restart |
 | Touchpad cursor | off | after an MMI restart |
-| Wireless CarPlay (when installed) | on | after an MMI restart |
+| Wireless CarPlay (when installed) | on | at once |
+| Console key that opens CarPlay: NAV, MEDIA, RADIO or MENU | none | at once |
+| Copy logs to SD card (for a bug report; they can contain phone numbers and contact names) | — | at once, into `carplay_logs/` on the card |
 
 - **Cluster map**: comes up with the phone, after a short intro. A **long press of the
   left steering-wheel roller** swaps between the CarPlay map and the stock one; the
