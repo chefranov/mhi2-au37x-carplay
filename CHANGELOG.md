@@ -9,6 +9,8 @@ page, with a ready-made SD card archive.
   touchpad cursor, two-finger scrolling and wireless CarPlay. They are later labels of
   the same software (a `P5153` backup matched `P5089` file for file); the installer
   checks that the unit's HMI image is `P5089`'s before it treats them so.
+- **The CarPlay key setting shows TEL instead of "Off"**: TEL opens CarPlay anyway, and
+  that is the choice when no other key is picked.
 
 ## v1.2.6 — 2026-12-19
 

@@ -140,7 +140,7 @@ Step by step, and what gets changed on the unit:
 | Parking aid over CarPlay (on firmware it was checked against) | off | after an MMI restart |
 | Touchpad cursor | off | after an MMI restart |
 | Wireless CarPlay (when installed) | on | at once |
-| Console key that opens CarPlay: NAV, MEDIA, RADIO or MENU | none | at once |
+| Console key that opens CarPlay besides TEL: TEL (only), NAV, MEDIA, RADIO or MENU | TEL | at once |
 | Copy logs to SD card (for a bug report; they can contain phone numbers and contact names) | — | at once, into `carplay_logs/` on the card |
 
 - **Cluster map**: comes up with the phone, after a short intro. A **long press of the
