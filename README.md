@@ -27,8 +27,10 @@ CarPlay additions for Audi MHI2 head units on the **`MHI2_ER_AU37x`** train:
   own Wi-Fi hotspot, no cable and no adapter. The cluster map, route guidance, cover art,
   the phone tab and Siri work over it too.
 - **Parking sensors over CarPlay** — the side sensors open their small popup beside
-  CarPlay instead of taking the whole screen. Installed by default on the firmware it
-  was checked against (P5089, Q2 P5088).
+  CarPlay instead of taking the whole screen. Off by default; switched on in the CarPlay
+  settings, on the firmware it was checked against.
+- **Touchpad cursor** — a pointer on the CarPlay screen driven by the touchpad, with
+  two-finger drag and pinch. Off by default; switched on in the CarPlay settings.
 
 Prebuilt binaries, installed from an M.I.B. SD card or over a network cable.
 
@@ -56,7 +58,7 @@ If another CarPlay mod is installed on the unit, remove it first.
 
 - **CarPlay map in the cluster** needs the iPhone **by cable**; most wireless CarPlay
   adapters do not pass the cluster stream. Confirmed to carry it: the Carlinkit 2Air
-  with `WIRELESS_MAP` (#25) and the Smart Box `lylink` 2921 with its test firmware
+  with *Map for wireless adapters* ticked in the CarPlay settings (#25) and the Smart Box `lylink` 2921 with its test firmware
   26060215. Zooming with the roller works by cable only.
 - **Cover art** needs module **17**, adaptation `Picture_Upload_Download` = **active**.
 - **Route guidance** works with Apple Maps and Google Maps. Waze sends no turn-by-turn
@@ -101,43 +103,59 @@ Running the installer again upgrades in place.
   the unit. Remove the other mod first. M.I.B.'s NavActiveIgnore is switched off, and
   uninstalling switches it back on.
 
+The features are switched on and off on the unit, in
+*Connection manager → Options → CarPlay settings* (see [Using it](#using-it)), and
+installing again keeps those choices. What could keep the MMI from starting or upset
+a wireless adapter is installed switched off: the parking popup, the cluster map
+offered to wireless adapters and the touchpad cursor.
+
+The installer itself has only these options:
+
 | Option | Cable | SD card (empty file in `mod/carplay/`) |
 |---|---|---|
-| leave out route guidance and the cluster map | `RGI=0 sh install.sh` | `NO_RGI` |
-| leave out only the cluster map | `ALTSCREEN=0 sh install.sh` | `NO_ALTSCREEN` |
-| offer the cluster map to a wireless adapter that does not ask for it | `WIRELESS_MAP=1 sh install.sh` | `WIRELESS_MAP` |
-| start the line under the maneuver on the arrival time | `ETA_DEFAULT=1 sh install.sh` | `ETA_DEFAULT` |
-| the cluster map without route guidance (no maneuver tile) | `MAP_ONLY=1 sh install.sh` | `MAP_ONLY` |
-| install the parking popup beside CarPlay (P5089, Q2 P5088 and P5600 only; off by default) | `PDC=1 sh install.sh` | `PDC` |
+| let unknown jars through | `IGNORE_CONFLICTS=1 sh install.sh` | `IGNORE_CONFLICTS` |
+| leave out route guidance, the cluster map and the CarPlay settings (another route-guidance mod on the unit) | `RGI=0 sh install.sh` | `NO_RGI` |
 | install wireless CarPlay (firmware listed below; beta) | `WIRELESS_CARPLAY=1 sh install.sh` | `WIRELESS_CARPLAY` |
 | remove wireless CarPlay again | `WIRELESS_CARPLAY=0 sh install.sh` | `NO_WIRELESS_CARPLAY` |
-| let unknown jars through | `IGNORE_CONFLICTS=1 sh install.sh` | `IGNORE_CONFLICTS` |
 
-`SPORT`, `ETA_DEFAULT`, `MAP_ONLY` and `WIRELESS_CARPLAY` stay set across later installs. To switch one
-back off: `SPORT=0`, `ETA_DEFAULT=0` or `MAP_ONLY=0` by cable, or an empty
-`NO_SPORT`, `NO_ETA_DEFAULT` or `NO_MAP_ONLY` file on the card.
+`WIRELESS_CARPLAY` stays installed across later installs until it is removed.
+The files `SPORT`, `NO_ALTSCREEN`, `WIRELESS_MAP`, `ETA_DEFAULT`, `MAP_ONLY` and `PDC`
+of earlier releases are ignored now.
 
 Step by step, and what gets changed on the unit:
 **[Installation](https://github.com/chefranov/mhi2-au37x-carplay/wiki/Installation)**.
 
 ## Using it
 
+**CarPlay settings** — *Connection manager → Options → CarPlay settings* in the MMI:
+
+| Row | Default | Takes effect |
+|---|---|---|
+| Maneuvers in the cluster (off: the cluster map without route guidance) | on | after reconnecting the iPhone |
+| Arrival time first (the line under the maneuver) | off | at the next maneuver |
+| CarPlay map in the cluster | on | at once |
+| Maneuver card — its place on the large cluster map | left | at once |
+| Map for wireless adapters (for an adapter that does not ask for the cluster map) | off | after reconnecting |
+| CarPlay calls in the cluster | on | after reconnecting the iPhone |
+| Parking aid over CarPlay (on firmware it was checked against) | off | after an MMI restart |
+| Touchpad cursor | off | after an MMI restart |
+| Wireless CarPlay (when installed) | on | after an MMI restart |
+
 - **Cluster map**: comes up with the phone, after a short intro. A **long press of the
   left steering-wheel roller** swaps between the CarPlay map and the stock one; the
   choice survives the ignition.
 - **Route guidance**: start a route on the phone. A **short press of the left roller**
   swaps the line under the maneuver between the next street and the arrival time with
-  the time left; to start on the arrival time, `touch /mnt/app/rgd_eta_default`
-  (`ETA_DEFAULT=1` / an empty `ETA_DEFAULT` file at install time). Off
-  without uninstalling: `touch /mnt/app/rgd_disable` and reboot; delete the file to turn
-  it back on.
+  the time left. Off without uninstalling: `touch /mnt/app/rgd_disable` and reboot;
+  delete the file to turn it back on.
 - **Phone tab in the cluster**: with CarPlay it shows the iPhone's calls, recents and
-  favourites. Back to stock ("iPhone in CarPlay mode"): `touch /mnt/app/rgd_no_tel` and
-  reboot.
+  favourites.
 - **Siri**: a short press of the voice key on the steering wheel; a long press works as
   before.
-- **Sport layout** is detected by itself. To force it: `touch /mnt/app/rgd_sport`
-  (`SPORT=1` / an empty `SPORT` file at install time).
+- **Sport layout** is detected by itself.
+- **Parking aid**: if the MMI does not come up after switching it on, run the installer
+  again with an empty `UNINSTALL` file, or see
+  [Recovery](https://github.com/chefranov/mhi2-au37x-carplay/wiki/Troubleshooting#recovery).
 
 ### Wireless CarPlay
 

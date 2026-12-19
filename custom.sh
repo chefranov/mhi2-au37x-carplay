@@ -14,22 +14,17 @@
 # create an empty file named UNINSTALL next to install.sh on the card
 # (/mod/carplay/UNINSTALL) and run the custom script again.
 #
-# To force route guidance onto the sport cluster layout (normally detected by
-# itself), put an empty file named SPORT next to install.sh - see README,
-# "The sport cluster layout".
-# To install everything except route guidance, put an empty file named NO_RGI
-# on the card beside install.sh; to leave out only the CarPlay map in the
-# cluster, one named NO_ALTSCREEN.  An empty WIRELESS_MAP file offers the
-# cluster map to a wireless adapter that does not ask for it (see the wiki,
-# Compatibility).  An empty PDC file installs the parking popup beside CarPlay
-# (P5089 and Q2 P5088 only), an empty WIRELESS_CARPLAY file wireless CarPlay
-# (P5089 only; NO_WIRELESS_CARPLAY removes it again).  If the installer stops on jars it does not
-# know and you are sure they are harmless, an empty IGNORE_CONFLICTS file lets
-# it go on.  There is no way to pass an environment variable through the
-# M.I.B. menu, and the files combine.
-# SPORT, ETA_DEFAULT and MAP_ONLY stay as they were set until told
-# otherwise: an empty NO_SPORT, NO_ETA_DEFAULT or NO_MAP_ONLY file
-# switches one back off.
+# The features are switched on and off on the unit, in the MMI under
+# Connection manager -> Options -> CarPlay settings; an install leaves those
+# choices as they are.  Files beside install.sh on the card, which combine:
+#   IGNORE_CONFLICTS      the installer stops on jars it does not know; if you
+#                         are sure they are harmless, this lets it go on
+#   NO_RGI                everything except route guidance (and with it the
+#                         cluster map and the CarPlay settings), for a unit
+#                         with another route-guidance mod
+#   WIRELESS_CARPLAY      install wireless CarPlay (it patches system files,
+#                         so never unasked); NO_WIRELESS_CARPLAY removes it
+# There is no way to pass an environment variable through the M.I.B. menu.
 
 set -u
 
@@ -79,52 +74,16 @@ if [ -f "$PAYLOAD/UNINSTALL" ]; then
     RUN_LOG=/tmp/carplay_uninstall.log
 else
     R=1
-    S=
-    A=1
     if [ -f "$PAYLOAD/NO_RGI" ]; then
         echo "NO_RGI marker present - installing without route guidance"
         R=0
     fi
-    if [ -f "$PAYLOAD/SPORT" ]; then
-        echo "SPORT marker present - forcing the sport cluster layout for route guidance"
-        S=1
-    elif [ -f "$PAYLOAD/NO_SPORT" ]; then
-        echo "NO_SPORT marker present - the cluster layout is detected again"
-        S=0
-    fi
-    if [ -f "$PAYLOAD/NO_ALTSCREEN" ]; then
-        echo "NO_ALTSCREEN marker present - installing without the CarPlay map in the cluster"
-        A=0
-    fi
-    E=
-    if [ -f "$PAYLOAD/ETA_DEFAULT" ]; then
-        echo "ETA_DEFAULT marker present - the line under the maneuver starts on the arrival time"
-        E=1
-    elif [ -f "$PAYLOAD/NO_ETA_DEFAULT" ]; then
-        echo "NO_ETA_DEFAULT marker present - the line under the maneuver starts on the next street"
-        E=0
-    fi
-    M=
-    if [ -f "$PAYLOAD/MAP_ONLY" ]; then
-        echo "MAP_ONLY marker present - the cluster map without route guidance"
-        M=1
-    elif [ -f "$PAYLOAD/NO_MAP_ONLY" ]; then
-        echo "NO_MAP_ONLY marker present - route guidance in the cluster again"
-        M=0
-    fi
-    W=0
-    if [ -f "$PAYLOAD/WIRELESS_MAP" ]; then
-        echo "WIRELESS_MAP marker present - offering the cluster map to wireless adapters"
-        W=1
-    fi
-    P=0
-    if [ -f "$PAYLOAD/PDC" ]; then
-        echo "PDC marker present - installing the parking popup beside CarPlay (P5089 / Q2 P5088 only)"
-        P=1
-    fi
+    for f in SPORT NO_SPORT NO_ALTSCREEN ETA_DEFAULT NO_ETA_DEFAULT MAP_ONLY NO_MAP_ONLY WIRELESS_MAP PDC; do
+        [ -f "$PAYLOAD/$f" ] && echo "$f on the card is not an option any more - see the CarPlay settings in the MMI"
+    done
     WC=
     if [ -f "$PAYLOAD/WIRELESS_CARPLAY" ]; then
-        echo "WIRELESS_CARPLAY marker present - installing wireless CarPlay (P5089 only)"
+        echo "WIRELESS_CARPLAY marker present - installing wireless CarPlay"
         WC=1
     elif [ -f "$PAYLOAD/NO_WIRELESS_CARPLAY" ]; then
         echo "NO_WIRELESS_CARPLAY marker present - removing wireless CarPlay"
@@ -135,7 +94,7 @@ else
         echo "IGNORE_CONFLICTS marker present - unknown jars will not stop the install"
         I=1
     fi
-    SRC_DIR="$PAYLOAD" RGI=$R SPORT=$S ETA_DEFAULT=$E MAP_ONLY=$M ALTSCREEN=$A WIRELESS_MAP=$W PDC=$P WIRELESS_CARPLAY=$WC IGNORE_CONFLICTS=$I \
+    SRC_DIR="$PAYLOAD" RGI=$R WIRELESS_CARPLAY=$WC IGNORE_CONFLICTS=$I \
         sh "$PAYLOAD/install.sh"
     RC=$?
     RUN_LOG=/tmp/carplay_install.log

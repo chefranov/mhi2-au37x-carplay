@@ -3,6 +3,27 @@
 Each release is on the [Releases](https://github.com/chefranov/mhi2-au37x-carplay/releases)
 page, with a ready-made SD card archive.
 
+## Unreleased
+
+**Changes**
+
+- **The installer has three options left:** `IGNORE_CONFLICTS`, `NO_RGI` and
+  `WIRELESS_CARPLAY`. Everything else is switched on the unit, in *Connection manager →
+  Options → CarPlay settings*, and installing again keeps those choices. The files
+  `SPORT`, `NO_ALTSCREEN`, `WIRELESS_MAP`, `ETA_DEFAULT`, `MAP_ONLY` and `PDC` are
+  ignored now. The sport layout is always detected from the cluster.
+- **Parking popup beside CarPlay is a row of the CarPlay settings**, off by default. It
+  takes effect after an MMI restart. Where it was installed with `PDC` before, it stays on.
+- **Map for wireless adapters** (the former `WIRELESS_MAP`) is off by default and is
+  switched in the CarPlay settings only.
+
+**New** (not yet tried on a car)
+
+- **Parking popup on A3 `P4203`, CN `P0817`/`P0916`/`P1003`, Q2 CN `P1215` and TW
+  `P0901`**, each built from that firmware's own classes.
+- **Touchpad cursor on A3 `P4203`**, and **two-finger drag and pinch on A3 `P4203`, CN
+  `P0817`/`P0916`/`P1003`, Q2 CN `P1215` and TW `P0901`**.
+
 ## v1.2.5 — 2026-12-18
 
 **New** (beta, not yet tried on a car)

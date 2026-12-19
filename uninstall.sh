@@ -229,7 +229,7 @@ rm -f /mnt/app/altscreen_inject /mnt/app/altscreen_force /mnt/app/altscreen_clus
 
 say ""
 say "--- removing files ---"
-for f in "$JARS_DIR/coverart_hook.jar" "$JARS_DIR/dpad_hook.jar" "$JARS_DIR/pdc_hook.jar" \
+for f in "$JARS_DIR/coverart_hook.jar" "$JARS_DIR/dpad_hook.jar" "$JARS_DIR/pdc_hook.jar" "$LIB_DIR/pdc_hook.jar" \
          /mnt/app/eso/hmi/lsd/images/HMIEarlyAppsEvoHighScale/2199999.png "$SO_DEST"; do
     if [ -f "$f" ]; then
         rm -f "$f" && say "removed: $f" || say "!! could not remove $f"

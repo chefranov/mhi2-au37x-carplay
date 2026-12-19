@@ -25,13 +25,20 @@
 #      and starts the renderer's supervisor.  Skip it with RGI=0.
 #   6. Installs the CarPlay map in the cluster (AltScreen): its renderer, the
 #      renderer's compiled shaders and supervisor, and the marker that turns
-#      it on.  Needs route guidance; skip it alone with ALTSCREEN=0.
+#      it on.  Needs route guidance.
 #   7. Removes the pre-drawn maneuver frames, if an older install left them
 #      (with or without route guidance).
-#   8. Undoes a part left out this time (RGI=0, ALTSCREEN=0) that an earlier
-#      install put there, and drops files earlier releases used and this one
-#      does not.
+#   8. Undoes a part left out this time (RGI=0) that an earlier install put
+#      there, and drops files earlier releases used and this one does not.
 #   9. Tells you to reboot.
+#
+# What used to be installer options is chosen on the unit now, in the MMI
+# under Connection manager -> Options -> CarPlay settings, and an install
+# leaves those choices as they are.  What could keep the HMI from starting or
+# upset a wireless adapter (the parking popup, the cluster map offered to
+# adapters, the touchpad cursor) is installed switched off.  Left as options:
+# IGNORE_CONFLICTS=1, RGI=0 (both for a unit with another mod on it) and
+# WIRELESS_CARPLAY, which patches system files and so is never done unasked.
 #
 # Everything is idempotent: running it twice changes nothing the second time.
 # POSIX sh only - no bashisms, and none of sed, awk or dirname: the unit
@@ -63,44 +70,30 @@ SHADERS="main.vert main.frag fxaa.vert fxaa.frag"
 
 # The CarPlay map in the cluster.  Rides on route guidance (the jar declares its
 # cluster context, the route-guidance supervisor starts its renderer), so
-# RGI=0 leaves it out too.  ALTSCREEN=0 leaves out only this.
-ALTSCREEN=${ALTSCREEN:-1}
+# RGI=0 leaves it out too.  Switched off and on in the CarPlay settings.
+ALTSCREEN=1
 [ "$RGI" = "0" ] && ALTSCREEN=0
 ALT_RENDER=$LIB_DIR/altscreen_render
 ALT_SUP=$LIB_DIR/altscreen_sup.sh
 ALT_SHADER_DIR=$LIB_DIR/altscreen_shaders
 ALT_SHADERS="main.vert video.frag intro.frag"
 ALT_ON=/mnt/app/altscreen_inject
-# Offer the cluster screen to a wireless adapter that does not ask for it (the
-# Carlinkit 2Air, #25).  Opt-in: an adapter that cannot handle a second screen
-# may take it for its main one.  WIRELESS_MAP=1 (an empty WIRELESS_MAP file on
-# the card) switches it on; every other install switches it off again.
-WIRELESS_MAP=${WIRELESS_MAP:-0}
+# Offering the cluster screen to a wireless adapter that does not ask for it
+# (the Carlinkit 2Air, #25) is a row of the CarPlay settings, off unless
+# ticked there: an adapter that cannot handle a second screen may take it for
+# its main one.
 ALT_FORCE=/mnt/app/altscreen_force
 
 # The parking-sensor popup beside CarPlay replaces seven stock HMI classes, and
 # other firmware carries other versions of them: on CN P0916 the HMI never came
-# up (#27), on Q2 P5600 two of them differ too, and forcing it onto such
-# firmware is what kept leaving units on the start logo.  So it is off unless
-# asked for: PDC=1 (an empty PDC file on the card) installs it, and only on
-# firmware whose classes were checked against it - Q2 P5600 gets a build made
-# from its own classes (pdc_hook_p5600.jar, installed as pdc_hook.jar).  Left
-# out, an earlier copy is removed.
-PDC=${PDC:-0}
-
-# Force the sport cluster layout (1) or the classic one (0). Unset means "leave
-# whatever is already there", which is what an upgrade wants.
-SPORT=${SPORT:-}
-
-# Start the line under the maneuver on the arrival time (1) or on the next
-# street (0); a short press of the left roller swaps them either way.  Unset
-# leaves what is there, as with SPORT.
-ETA_DEFAULT=${ETA_DEFAULT:-}
-
-# Keep the CarPlay map in the cluster but leave route guidance to the phone's
-# own screen (1): no maneuver tile, no takeover of the cluster's route fields
-# (#22, #38).  Unset leaves what is there, as with SPORT.
-MAP_ONLY=${MAP_ONLY:-}
+# up (#27) with P5089's.  So each build gets one made from its own classes
+# (pdc_hook_<variant>.jar), only builds whose classes were checked get one at
+# all, and it is installed switched off: the jar goes to eso/hmi/lib, where
+# the HMI loads nothing, and the CarPlay settings copy it into the jar
+# directory when ticked.  A copy already there (switched on, or from an
+# earlier PDC=1 install) is refreshed and stays on.
+PDC_STASH=$LIB_DIR/pdc_hook.jar
+PDC_LIVE=$JARS_DIR/pdc_hook.jar
 
 # No `dirname` either - see the note in custom.sh.  ${0%/*} strips the last
 # /component, but leaves $0 untouched when it has no slash at all, so the
@@ -259,13 +252,13 @@ if [ "$RGI" != "0" ]; then
     say "route guidance: ON (RGI=0 skips it)"
     if [ "$ALTSCREEN" != "0" ]; then
         for f in altscreen_render altscreen_sup.sh; do
-            [ -f "$BIN_DIR/$f" ] || die "missing payload file: $BIN_DIR/$f (or set ALTSCREEN=0)"
+            [ -f "$BIN_DIR/$f" ] || die "missing payload file: $BIN_DIR/$f"
         done
         for s in $ALT_SHADERS; do
             [ -f "$BIN_DIR/altscreen_shaders/$s.bin" ] || \
-                die "missing compiled shader: $BIN_DIR/altscreen_shaders/$s.bin (or set ALTSCREEN=0)"
+                die "missing compiled shader: $BIN_DIR/altscreen_shaders/$s.bin"
         done
-        say "CarPlay map in the cluster: ON (ALTSCREEN=0 skips it)"
+        say "CarPlay map in the cluster: ON (the CarPlay settings switch it off)"
     else
         say "CarPlay map in the cluster: SKIPPED"
     fi
@@ -273,32 +266,34 @@ else
     say "route guidance: SKIPPED (RGI=0)"
 fi
 
+PDC=1
 PDC_JAR=pdc_hook.jar
-if [ "$PDC" = "1" ]; then
-    case "$TRAIN" in
-        MHI2_ER_AU37[xX]_P5089*|MHI2_ER_AU276_P5088*) ;;
-        MHI2_ER_AU276_P5600*) PDC_JAR=pdc_hook_p5600.jar ;;
-        *) PDC=0
-           say "parking popup beside CarPlay: not checked on this firmware - left out" ;;
-    esac
-else
-    PDC=0
-    say "parking popup beside CarPlay: off (PDC=1 installs it on P5089 / Q2 P5088 / Q2 P5600)"
-fi
+case "$TRAIN" in
+    MHI2_ER_AU37[xX]_P5089*|MHI2_ER_AU276_P5088*) ;;
+    MHI2_ER_AU276_P5600*) PDC_JAR=pdc_hook_p5600.jar ;;
+    MHI2_CN_AU37[xX]_P0916*|MHI2_CN_AU37[xX]_P1003*) PDC_JAR=pdc_hook_cn-p0916.jar ;;
+    MHI2_CN_AU37[xX]_P0817*|MHI2_TW_AU276_P0901*) PDC_JAR=pdc_hook_cn-p0817.jar ;;
+    MHI2_CN_AU276_P1215*) PDC_JAR=pdc_hook_q2-cn-p1215.jar ;;
+    MHI2_ER_AU37[xX]_P4203*) PDC_JAR=pdc_hook_a3-p4203.jar ;;
+    *) PDC=0
+       say "parking popup beside CarPlay: not checked on this firmware - left out" ;;
+esac
+# the switch is in the CarPlay settings, which come with route guidance
+[ "$RGI" = "0" ] && [ ! -f "$PDC_LIVE" ] && PDC=0
 if [ "$PDC" = "1" ] && [ ! -f "$BIN_DIR/$PDC_JAR" ]; then
-    die "missing payload file: $BIN_DIR/$PDC_JAR (or set PDC=0)"
+    die "missing payload file: $BIN_DIR/$PDC_JAR"
 fi
 
 # The touchpad cursor on the CarPlay screen. Installed switched off; the
 # CarPlay settings screen turns it on. Its overlay of the phone-service proxy
 # has to match the stock class: CN builds name the superclass differently and
-# get a jar of their own. Only builds whose classes were compared are listed.
+# get a jar of their own (so does A3 P4203, which has the CN classes). Only
+# builds whose classes were compared are listed.
 CURSOR=0
 CURSOR_JAR=cursor_hook.jar
 case "$TRAIN" in
-    # Q2 P5088 and P5600: the proxy class is P5089's byte for byte.
     MHI2_ER_AU37[xX]_P5089*|MHI2_ER_AU276_P5088*|MHI2_ER_AU276_P5600*) CURSOR=1 ;;
-    MHI2_CN_AU37[xX]_P0817*|MHI2_CN_AU37[xX]_P0916*|MHI2_CN_AU37[xX]_P1003*|\
+    MHI2_CN_AU37[xX]_P0817*|MHI2_CN_AU37[xX]_P0916*|MHI2_CN_AU37[xX]_P1003*|MHI2_ER_AU37[xX]_P4203*|\
     MHI2_CN_AU276_P1215*|MHI2_TW_AU276_P0901*)
         CURSOR=1; CURSOR_JAR=cursor_hook_cn.jar ;;
     *) say "touchpad cursor: not checked on this firmware - left out" ;;
@@ -310,12 +305,17 @@ if [ "$CURSOR" = "1" ]; then
 fi
 
 # Two-finger drag and pinch on the touchpad: a patch of the stock touchpad
-# widget, made for P5089's class (Q2 P5088 and P5600 carry the same one).
+# widget (VirtualButton), the same class on P5089 and Q2 P5088/P5600; CN
+# builds have another and get a jar of their own.
 TOUCHPAD=0
+TOUCHPAD_JAR=touchpad_widget.jar
 case "$TRAIN" in
-    MHI2_ER_AU37[xX]_P5089*|MHI2_ER_AU276_P5088*|MHI2_ER_AU276_P5600*)
-        [ -f "$BIN_DIR/touchpad_widget.jar" ] && TOUCHPAD=1 ;;
+    MHI2_ER_AU37[xX]_P5089*|MHI2_ER_AU276_P5088*|MHI2_ER_AU276_P5600*) TOUCHPAD=1 ;;
+    MHI2_CN_AU37[xX]_P0817*|MHI2_CN_AU37[xX]_P0916*|MHI2_CN_AU37[xX]_P1003*|MHI2_ER_AU37[xX]_P4203*|\
+    MHI2_CN_AU276_P1215*|MHI2_TW_AU276_P0901*)
+        TOUCHPAD=1; TOUCHPAD_JAR=touchpad_widget_cn.jar ;;
 esac
+[ -f "$BIN_DIR/$TOUCHPAD_JAR" ] || TOUCHPAD=0
 
 # fsize FILE - the size in bytes, or nothing.  No stat or wc on the unit.
 fsize() {
@@ -731,18 +731,23 @@ say "ok: $JARS_DIR/coverart_hook.jar"
 # directory is missing and the stock background stays.
 PDC_BG_DIR=/mnt/app/eso/hmi/lsd/images/HMIEarlyAppsEvoHighScale
 if [ "$PDC" = "1" ]; then
-    put_file "$BIN_DIR/$PDC_JAR" "$JARS_DIR/pdc_hook.jar" 755 || die "copy $PDC_JAR failed"
-    say "ok: $JARS_DIR/pdc_hook.jar"
+    put_file "$BIN_DIR/$PDC_JAR" "$PDC_STASH" 644 || die "copy $PDC_JAR failed"
+    if [ -f "$PDC_LIVE" ]; then
+        put_file "$BIN_DIR/$PDC_JAR" "$PDC_LIVE" 755 || die "copy $PDC_JAR failed"
+        say "ok: parking popup beside CarPlay - on, as it was (CarPlay settings switch it off)"
+    else
+        say "ok: parking popup beside CarPlay - off (switch it on in the CarPlay settings)"
+    fi
     if [ -d "$PDC_BG_DIR" ] && [ -f "$BIN_DIR/2199999.png" ]; then
         cp "$BIN_DIR/2199999.png" "$PDC_BG_DIR/2199999.png" && chmod 644 "$PDC_BG_DIR/2199999.png" \
             && say "ok: $PDC_BG_DIR/2199999.png" || say "!! could not copy the parking popup background"
     fi
 else
-    if [ -f "$JARS_DIR/pdc_hook.jar" ]; then
-        rm -f "$JARS_DIR/pdc_hook.jar" && say "removed: $JARS_DIR/pdc_hook.jar (parking popup left out)" \
-            || say "!! could not remove $JARS_DIR/pdc_hook.jar"
+    if [ -f "$PDC_LIVE" ]; then
+        rm -f "$PDC_LIVE" && say "removed: $PDC_LIVE (parking popup left out)" \
+            || say "!! could not remove $PDC_LIVE"
     fi
-    rm -f "$PDC_BG_DIR/2199999.png" 2>/dev/null
+    rm -f "$PDC_STASH" "$PDC_BG_DIR/2199999.png" 2>/dev/null
 fi
 if [ "$CURSOR" = "1" ]; then
     put_file "$BIN_DIR/$CURSOR_JAR" "$JARS_DIR/cursor_hook.jar" 755 || die "copy $CURSOR_JAR failed"
@@ -750,7 +755,7 @@ if [ "$CURSOR" = "1" ]; then
     put_file "$BIN_DIR/cursor_sup.sh" "$LIB_DIR/cursor_sup.sh" 755 || die "copy cursor_sup.sh failed"
     say "ok: touchpad cursor (switch it on in the CarPlay settings)"
     if [ "$TOUCHPAD" = "1" ]; then
-        put_file "$BIN_DIR/touchpad_widget.jar" "$JARS_DIR/touchpad_widget.jar" 755 \
+        put_file "$BIN_DIR/$TOUCHPAD_JAR" "$JARS_DIR/touchpad_widget.jar" 755 \
             || die "copy touchpad_widget.jar failed"
         say "ok: two-finger drag and pinch under the cursor"
     else
@@ -929,38 +934,12 @@ SUP
     mv "$SUPERVISOR.new" "$SUPERVISOR" || die "could not install $SUPERVISOR"
     say "ok: $SUPERVISOR"
 
-    # The layout is normally read from the head unit itself (the cluster's
-    # menu reaches it as a skin).  The marker forces the sport layout on a unit
-    # where that does not follow; it can be changed any time without a reboot
-    # (picked up within 5 s), and removing it hands control back.
-    if [ "$SPORT" = "1" ]; then
-        touch /mnt/app/rgd_sport || die "could not create /mnt/app/rgd_sport"
-        say "ok: sport cluster layout selected (/mnt/app/rgd_sport)"
-    elif [ "$SPORT" = "0" ]; then
-        rm -f /mnt/app/rgd_sport
-        say "ok: classic cluster layout selected"
-    elif [ -f /mnt/app/rgd_sport ]; then
-        say "keeping the sport cluster layout (/mnt/app/rgd_sport is present)"
-    fi
-
-    if [ "$ETA_DEFAULT" = "1" ]; then
-        touch /mnt/app/rgd_eta_default || die "could not create /mnt/app/rgd_eta_default"
-        say "ok: the line under the maneuver starts on the arrival time (/mnt/app/rgd_eta_default)"
-    elif [ "$ETA_DEFAULT" = "0" ]; then
-        rm -f /mnt/app/rgd_eta_default
-        say "ok: the line under the maneuver starts on the next street"
-    elif [ -f /mnt/app/rgd_eta_default ]; then
-        say "keeping the arrival time first (/mnt/app/rgd_eta_default is present)"
-    fi
-
-    if [ "$MAP_ONLY" = "1" ]; then
-        touch /mnt/app/rgd_map_only || die "could not create /mnt/app/rgd_map_only"
-        say "ok: cluster map only, route guidance stays on the phone (/mnt/app/rgd_map_only)"
-    elif [ "$MAP_ONLY" = "0" ]; then
-        rm -f /mnt/app/rgd_map_only
-        say "ok: route guidance in the cluster"
-    elif [ -f /mnt/app/rgd_map_only ]; then
-        say "keeping the cluster map without route guidance (/mnt/app/rgd_map_only is present)"
+    # The cluster layout is read from the head unit itself; the marker that
+    # forced the sport one (the SPORT option up to v1.2.5) goes.  The arrival
+    # time first and route guidance left to the phone are rows of the CarPlay
+    # settings, and an install leaves them as they are.
+    if [ -f /mnt/app/rgd_sport ]; then
+        rm -f /mnt/app/rgd_sport && say "removed: /mnt/app/rgd_sport (the layout follows the cluster again)"
     fi
 
     # The maneuver symbol goes to a head-up display always now; the HUD
@@ -1039,14 +1018,9 @@ if [ "$ALTSCREEN" != "0" ]; then
 
     touch "$ALT_ON" || die "could not create $ALT_ON"
     say "ok: switched on"
-    if [ "$WIRELESS_MAP" = "1" ]; then
-        touch "$ALT_FORCE" || die "could not create $ALT_FORCE"
-        say "ok: offered to wireless adapters too (WIRELESS_MAP)"
-    else
-        rm -f "$ALT_FORCE"
-    fi
+    [ -f "$ALT_FORCE" ] && say "kept: offered to wireless adapters too (a row of the CarPlay settings)"
 else
-    # Left out on purpose (ALTSCREEN=0, or RGI=0 which it rides on): take away
+    # Left out on purpose (RGI=0, which it rides on): take away
     # whatever an earlier install put there, so nothing of it keeps running.
     if [ -f "$ALT_ON" ] || [ -f "$ALT_RENDER" ] || [ -d "$ALT_SHADER_DIR" ]; then
         say ""
@@ -1249,7 +1223,7 @@ rm -f /mnt/app/carplay_verbose /mnt/app/carplay_log_persist \
 say ""
 say "--- installed files ---"
 ls -l "$JARS_DIR/dpad_hook.jar" "$JARS_DIR/coverart_hook.jar" "$SO_DEST" 2>&1 | while IFS= read -r l; do say "$l"; done
-[ "$PDC" = "1" ] && ls -l "$JARS_DIR/pdc_hook.jar" 2>&1 | while IFS= read -r l; do say "$l"; done
+[ -f "$PDC_LIVE" ] && ls -l "$PDC_LIVE" 2>&1 | while IFS= read -r l; do say "$l"; done
 if [ "$RGI" != "0" ]; then
     ls -l "$RGD_JAR" "$RGD_SO" "$RENDER" "$ATLAS" "$BLANK" "$SUPERVISOR" "$SBIN/mm-ipod" 2>&1 \
         | while IFS= read -r l; do say "$l"; done
