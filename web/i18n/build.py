@@ -2,11 +2,17 @@
 """Build the translated landing pages from the English one.
 
     python3 web/i18n/build.py
+    RELEASE_TAG=v1.2.8 RELEASE_DATE=2026-12-20 python3 web/i18n/build.py
 
 web/index.html is the source.  Every language is a list of (English, translation)
 pairs applied to it in order; the result goes to web/<lang>/index.html.  A pair
 whose English text is not in the page stops the build, so an edit to the English
 page cannot leave a translation silently behind: fix the pair and run it again.
+
+The release written into the page (the version, its date, the download links) is a
+fallback for when the GitHub API does not answer; with RELEASE_TAG and RELEASE_DATE
+set (the Pages workflow takes them from the latest release) it is rewritten first,
+and each language gets the date in its own words.
 
 Text that is not translated on purpose (M.I.B. menu items, the Green Engineering
 Menu, firmware names, file names) is simply not listed.
@@ -29,6 +35,40 @@ from strings_ru import RU  # noqa: E402
 LANGS = {"uk": UK, "ru": RU}
 REPO = "https://github.com/chefranov/mhi2-au37x-carplay"
 AUTHOR = {"@type": "Person", "name": "Yevhen Chefranov", "url": "https://github.com/chefranov"}
+RELEASE_RE = re.compile(r'data-released="(\d{4})-(\d\d)-(\d\d)">v(\d+\.\d+\.\d+)<')
+MONTHS = {
+    "en": "January February March April May June July August September October November December",
+    "uk": "січня лютого березня квітня травня червня липня серпня вересня жовтня листопада грудня",
+    "ru": "января февраля марта апреля мая июня июля августа сентября октября ноября декабря",
+}
+
+
+def long_date(y, m, d, lang):
+    month = MONTHS[lang].split()[int(m) - 1]
+    if lang == "en":
+        return "%s %d, %s" % (month, int(d), y)
+    return "%d %s %s %s" % (int(d), month, y, {"uk": "р.", "ru": "г."}[lang])
+
+
+def release_of(page):
+    m = RELEASE_RE.search(page)
+    if not m:
+        sys.exit("release: no data-released=\"YYYY-MM-DD\">vX.Y.Z< in the page")
+    return m.groups()
+
+
+def set_release(page, tag, date):
+    """The page with another release written in: version, links, dates."""
+    if not re.fullmatch(r"v\d+\.\d+\.\d+", tag) or not re.fullmatch(r"\d{4}-\d\d-\d\d", date):
+        sys.exit("release: RELEASE_TAG must be vX.Y.Z and RELEASE_DATE YYYY-MM-DD")
+    y, m, d, old = release_of(page)
+    ny, nm, nd = date.split("-")
+    page = page.replace("v" + old, tag)
+    page = page.replace('data-released="%s-%s-%s"' % (y, m, d), 'data-released="%s"' % date)
+    page = page.replace(long_date(y, m, d, "en"), long_date(ny, nm, nd, "en"))
+    return page
+
+
 SCHEMA_RE = re.compile(r"(<!-- schema:begin[^>]*-->\n).*?(<!-- schema:end -->)", re.S)
 
 
@@ -104,20 +144,15 @@ def build(lang, pairs, src):
         sys.exit("%s: %d string(s) not found in index.html:\n  %s"
                  % (lang, len(missing), "\n  ".join(repr(m[:90]) for m in missing)))
 
+    y, m, d, _ = release_of(out)
+    out = out.replace(long_date(y, m, d, "en"), long_date(y, m, d, lang))
+
     # one level down: shared files are in the parent directory
     out = out.replace('<html lang="en">', '<html lang="%s">' % lang, 1)
     out = re.sub(r'(href|src)="(assets/|shots/)',
                  r'\1="../\2', out)
-    # the language switch: this page is current, the others are siblings
-    out = out.replace('<a href="./" aria-current="page" hreflang="en" lang="en">EN</a>',
-                      '<a href="../" hreflang="en" lang="en">EN</a>')
-    for other in LANGS:
-        mark = '<a href="%s/" hreflang="%s" lang="%s">%s</a>' % (other, other, other, other.upper())
-        if other == lang:
-            repl = '<a href="./" aria-current="page" hreflang="%s" lang="%s">%s</a>' % (other, other, other.upper())
-        else:
-            repl = '<a href="../%s/" hreflang="%s" lang="%s">%s</a>' % (other, other, other, other.upper())
-        out = out.replace(mark, repl)
+    # only the English page redirects by browser language
+    out = re.sub(r"<!-- lang-redirect:start -->.*?<!-- lang-redirect:end -->\n", "", out, flags=re.S)
     out = out.replace('<meta property="og:type" content="website">',
                       '<meta property="og:type" content="website">\n'
                       '<meta property="og:locale" content="%s">' % {"uk": "uk_UA", "ru": "ru_RU"}[lang])
@@ -133,6 +168,10 @@ def main():
     path = os.path.join(WEB, "index.html")
     with open(path, encoding="utf-8") as f:
         src = f.read()
+    tag, date = os.environ.get("RELEASE_TAG"), os.environ.get("RELEASE_DATE")
+    if tag or date:
+        src = set_release(src, tag or "", date or "")
+        print("release %s, %s" % (tag, date))
     # the English page gets its JSON-LD written in place
     src = with_schema(src, SITE, "en")
     with open(path, "w", encoding="utf-8") as f:

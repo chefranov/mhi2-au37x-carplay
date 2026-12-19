@@ -143,11 +143,26 @@
 }
 </script>
 <!-- schema:end -->
+<!-- lang-redirect:start -->
+<script>
+/* The English page sends a Ukrainian or Russian browser to its own page: the
+   first of the browser's languages that the site has wins.  Only this page
+   redirects, so a link to /uk/ or /ru/ always opens as sent. */
+(function () {
+  var l = navigator.languages || [navigator.language || ""];
+  for (var i = 0; i < l.length; i++) {
+    var c = String(l[i]).toLowerCase().slice(0, 2);
+    if (c === "en") return;
+    if (c === "uk" || c === "ru") { location.replace(c + "/" + location.hash); return; }
+  }
+})();
+</script>
+<!-- lang-redirect:end -->
 <link rel="alternate" hreflang="en" href="https://chefranov.github.io/mhi2-au37x-carplay/">
 <link rel="alternate" hreflang="uk" href="https://chefranov.github.io/mhi2-au37x-carplay/uk/">
 <link rel="alternate" hreflang="ru" href="https://chefranov.github.io/mhi2-au37x-carplay/ru/">
 <link rel="alternate" hreflang="x-default" href="https://chefranov.github.io/mhi2-au37x-carplay/">
-<link rel="stylesheet" href="assets/site.css?v=14">
+<link rel="stylesheet" href="assets/site.css?v=15">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2330d158'/%3E%3Cpath d='M9 21l7-11 7 11-7-3z' fill='white'/%3E%3C/svg%3E">
 </head>
 <body>
@@ -165,11 +180,6 @@
       <a href="#faq">FAQ</a>
       <a href="https://github.com/chefranov/mhi2-au37x-carplay">GitHub</a>
     </nav>
-    <div class="lang" aria-label="Language">
-      <a href="./" aria-current="page" hreflang="en" lang="en">EN</a>
-      <a href="uk/" hreflang="uk" lang="uk">UK</a>
-      <a href="ru/" hreflang="ru" lang="ru">RU</a>
-    </div>
   </div>
 </header>
 

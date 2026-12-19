@@ -18,7 +18,6 @@ RU = [
     ('<a href="#install">Install</a>', '<a href="#install">Установка</a>'),
     ('<a href="#compatibility">Compatibility</a>', '<a href="#compatibility">Совместимость</a>'),
     ('<a href="#faq">FAQ</a>', '<a href="#faq">Вопросы</a>'),
-    ('aria-label="Language"', 'aria-label="Язык"'),
 
     # hero
     ("<h1>Your iPhone's map,<br><span class=\"grad\">right in the Virtual Cockpit</span></h1>",
@@ -28,7 +27,6 @@ RU = [
     ("          Download <span data-version>", "          Скачать <span data-version>"),
     ('<a class="btn" href="#install">How to install</a>', '<a class="btn" href="#install">Как установить</a>'),
     ("<li><i></i>Latest <b data-version>", "<li><i></i>Последняя версия <b data-version>"),
-    ("December 19, 2026", "19 декабря 2026 г."),
     ("<li><i></i><b>Apple Maps, Google Maps, Waze</b> in the cluster</li>",
      "<li><i></i><b>Apple Maps, Google Maps, Waze</b> на приборной панели</li>"),
     ("<li><i></i>Installed from an <b>SD card</b></li>", "<li><i></i>Установка с <b>SD-карты</b></li>"),

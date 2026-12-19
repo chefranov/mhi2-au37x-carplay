@@ -8,6 +8,7 @@ on:
 
 permissions:
   contents: write
+  actions: write     # starts the pages workflow, which writes the new release into the site
 
 jobs:
   release:
@@ -50,3 +51,10 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh release create "$GITHUB_REF_NAME" dist/* --title "$GITHUB_REF_NAME" --notes-file notes.md
+
+      # A release made with this token does not trigger other workflows; a
+      # dispatch does.  The site then shows this release without JavaScript too.
+      - name: Update the site
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pages.yml --ref main

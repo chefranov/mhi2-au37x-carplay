@@ -73,13 +73,6 @@ h3 { font-size: 19px; margin-bottom: 8px; }
 .top nav { display: flex; gap: 22px; margin-left: auto; }
 .top nav a { color: var(--muted); text-decoration: none; font-size: 15px; }
 .top nav a:hover { color: var(--text); }
-.lang { display: flex; gap: 2px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 3px; }
-.lang a {
-  font-size: 13px; font-weight: 600; text-decoration: none; color: var(--muted);
-  padding: 4px 9px; border-radius: 7px;
-}
-.lang a[aria-current="page"] { background: var(--panel-2); color: var(--text); }
-.lang a.soon { opacity: .4; pointer-events: none; }
 
 /* ------------------------------------------------------------ buttons */
 .btn {
@@ -343,7 +336,6 @@ footer p { margin: 0 0 6px; }
   @keyframes route-car-v { 0% { top: 0; opacity: 1; } 92% { opacity: 1; } 100% { top: 100%; opacity: 0; } }
   .download { grid-template-columns: 1fr; padding: 36px; }
   .top nav { display: none; }
-  .lang { margin-left: auto; }
 }
 @media (max-width: 640px) {
   section { padding: 64px 0; }
@@ -355,17 +347,10 @@ footer p { margin: 0 0 6px; }
   .card.wide { grid-column: auto; }
   .version { font-size: 42px; }
   .compat .card { padding: 22px 20px; }
-  /* the header: the brand and the language switch side by side on 320-400 px */
-  .top .wrap { gap: 10px; }
-  .brand { font-size: 15px; gap: 8px; min-width: 0; }
-  .lang { flex-shrink: 0; }
-  .lang a { padding-left: 8px; padding-right: 8px; }
+  .brand { font-size: 15px; gap: 8px; }
 }
 @media (max-width: 640px) {
   .hero-cta, .donate-buttons { grid-auto-flow: row; width: min(100%, 320px); }
-}
-@media (max-width: 360px) {
-  .brand-text { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }

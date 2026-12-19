@@ -2,7 +2,9 @@
 # touches it.  The translated pages are built here from web/index.html
 # (web/i18n/build.py); the generators themselves are not published, and
 # web/shots - a link to docs/, where the README's screenshots live - goes out
-# as real files.
+# as real files.  The latest release (version, date, download links) is
+# written into the pages here, so a release needs no edit of web/: the release
+# workflow starts this one once its release is out.
 name: pages
 
 on:
@@ -26,8 +28,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Build the translations
-        run: python3 web/i18n/build.py
+      - name: Build the pages with the latest release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          rel=$(gh api "repos/$GITHUB_REPOSITORY/releases/latest" --jq '.tag_name + " " + .published_at[0:10]')
+          RELEASE_TAG=${rel% *} RELEASE_DATE=${rel#* } python3 web/i18n/build.py
 
       - name: Assemble the site
         run: |

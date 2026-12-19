@@ -18,7 +18,6 @@ UK = [
     ('<a href="#install">Install</a>', '<a href="#install">Встановлення</a>'),
     ('<a href="#compatibility">Compatibility</a>', '<a href="#compatibility">Сумісність</a>'),
     ('<a href="#faq">FAQ</a>', '<a href="#faq">Питання</a>'),
-    ('aria-label="Language"', 'aria-label="Мова"'),
 
     # hero
     ("<h1>Your iPhone's map,<br><span class=\"grad\">right in the Virtual Cockpit</span></h1>",
@@ -28,7 +27,6 @@ UK = [
     ("          Download <span data-version>", "          Завантажити <span data-version>"),
     ('<a class="btn" href="#install">How to install</a>', '<a class="btn" href="#install">Як встановити</a>'),
     ("<li><i></i>Latest <b data-version>", "<li><i></i>Остання версія <b data-version>"),
-    ("December 19, 2026", "19 грудня 2026 р."),
     ("<li><i></i><b>Apple Maps, Google Maps, Waze</b> in the cluster</li>",
      "<li><i></i><b>Apple Maps, Google Maps, Waze</b> на панелі приладів</li>"),
     ("<li><i></i>Installed from an <b>SD card</b></li>", "<li><i></i>Встановлення з <b>SD-картки</b></li>"),
