@@ -3,12 +3,26 @@
 Each release is on the [Releases](https://github.com/chefranov/mhi2-au37x-carplay/releases)
 page, with a ready-made SD card archive.
 
-## Unreleased
+## v1.2.7 — 2026-12-19
+
+**Wireless CarPlay**
+
+- **No more black screens at the edge of Wi-Fi range.** When the iPhone was far enough
+  away that the video stalled but the link was not quite gone, the main screen and the
+  cluster stayed black until an MMI restart
+  ([#106](https://github.com/chefranov/mhi2-au37x-carplay/issues/106)). Now the session
+  ends as if the phone had left, the MMI comes back, and CarPlay reconnects once the
+  signal is good again. Not yet tried on a car.
+
+**Firmware**
 
 - **A3 `P5153` and `P5169` get everything `P5089` gets**: the parking popup, the
   touchpad cursor, two-finger scrolling and wireless CarPlay. They are later labels of
   the same software (a `P5153` backup matched `P5089` file for file); the installer
   checks that the unit's HMI image is `P5089`'s before it treats them so.
+
+**Settings**
+
 - **The CarPlay key setting shows TEL instead of "Off"**: TEL opens CarPlay anyway, and
   that is the choice when no other key is picked.
 
