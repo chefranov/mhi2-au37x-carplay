@@ -20,8 +20,18 @@
     return (bytes / 1048576).toFixed(1).replace(".", lang === "en" ? "." : ",") + (lang === "en" ? " MB" : " МБ");
   }
 
+  /* vX.Y.Z as a number to compare; the page's own release is the floor:
+   * a release remembered from an earlier visit, or an API answer from a
+   * cache, never writes an older one over it. */
+  function rank(tag) {
+    var m = /^v(\d+)\.(\d+)\.(\d+)$/.exec(tag || "");
+    return m ? (+m[1]) * 1e6 + (+m[2]) * 1e3 + (+m[3]) : -1;
+  }
+  var pageEl = document.querySelector("[data-released]");
+  var pageRank = rank(pageEl && pageEl.textContent.trim());
+
   function applyRelease(rel) {
-    if (!rel || !rel.tag_name) return;
+    if (!rel || !rel.tag_name || rank(rel.tag_name) < pageRank) return;
     setText("[data-version]", rel.tag_name);
     if (rel.published_at) {
       var d = new Date(rel.published_at);
