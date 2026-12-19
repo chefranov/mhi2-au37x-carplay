@@ -265,9 +265,11 @@ h3 { font-size: 19px; margin-bottom: 8px; }
 /* ------------------------------------------------------------ compatibility */
 .compat { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
 .compat ul { margin: 12px 0 0; padding: 0; list-style: none; }
-.compat li { padding: 8px 0; border-bottom: 1px solid var(--line); color: var(--muted); font-size: 15px; display: flex; gap: 10px; }
+.compat > * { min-width: 0; }
+.compat li { position: relative; padding: 8px 0 8px 24px; border-bottom: 1px solid var(--line); color: var(--muted); font-size: 15px; overflow-wrap: anywhere; }
 .compat li:last-child { border-bottom: 0; }
-.compat li::before { content: "✓"; color: var(--ok); font-weight: 700; }
+.compat li code { white-space: nowrap; }
+.compat li::before { content: "✓"; position: absolute; left: 0; top: 8px; color: var(--ok); font-weight: 700; }
 .compat li.no::before { content: "–"; color: var(--dim); }
 
 /* ------------------------------------------------------------ download */
@@ -340,11 +342,21 @@ footer p { margin: 0 0 6px; }
 @media (max-width: 640px) {
   section { padding: 64px 0; }
   .wrap { padding: 0 18px; }
-  .download { padding: 28px; }
+  .download { padding: 26px 18px; }
+  .dl-buttons .btn { padding-left: 18px; padding-right: 18px; white-space: nowrap; }
   .grid, .notes, .compat, .faq, .gallery { grid-template-columns: 1fr; }
   .lightbox-close { top: 8px; right: 8px; }
   .card.wide { grid-column: auto; }
   .version { font-size: 42px; }
+  .compat .card { padding: 22px 20px; }
+  /* the header: the brand and the language switch side by side on 320-400 px */
+  .top .wrap { gap: 10px; }
+  .brand { font-size: 15px; gap: 8px; min-width: 0; }
+  .lang { flex-shrink: 0; }
+  .lang a { padding-left: 8px; padding-right: 8px; }
+}
+@media (max-width: 360px) {
+  .brand-text { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
