@@ -232,6 +232,28 @@ case "$TRAIN_OK" in
        die "firmware train unknown" ;;
 esac
 
+# fsize FILE - the size in bytes, or nothing.  No stat or wc on the unit.
+fsize() {
+    set -- $(ls -l "$1" 2>/dev/null)
+    echo "${5:-}"
+}
+
+# The build the per-build parts below are chosen by.  P5153 and P5169 are
+# later SWDL labels of P5089's software: a P5153 backup matched ours file for
+# file (lsd.jxe, ifs-root, every entry of app.img).  They count as P5089 only
+# when the unit's HMI image is P5089's size; otherwise the parts made for one
+# build (PDC, cursor, two fingers, wireless) are left out as on any other.
+FW="$TRAIN"
+case "$TRAIN" in
+    MHI2_ER_AU37[xX]_P5153*|MHI2_ER_AU37[xX]_P5169*)
+        if [ "$(fsize /ifs/lsd.jxe)" = 60645336 ]; then
+            FW=MHI2_ER_AU37x_P5089
+            say "HMI: the same as P5089 - P5089's build of every part"
+        else
+            say "HMI: /ifs/lsd.jxe is not P5089's (size $(fsize /ifs/lsd.jxe)) - parts made for P5089 only are left out"
+        fi ;;
+esac
+
 # ---------------------------------------------------------------- payload
 say "payload: $BIN_DIR"
 for f in coverart_hook.jar dpad_hook.jar libcarplay_hook.so; do
@@ -268,7 +290,7 @@ fi
 
 PDC=1
 PDC_JAR=pdc_hook.jar
-case "$TRAIN" in
+case "$FW" in
     MHI2_ER_AU37[xX]_P5089*|MHI2_ER_AU276_P5088*) ;;
     MHI2_ER_AU276_P5600*) PDC_JAR=pdc_hook_p5600.jar ;;
     MHI2_CN_AU37[xX]_P0916*|MHI2_CN_AU37[xX]_P1003*) PDC_JAR=pdc_hook_cn-p0916.jar ;;
@@ -291,7 +313,7 @@ fi
 # builds whose classes were compared are listed.
 CURSOR=0
 CURSOR_JAR=cursor_hook.jar
-case "$TRAIN" in
+case "$FW" in
     MHI2_ER_AU37[xX]_P5089*|MHI2_ER_AU276_P5088*|MHI2_ER_AU276_P5600*) CURSOR=1 ;;
     MHI2_CN_AU37[xX]_P0817*|MHI2_CN_AU37[xX]_P0916*|MHI2_CN_AU37[xX]_P1003*|MHI2_ER_AU37[xX]_P4203*|\
     MHI2_CN_AU276_P1215*|MHI2_TW_AU276_P0901*)
@@ -309,7 +331,7 @@ fi
 # builds have another and get a jar of their own.
 TOUCHPAD=0
 TOUCHPAD_JAR=touchpad_widget.jar
-case "$TRAIN" in
+case "$FW" in
     MHI2_ER_AU37[xX]_P5089*|MHI2_ER_AU276_P5088*|MHI2_ER_AU276_P5600*) TOUCHPAD=1 ;;
     MHI2_CN_AU37[xX]_P0817*|MHI2_CN_AU37[xX]_P0916*|MHI2_CN_AU37[xX]_P1003*|MHI2_ER_AU37[xX]_P4203*|\
     MHI2_CN_AU276_P1215*|MHI2_TW_AU276_P0901*)
@@ -317,11 +339,6 @@ case "$TRAIN" in
 esac
 [ -f "$BIN_DIR/$TOUCHPAD_JAR" ] || TOUCHPAD=0
 
-# fsize FILE - the size in bytes, or nothing.  No stat or wc on the unit.
-fsize() {
-    set -- $(ls -l "$1" 2>/dev/null)
-    echo "${5:-}"
-}
 
 # ---------------------------------------------------------------- wireless CarPlay
 # The phone connects over the unit's own Wi-Fi hotspot.  It replaces two stock
@@ -350,7 +367,7 @@ WL_RESUME_JAR=wireless_resume.jar
 # apart, outside the patched ranges).
 WL_SI_STOCK=811600
 WL_SI_PATCH=smartphone_integrator
-case "$TRAIN" in
+case "$FW" in
     MHI2_ER_AU276_P5088*) WL_SI_STOCK=811560; WL_SI_PATCH=smartphone_integrator.811560 ;;
     # CN P0916 and P1003 carry the same programs; their btstack differs too,
     # and the resume hook is built from their own TerminalMode classes.
@@ -426,11 +443,11 @@ wl_pf() {
 }
 
 if [ "$WL" = "1" ]; then
-    case "$TRAIN" in
+    case "$FW" in
         MHI2_ER_AU37[xX]_P5089*|MHI2_ER_AU37[xX]_P4203*|MHI2_ER_AU276_P5088*|MHI2_ER_AU276_P5600*) ;;
         MHI2_CN_AU37[xX]_P0817*|MHI2_CN_AU37[xX]_P0916*|MHI2_CN_AU37[xX]_P1003*) ;;
         MHI2_CN_AU276_P1215*|MHI2_TW_AU276_P0901*) ;;
-        *) wl_why "made for A3 P5089/P4203, CN P0817/P0916/P1003, Q2 P5088/P5600, CN P1215 and TW P0901 only, this unit runs $TRAIN" ;;
+        *) wl_why "made for A3 P5089/P5153/P5169/P4203, CN P0817/P0916/P1003, Q2 P5088/P5600, CN P1215 and TW P0901 only, this unit runs $TRAIN" ;;
     esac
 fi
 if [ "$WL" = "1" ] && [ "$RGI" = "0" ]; then
@@ -478,7 +495,7 @@ if [ "$WL" = "1" ]; then
 elif [ "$WIRELESS_CARPLAY" = "0" ] && [ "$WL_INSTALLED" = "1" ]; then
     say "wireless CarPlay: will be removed"
 else
-    say "wireless CarPlay: off (WIRELESS_CARPLAY installs it on A3 P5089/P4203, CN P0817/P0916/P1003, Q2 P5088/P5600/CN P1215/TW P0901)"
+    say "wireless CarPlay: off (WIRELESS_CARPLAY installs it on A3 P5089/P5153/P5169/P4203, CN P0817/P0916/P1003, Q2 P5088/P5600/CN P1215/TW P0901)"
 fi
 
 if [ ! -f /mnt/app/armle/usr/lib/libiap2client.so.1 ]; then

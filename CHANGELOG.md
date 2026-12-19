@@ -3,6 +3,13 @@
 Each release is on the [Releases](https://github.com/chefranov/mhi2-au37x-carplay/releases)
 page, with a ready-made SD card archive.
 
+## Unreleased
+
+- **A3 `P5153` and `P5169` get everything `P5089` gets**: the parking popup, the
+  touchpad cursor, two-finger scrolling and wireless CarPlay. They are later labels of
+  the same software (a `P5153` backup matched `P5089` file for file); the installer
+  checks that the unit's HMI image is `P5089`'s before it treats them so.
+
 ## v1.2.6 — 2026-12-19
 
 **New** (tried on A3 `P5089`)

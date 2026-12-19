@@ -23,7 +23,7 @@ CarPlay additions for Audi MHI2 head units on the **`MHI2_ER_AU37x`** train:
   Bluetooth phone: caller, call state and timer, accept, end, hold, mute, recents and
   favourites, signal and carrier. The **Tel** key and the phone menu go straight to
   CarPlay, and a **short press of the voice key** starts Siri.
-- **Wireless CarPlay** (beta, opt-in; A3 on P5089 and P4203, Q2 on P5088 and P5600, Chinese and Taiwanese firmware listed below) — the iPhone connects over the MMI's
+- **Wireless CarPlay** (beta, opt-in; A3 on P5089/P5153/P5169 and P4203, Q2 on P5088 and P5600, Chinese and Taiwanese firmware listed below) — the iPhone connects over the MMI's
   own Wi-Fi hotspot, no cable and no adapter. The cluster map, route guidance, cover art,
   the phone tab and Siri work over it too.
 - **Parking sensors over CarPlay** — the side sensors open their small popup beside
@@ -163,8 +163,9 @@ Step by step, and what gets changed on the unit:
 
 Beta, installed on request (`WIRELESS_CARPLAY`), on:
 
-- A3: `MHI2_ER_AU37x_P5089`, `MHI2_ER_AU37x_P4203`, `MHI2_CN_AU37x_P0817`,
-  `MHI2_CN_AU37x_P0916`, `MHI2_CN_AU37x_P1003`;
+- A3: `MHI2_ER_AU37x_P5089` (and `P5153`/`P5169`, the same software under a later
+  label), `MHI2_ER_AU37x_P4203`, `MHI2_CN_AU37x_P0817`, `MHI2_CN_AU37x_P0916`,
+  `MHI2_CN_AU37x_P1003`;
 - Q2: `MHI2_ER_AU276_P5088`, `MHI2_ER_AU276_P5600`, `MHI2_CN_AU276_P1215`,
   `MHI2_TW_AU276_P0901`.
 
