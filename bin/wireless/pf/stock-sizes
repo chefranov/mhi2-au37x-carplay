@@ -30,3 +30,9 @@ pf.conf 10231 q2p5600-factory
 pf.ecm0.conf 10575 q2p5600-factory
 pf.mlan0.conf 11217 q2p5600-factory
 pf.ppp0.conf 10146 q2p5600-factory
+pf.conf 10860 q2p1603
+pf.mlan0.conf 11845 q2p1603
+pf.conf 10582 q2p1603-factory
+pf.ecm0.conf 10925 q2p1603-factory
+pf.mlan0.conf 11567 q2p1603-factory
+pf.ppp0.conf 10557 q2p1603-factory

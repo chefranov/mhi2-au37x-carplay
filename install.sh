@@ -316,7 +316,7 @@ CURSOR_JAR=cursor_hook.jar
 case "$FW" in
     MHI2_ER_AU37[xX]_P5089*|MHI2_ER_AU276_P5088*|MHI2_ER_AU276_P5600*) CURSOR=1 ;;
     MHI2_CN_AU37[xX]_P0817*|MHI2_CN_AU37[xX]_P0916*|MHI2_CN_AU37[xX]_P1003*|MHI2_ER_AU37[xX]_P4203*|\
-    MHI2_CN_AU276_P1215*|MHI2_TW_AU276_P0901*)
+    MHI2_CN_AU276_P1215*|MHI2_CN_AU276_P1603*|MHI2_TW_AU276_P0901*)
         CURSOR=1; CURSOR_JAR=cursor_hook_cn.jar ;;
     *) say "touchpad cursor: not checked on this firmware - left out" ;;
 esac
@@ -334,7 +334,7 @@ TOUCHPAD_JAR=touchpad_widget.jar
 case "$FW" in
     MHI2_ER_AU37[xX]_P5089*|MHI2_ER_AU276_P5088*|MHI2_ER_AU276_P5600*) TOUCHPAD=1 ;;
     MHI2_CN_AU37[xX]_P0817*|MHI2_CN_AU37[xX]_P0916*|MHI2_CN_AU37[xX]_P1003*|MHI2_ER_AU37[xX]_P4203*|\
-    MHI2_CN_AU276_P1215*|MHI2_TW_AU276_P0901*)
+    MHI2_CN_AU276_P1215*|MHI2_CN_AU276_P1603*|MHI2_TW_AU276_P0901*)
         TOUCHPAD=1; TOUCHPAD_JAR=touchpad_widget_cn.jar ;;
 esac
 [ -f "$BIN_DIR/$TOUCHPAD_JAR" ] || TOUCHPAD=0
@@ -384,6 +384,12 @@ case "$FW" in
     MHI2_CN_AU276_P1215*)
         WL_BT_STOCK=1846426; WL_BT_PATCH=btstack.1846426
         WL_SI_STOCK=807049; WL_SI_PATCH=smartphone_integrator.807049
+        WL_RESUME_JAR=wireless_resume_q2p1215.jar ;;
+    # CN Q2 P1603: P1215's HMI classes (its resume hook), btstack and the
+    # integrator of its own.
+    MHI2_CN_AU276_P1603*)
+        WL_BT_STOCK=1849289; WL_BT_PATCH=btstack.1849289
+        WL_SI_STOCK=806990; WL_SI_PATCH=smartphone_integrator.806990
         WL_RESUME_JAR=wireless_resume_q2p1215.jar ;;
     MHI2_TW_AU276_P0901*)
         WL_BT_STOCK=1846440; WL_BT_PATCH=btstack.1846440
@@ -446,8 +452,8 @@ if [ "$WL" = "1" ]; then
     case "$FW" in
         MHI2_ER_AU37[xX]_P5089*|MHI2_ER_AU37[xX]_P4203*|MHI2_ER_AU276_P5088*|MHI2_ER_AU276_P5600*) ;;
         MHI2_CN_AU37[xX]_P0817*|MHI2_CN_AU37[xX]_P0916*|MHI2_CN_AU37[xX]_P1003*) ;;
-        MHI2_CN_AU276_P1215*|MHI2_TW_AU276_P0901*) ;;
-        *) wl_why "made for A3 P5089/P5153/P5169/P4203, CN P0817/P0916/P1003, Q2 P5088/P5600, CN P1215 and TW P0901 only, this unit runs $TRAIN" ;;
+        MHI2_CN_AU276_P1215*|MHI2_CN_AU276_P1603*|MHI2_TW_AU276_P0901*) ;;
+        *) wl_why "made for A3 P5089/P5153/P5169/P4203, CN P0817/P0916/P1003, Q2 P5088/P5600, CN P1215/P1603 and TW P0901 only, this unit runs $TRAIN" ;;
     esac
 fi
 if [ "$WL" = "1" ] && [ "$RGI" = "0" ]; then
@@ -495,7 +501,7 @@ if [ "$WL" = "1" ]; then
 elif [ "$WIRELESS_CARPLAY" = "0" ] && [ "$WL_INSTALLED" = "1" ]; then
     say "wireless CarPlay: will be removed"
 else
-    say "wireless CarPlay: off (WIRELESS_CARPLAY installs it on A3 P5089/P5153/P5169/P4203, CN P0817/P0916/P1003, Q2 P5088/P5600/CN P1215/TW P0901)"
+    say "wireless CarPlay: off (WIRELESS_CARPLAY installs it on A3 P5089/P5153/P5169/P4203, CN P0817/P0916/P1003, Q2 P5088/P5600/CN P1215/CN P1603/TW P0901)"
 fi
 
 if [ ! -f /mnt/app/armle/usr/lib/libiap2client.so.1 ]; then

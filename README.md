@@ -167,7 +167,7 @@ Beta, installed on request (`WIRELESS_CARPLAY`), on:
   label), `MHI2_ER_AU37x_P4203`, `MHI2_CN_AU37x_P0817`, `MHI2_CN_AU37x_P0916`,
   `MHI2_CN_AU37x_P1003`;
 - Q2: `MHI2_ER_AU276_P5088`, `MHI2_ER_AU276_P5600`, `MHI2_CN_AU276_P1215`,
-  `MHI2_TW_AU276_P0901`.
+  `MHI2_CN_AU276_P1603`, `MHI2_TW_AU276_P0901`.
 
 Tried on a car so far: P5089, TW P0901 and CN P1215. Other firmware needs its own patch:
 see [#99](https://github.com/chefranov/mhi2-au37x-carplay/issues/99) if you can help.

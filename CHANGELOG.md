@@ -3,6 +3,14 @@
 Each release is on the [Releases](https://github.com/chefranov/mhi2-au37x-carplay/releases)
 page, with a ready-made SD card archive.
 
+## v1.2.11 — 2026-12-20
+
+**Firmware**
+
+- **Q2 CN P1603 (`MHI2_CN_AU276_P1603`):** wireless CarPlay (beta, `WIRELESS_CARPLAY`),
+  the touchpad cursor and two-finger gestures now install on it too. The parking popup
+  over CarPlay is not available there yet. Not yet tried on a car (#99).
+
 ## v1.2.10 — 2026-12-20
 
 **Wireless CarPlay**
