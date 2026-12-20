@@ -3,6 +3,16 @@
 Each release is on the [Releases](https://github.com/chefranov/mhi2-au37x-carplay/releases)
 page, with a ready-made SD card archive.
 
+## v1.2.10 — 2026-12-20
+
+**Wireless CarPlay**
+
+- **No more disconnect after about an hour of driving with navigation.** Every navigation
+  voice prompt opens a new audio stream, and the head unit refused any stream after the
+  32nd of a session. The phone then ended the session, and CarPlay did not come back until
+  an MMI restart (#106). Now the head unit accepts any number of streams. Not yet tried on
+  a car.
+
 ## v1.2.9 — 2026-12-20
 
 **Wireless CarPlay**
