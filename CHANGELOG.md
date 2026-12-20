@@ -3,6 +3,21 @@
 Each release is on the [Releases](https://github.com/chefranov/mhi2-au37x-carplay/releases)
 page, with a ready-made SD card archive.
 
+## v1.2.9 — 2026-12-20
+
+**Wireless CarPlay**
+
+- **Calls show on the cluster over wireless CarPlay.** With "phone in the cluster" on in
+  the CarPlay settings, an incoming or active call over Wi-Fi showed nothing on the
+  cluster; through a USB wireless adapter it did. Now the cluster gets the caller and
+  the call state over Wi-Fi too. Cable CarPlay is unchanged. Not yet tried on a car.
+- **Deleted devices stay deleted.** A phone deleted in Connection manager was back, grey,
+  after every restart: the car's smartphone service remembers every device it has ever
+  seen and lists them all again at each start. This affected wireless iPhones, phones
+  on the cable and USB wireless adapters alike. Now a deleted device stays hidden, and
+  it comes back only when you connect it again. Installed with wireless CarPlay. Not yet
+  tried on a car.
+
 ## v1.2.8 — 2026-12-20
 
 **Wireless CarPlay**
