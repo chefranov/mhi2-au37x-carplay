@@ -261,6 +261,19 @@
           </linearGradient>
           <filter id="f-soft" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="4"/></filter>
           <path id="turn-left" d="M30 34V18Q30 12 24 12H10V5L0 15 10 25V18H24V34Z"/>
+          <radialGradient id="g-well" cx=".5" cy=".42" r=".6">
+            <stop offset="0" stop-color="#151a22"/><stop offset=".7" stop-color="#07090d"/><stop offset="1" stop-color="#020304"/>
+          </radialGradient>
+          <radialGradient id="g-hub" cx=".5" cy=".3" r=".75">
+            <stop offset="0" stop-color="#1c2129"/><stop offset=".6" stop-color="#0b0e13"/><stop offset="1" stop-color="#050608"/>
+          </radialGradient>
+          <linearGradient id="g-rim" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#f5f7fa"/><stop offset=".35" stop-color="#a7aeb7"/><stop offset=".62" stop-color="#5a5f67"/><stop offset=".85" stop-color="#9c8a87"/><stop offset="1" stop-color="#e4cfc9"/>
+          </linearGradient>
+          <linearGradient id="g-ring" x1=".2" y1="0" x2=".8" y2="1">
+            <stop offset="0" stop-color="#ffffff"/><stop offset=".28" stop-color="#c3c9d1"/><stop offset=".52" stop-color="#4a4f57"/><stop offset=".78" stop-color="#9aa1aa"/><stop offset="1" stop-color="#eef1f5"/>
+          </linearGradient>
+          <filter id="f-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter>
         </defs>
 
         <!-- ======================= Virtual Cockpit ======================= -->
@@ -656,7 +669,10 @@
               <path d="M997 450l8 8" stroke="#eef3fa" stroke-width="3"/>
               <text x="1056" y="452" text-anchor="middle">75 m</text>
               <path d="M1016 460h80M1016 455v5M1096 455v5" stroke="#eef3fa" stroke-width="2" fill="none"/>
+              <!-- compass: a ring with the heading pointer and the north letter -->
               <circle cx="1120" cy="445" r="12" fill="none" stroke="#eef3fa" stroke-width="2.5"/>
+              <path d="M1134.1 430.9l-11.9 2.1 9.8 9.8z" stroke="#0a1322" stroke-width="1.5" stroke-linejoin="round"/>
+              <text x="1120" y="449.5" text-anchor="middle" font-size="12" font-weight="700">N</text>
             </g>
             <!-- line under the map: the map's lit lower edge, then the clock, outside
                  temperature, speed limit and the range marks, centred in the black band
@@ -670,29 +686,44 @@
               <path d="M1104 491l-6 22M1144 491l6 22" stroke="#f2f5f9" stroke-width="4"/>
             </g>
           </g>
-          <!-- left dial: power meter -->
+          <!-- left dial: power meter, after the cluster's own (chrome rims, a scale of
+               single marks, green charge and power, orange boost) -->
           <g transform="translate(250 420)" clip-path="url(#clip-dial-l)">
-            <circle r="128" fill="#05070b"/>
-            <circle r="124" fill="none" stroke="url(#g-chrome)" stroke-width="5"/>
-            <circle r="98" fill="none" stroke="#1a1e25" stroke-width="40"/>
-            <path d="M-108.0 0.0A108 108 0 0 1 85.1 -66.5" fill="none" stroke="#45c843" stroke-width="10" stroke-dasharray="3 3"/>
-            <path d="M-108.0 0.0A108 108 0 0 0 -72.3 80.3" fill="none" stroke="#45c843" stroke-width="10"/>
-            <path d="M93.5 -54.0A108 108 0 0 1 108.0 -0.0" fill="none" stroke="#f0a020" stroke-width="10"/>
-            <path d="M-74.0 0.0L-122.0 0.0M74.0 0.0L122.0 0.0M-67.7 -86.7L-76.3 -97.7M-15.3 -108.9L-17.3 -122.8M55.0 -95.3L62.0 -107.4M97.1 -51.6L109.5 -58.2M-67.7 86.7L-76.3 97.7M-41.2 102.0L-46.5 115.0" stroke="#e8edf3" stroke-width="5" stroke-linecap="round"/>
-            <circle r="74" fill="#0a0d12" stroke="#c9cfd8" stroke-width="6"/>
+            <circle r="128" fill="url(#g-well)"/>
+            <circle r="123" fill="none" stroke="url(#g-rim)" stroke-width="4.5"/>
+            <circle r="120.2" fill="none" stroke="#000" stroke-opacity=".7" stroke-width="1.5"/>
+            <path d="M-68.1 81.2L-75.2 89.6M-72.5 77.4L-80.0 85.4M-76.6 73.3L-84.5 80.9M-80.5 69.0L-88.8 76.2M-84.1 64.5L-92.8 71.2M-87.5 59.8L-96.6 66.1M-90.6 55.0L-100.0 60.7M-93.5 50.0L-103.2 55.2M-96.1 44.8L-106.0 49.4M-98.4 39.5L-108.6 43.6M-100.4 34.1L-110.8 37.6M-102.1 28.6L-112.7 31.5M-103.5 22.9L-114.2 25.3M-104.6 17.3L-115.4 19.1M-105.4 11.5L-116.3 12.7M-105.8 5.8L-116.8 6.4M-106.0 0.0L-117.0 0.0" stroke="#3fd34a" stroke-width="2.4" opacity=".55"/>
+            <path d="M-103.9 -5.4L-116.8 -6.1M-103.4 -10.9L-116.4 -12.2M-102.7 -16.3L-115.6 -18.3M-101.7 -21.6L-114.4 -24.3M-100.5 -26.9L-113.0 -30.3M-98.9 -32.1L-111.3 -36.2M-97.1 -37.3L-109.2 -41.9M-95.0 -42.3L-106.9 -47.6M-92.7 -47.2L-104.2 -53.1M-90.1 -52.0L-101.3 -58.5M-87.2 -56.6L-98.1 -63.7M-84.1 -61.1L-94.7 -68.8M-80.8 -65.4L-90.9 -73.6M-77.3 -69.6L-86.9 -78.3M-73.5 -73.5L-82.7 -82.7M-69.6 -77.3L-78.3 -86.9M-65.4 -80.8L-73.6 -90.9M-61.1 -84.1L-68.8 -94.7M-56.6 -87.2L-63.7 -98.1M-52.0 -90.1L-58.5 -101.3M-47.2 -92.7L-53.1 -104.2M-42.3 -95.0L-47.6 -106.9M-37.3 -97.1L-41.9 -109.2M-32.1 -98.9L-36.2 -111.3M-26.9 -100.5L-30.3 -113.0M-21.6 -101.7L-24.3 -114.4M-16.3 -102.7L-18.3 -115.6M-10.9 -103.4L-12.2 -116.4M-5.4 -103.9L-6.1 -116.8M-0.0 -104.0L-0.0 -117.0M5.4 -103.9L6.1 -116.8M10.9 -103.4L12.2 -116.4M16.3 -102.7L18.3 -115.6M21.6 -101.7L24.3 -114.4M26.9 -100.5L30.3 -113.0" stroke="#4fe25a" stroke-width="2.4"/>
+            <path d="M37.3 -102.4L40.0 -109.9M46.1 -98.8L49.4 -106.0M54.5 -94.4L58.5 -101.3M62.5 -89.3L67.1 -95.8M70.1 -83.5L75.2 -89.6M77.1 -77.1L82.7 -82.7" stroke="#e8edf3" stroke-width="1.6" opacity=".75"/>
+            <path d="M77.3 -69.6L86.9 -78.3M80.8 -65.4L90.9 -73.6M84.1 -61.1L94.7 -68.8M87.2 -56.6L98.1 -63.7M90.1 -52.0L101.3 -58.5M92.7 -47.2L104.2 -53.1M95.0 -42.3L106.9 -47.6M97.1 -37.3L109.2 -41.9M98.9 -32.1L111.3 -36.2M100.5 -26.9L113.0 -30.3M101.7 -21.6L114.4 -24.3M102.7 -16.3L115.6 -18.3M103.4 -10.9L116.4 -12.2M103.9 -5.4L116.8 -6.1M104.0 -0.0L117.0 -0.0" stroke="#f3a425" stroke-width="2.6"/>
+            <path d="M-61.7 73.5L-76.5 91.2M-96.0 0.0L-119.0 0.0M-0.0 -98.0L-0.0 -119.0M69.3 -69.3L84.1 -84.1M96.0 -0.0L119.0 -0.0" stroke="#f2f5f9" stroke-width="3.5" stroke-linecap="round"/>
+            <g id="pwr-needle" transform="rotate(196)">
+              <path d="M77 0H121" stroke="#fff" stroke-opacity=".7" stroke-width="12" stroke-linecap="round" filter="url(#f-glow)"/>
+              <path d="M77 0H121" stroke="#fff" stroke-width="6.5" stroke-linecap="round"/>
+            </g>
+            <circle r="72" fill="url(#g-hub)" stroke="url(#g-ring)" stroke-width="5.5"/>
+            <circle r="75.2" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="1"/>
+            <circle r="68.5" fill="none" stroke="#000" stroke-opacity=".6" stroke-width="1.5"/>
             <path id="power-arc" d="M22.9 107.6A110 110 0 0 0 104.6 34.0" fill="none"/>
             <text font-size="15" font-weight="800" fill="#e8edf3" letter-spacing="1"><textPath href="#power-arc" startOffset="50%" text-anchor="middle">POWER</textPath></text>
             <text y="16" text-anchor="middle" font-size="54" font-weight="800" fill="#fff">D</text>
             <text y="44" text-anchor="middle" font-size="15" font-weight="700" fill="#e8edf3" letter-spacing="1">COMFORT</text>
           </g>
-          <!-- right dial: speed -->
+          <!-- right dial: speed, 0..260 km/h over 273 degrees -->
           <g transform="translate(1298 420)" clip-path="url(#clip-dial-r)">
-            <circle r="128" fill="#05070b"/>
-            <circle r="122" fill="none" stroke="#c9cfd8" stroke-width="3"/>
-            <circle r="108" fill="none" stroke="#f2f5f9" stroke-opacity=".38" stroke-width="16" stroke-dasharray="2.5 16.3" pathLength="680" transform="rotate(130)"/>
-            <g id="spd-needle" transform="rotate(135)"><path d="M74 0H120" stroke="#f2f5f9" stroke-width="6" stroke-linecap="round"/></g>
-            <circle r="72" fill="#080b10" stroke="#e8edf3" stroke-width="5"/>
-            <text id="spd" y="18" text-anchor="middle" font-size="54" font-weight="800" fill="#fff">40</text>
+            <circle r="128" fill="url(#g-well)"/>
+            <circle r="123" fill="none" stroke="url(#g-rim)" stroke-width="4.5"/>
+            <circle r="120.2" fill="none" stroke="#000" stroke-opacity=".7" stroke-width="1.5"/>
+            <path d="M-89.0 61.2L-96.4 66.3M-105.0 25.2L-113.8 27.3M-107.1 -14.1L-116.0 -15.3M-94.9 -51.5L-102.8 -55.8M-70.1 -82.1L-76.0 -89.0M-36.1 -101.8L-39.1 -110.3M2.8 -108.0L3.1 -117.0M41.3 -99.8L44.8 -108.1M74.3 -78.3L80.5 -84.9M97.5 -46.5L105.6 -50.4M107.7 -8.5L116.6 -9.2M103.6 30.7L112.2 33.2M85.7 65.7L92.8 71.2" stroke="#f2f5f9" stroke-width="1.8" opacity=".7"/>
+            <path d="M-70.7 70.7L-83.4 83.4M-91.4 40.7L-107.8 48.0M-99.9 5.2L-117.8 6.2M-95.1 -30.9L-112.2 -36.5M-77.7 -62.9L-91.7 -74.3M-50.0 -86.6L-59.0 -102.2M-15.6 -98.8L-18.5 -116.5M20.8 -97.8L24.5 -115.4M54.5 -83.9L64.3 -99.0M80.9 -58.8L95.5 -69.4M96.6 -25.9L114.0 -30.5M99.5 10.5L117.4 12.3M89.1 45.4L105.1 53.6M66.9 74.3L79.0 87.7" stroke="#f2f5f9" stroke-opacity=".85" stroke-width="3" stroke-linecap="round"/>
+            <g id="spd-needle" transform="rotate(185.4)">
+              <path d="M77 0H121" stroke="#fff" stroke-opacity=".7" stroke-width="12" stroke-linecap="round" filter="url(#f-glow)"/>
+              <path d="M77 0H121" stroke="#fff" stroke-width="6.5" stroke-linecap="round"/>
+            </g>
+            <circle r="72" fill="url(#g-hub)" stroke="url(#g-ring)" stroke-width="5.5"/>
+            <circle r="75.2" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="1"/>
+            <circle r="68.5" fill="none" stroke="#000" stroke-opacity=".6" stroke-width="1.5"/>
+            <text id="spd" y="18" text-anchor="middle" font-size="54" font-weight="800" fill="#fff">48</text>
             <text y="44" text-anchor="middle" font-size="16" fill="#e8edf3">km/h</text>
           </g>
           <use href="#vc-shape" fill="url(#g-glass)" stroke="#242424" stroke-width="3"/>
@@ -926,6 +957,6 @@
   <button type="button" class="lightbox-close" aria-label="Close">&times;</button>
 </dialog>
 
-<script src="assets/site.js?v=16"></script>
+<script src="assets/site.js?v=17"></script>
 </body>
 </html>

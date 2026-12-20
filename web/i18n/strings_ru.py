@@ -42,6 +42,7 @@ RU = [
     ('font-size="28">← Main St</text>', 'font-size="28">← ул. Шевченко</text>'),
     ('<text x="474" y="458">330 m</text>', '<text x="474" y="458">330 м</text>'),
     ('text-anchor="middle">75 m</text>', 'text-anchor="middle">75 м</text>'),
+    ('font-size="12" font-weight="700">N</text>', 'font-size="14" font-weight="700">С</text>'),
     ('fill="#f2f4f7">400 m</text>', 'fill="#f2f4f7">400 м</text>'),
     ('fill="#e8edf3">km/h</text>', 'fill="#e8edf3">км/ч</text>'),
     ('font-size="26">+18.5°C</text>', 'font-size="26">+18,5°C</text>'),

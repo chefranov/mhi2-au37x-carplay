@@ -116,6 +116,17 @@
   var FRAMES = 135, COLS = 9, FW = 315, FH = 230, lastFrame = -1;
   var spd = document.getElementById("spd");
   var needle = document.getElementById("spd-needle");
+  var pneedle = document.getElementById("pwr-needle");
+  /* speed over the loop: cruise, brake for the turn, hold through it, then
+   * pick up again so the loop joins without a jump */
+  function ease(t) { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); }
+  function speedAt(p) {
+    if (p < 0.45) return 48 + 0.6 * Math.sin(p * Math.PI * 6 / 0.45);
+    if (p < 0.88) return 48 - 26 * ease((p - 0.45) / 0.43);
+    if (p < 0.92) return 22;
+    return 22 + 26 * ease((p - 0.92) / 0.08);
+  }
+  var shownV = -1, ang = 135 + 48 * 1.05, pang = 196, lastT = 0;
   var unit = card ? card.getAttribute("data-unit") || " m" : " m";
   var nowWord = card ? card.getAttribute("data-now") || "Now" : "Now";
   var LOOP = 9, START = 400, last = "";
@@ -136,10 +147,19 @@
       for (var i = 0; i < dists.length; i++) if (dists[i]) dists[i].textContent = text;
       var lit = Math.ceil(bars.length * (1 - k));
       for (var b = 0; b < bars.length; b++) bars[b].setAttribute("opacity", b >= bars.length - lit ? "1" : ".15");
-      var v = Math.round(k < 0.6 ? 48 : 48 - (k - 0.6) / 0.4 * 26);
-      if (spd) spd.textContent = String(v);
-      if (needle) needle.setAttribute("transform", "rotate(" + (135 + v * 1.05) + ")");
     }
+    /* the needles every frame: speed straight off the profile, the power
+     * needle off the acceleration (down into charge when braking), both
+     * eased a little so they move like the cluster's, not in steps */
+    var t = svg.getCurrentTime(), dt = Math.min(0.1, Math.max(0, t - lastT)); lastT = t;
+    var v = speedAt(p), acc = (speedAt(Math.min(1, p + 0.004)) - speedAt(Math.max(0, p - 0.004))) / 0.008;
+    var f = 1 - Math.exp(-dt * 12);
+    ang += (135 + v * 1.05 - ang) * f;
+    pang += (Math.max(150, Math.min(250, 196 + acc * 0.35)) - pang) * (1 - Math.exp(-dt * 5));
+    if (needle) needle.setAttribute("transform", "rotate(" + ang.toFixed(2) + ")");
+    if (pneedle) pneedle.setAttribute("transform", "rotate(" + pang.toFixed(2) + ")");
+    var rv = Math.round((ang - 135) / 1.05);
+    if (spd && rv !== shownV) { shownV = rv; spd.textContent = String(rv); }
     requestAnimationFrame(frame);
   }
   if (!reduce && svg && svg.getCurrentTime && card) requestAnimationFrame(frame);
