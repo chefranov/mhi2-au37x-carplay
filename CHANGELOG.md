@@ -3,6 +3,19 @@
 Each release is on the [Releases](https://github.com/chefranov/mhi2-au37x-carplay/releases)
 page, with a ready-made SD card archive.
 
+## v1.2.8 — 2026-12-20
+
+**Wireless CarPlay**
+
+- **No more disconnects when you go back to the MMI.** In v1.2.7 wireless CarPlay
+  dropped and reconnected every time the MMI took the screen: the main menu, the reverse
+  camera, any MMI overlay
+  ([#107](https://github.com/chefranov/mhi2-au37x-carplay/issues/107),
+  [#109](https://github.com/chefranov/mhi2-au37x-carplay/issues/109)). The phone stops
+  the video whenever CarPlay is off screen, and the v1.2.7 black-screen fix took that for
+  a lost connection. Now only a video stream that really stalls ends the session.
+  Cable CarPlay was not affected.
+
 ## v1.2.7 — 2026-12-19
 
 **Wireless CarPlay**
