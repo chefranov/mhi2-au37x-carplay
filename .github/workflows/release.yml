@@ -46,6 +46,9 @@ jobs:
             /^## / { if (p) exit; if (index($0, "## " v " ") == 1 || $0 == "## " v) { p = 1; next } }
             p' CHANGELOG.md > notes.md
           test -s notes.md || { echo "no CHANGELOG.md section for $GITHUB_REF_NAME"; exit 1; }
+          # Release notes keep every line break as a <br>, unlike README and
+          # CHANGELOG, so the lines wrapped for the source are joined back.
+          python3 .github/unwrap.py notes.md
 
       - name: Publish
         env:
