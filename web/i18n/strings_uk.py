@@ -26,11 +26,9 @@ UK = [
      "Безкоштовні патчі для MMI: карта CarPlay і стрілки маневрів на панелі приладів, обкладинки альбомів, дзвінки на вкладці телефону та CarPlay без кабелю."),
     ("          Download <span data-version>", "          Завантажити <span data-version>"),
     ('<a class="btn" href="#install">How to install</a>', '<a class="btn" href="#install">Як встановити</a>'),
-    ("<li><i></i>Latest <b data-version>", "<li><i></i>Остання версія <b data-version>"),
     ("<li><i></i><b>Apple Maps, Google Maps, Waze</b> in the cluster</li>",
      "<li><i></i><b>Apple Maps, Google Maps, Waze</b> на панелі приладів</li>"),
     ("<li><i></i>Installed from an <b>SD card</b></li>", "<li><i></i>Встановлення з <b>SD-картки</b></li>"),
-    ("<li><i></i>Fully <b>reversible</b></li>", "<li><i></i>Повністю <b>оборотно</b></li>"),
     ("<li><i></i><b>Free</b></li>", "<li><i></i><b>Безкоштовно</b></li>"),
 
     # hero cluster

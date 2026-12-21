@@ -2,4 +2,6 @@
 # in the Pages workflow), so the built pages are not kept
 /web/uk/
 /web/ru/
+/web/en/
+/web/zh/
 __pycache__/

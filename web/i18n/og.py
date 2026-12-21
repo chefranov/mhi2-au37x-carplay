@@ -4,7 +4,7 @@
     python3 web/i18n/build.py && python3 web/i18n/og.py
 
 Each image is the page's own hero, frozen: the eyebrow, the headline and the
-cluster SVG taken from web/index.html, web/uk/index.html and web/ru/index.html
+cluster SVG taken from web/index.html and web/<lang>/index.html
 (so the street names on the cluster are translated too), laid out on a 1200x630
 card and screenshotted with headless Chrome.  CHROME overrides the browser path.
 """
@@ -17,7 +17,7 @@ import tempfile
 HERE = os.path.dirname(os.path.abspath(__file__))
 WEB = os.path.dirname(HERE)
 CHROME = os.environ.get("CHROME", "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome")
-PAGES = {"en": "index.html", "uk": "uk/index.html", "ru": "ru/index.html"}
+PAGES = {"en": "index.html", "uk": "uk/index.html", "ru": "ru/index.html", "zh": "zh/index.html"}
 
 # the tile's frame to freeze on: the arrow has turned and is half filled
 FRAME = 100

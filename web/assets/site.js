@@ -17,7 +17,8 @@
     for (var i = 0; i < els.length; i++) els[i].href = href;
   }
   function mb(bytes) {
-    return (bytes / 1048576).toFixed(1).replace(".", lang === "en" ? "." : ",") + (lang === "en" ? " MB" : " МБ");
+    var dot = lang === "en" || lang.slice(0, 2) === "zh";
+    return (bytes / 1048576).toFixed(1).replace(".", dot ? "." : ",") + (dot ? " MB" : " МБ");
   }
 
   /* vX.Y.Z as a number to compare; the page's own release is the floor:
@@ -58,8 +59,8 @@
   }
 
   /* ------------------------------------------------------ hero points
-   * Never a lone label on a second line: one row, or three over two, or a
-   * column, whichever is the first that fits without wrapping. */
+   * Never a lone label on a second line: one row, or (with five or more)
+   * three over two, or a column, whichever is the first that fits. */
   var points = document.querySelector(".hero-points");
   function rowsOf(ul) {
     var tops = [], li = ul.children;
@@ -71,8 +72,10 @@
     if (!points) return;
     points.className = "hero-points";
     if (rowsOf(points) <= 1) return;
-    points.className = "hero-points two";
-    if (rowsOf(points) <= 2) return;
+    if (points.children.length >= 5) {
+      points.className = "hero-points two";
+      if (rowsOf(points) <= 2) return;
+    }
     points.className = "hero-points col";
   }
   layoutPoints();
@@ -143,6 +146,23 @@
   var LOOP = 30, NAV = 9, START = 400, last = "";
   var mEl = document.getElementById("m-elapsed"), mLeft = document.getElementById("m-left"), lastSec = -1;
   function mmss(s) { return Math.floor(s / 60) + ":" + (s % 60 < 10 ? "0" : "") + (s % 60); }
+  /* the cluster's clock shows the visitor's own time, and the two calls of
+   * "today" were 13 and 45 minutes ago (left as written just after midnight,
+   * when they would fall on yesterday) */
+  var clock = document.getElementById("vc-clock"), lastMin = -1;
+  var calls = [[document.getElementById("call-t0"), 13], [document.getElementById("call-t1"), 45]];
+  function hhmm(d) { return d.getHours() + ":" + (d.getMinutes() < 10 ? "0" : "") + d.getMinutes(); }
+  function tick() {
+    var now = new Date(), min = now.getHours() * 60 + now.getMinutes();
+    if (min === lastMin) return;
+    lastMin = min;
+    if (clock) clock.textContent = hhmm(now);
+    for (var c = 0; c < calls.length; c++) {
+      if (calls[c][0] && min >= calls[c][1]) calls[c][0].textContent = hhmm(new Date(now.getTime() - calls[c][1] * 60000));
+    }
+  }
+  tick();
+  setInterval(tick, 1000);
   function frame() {
     var lt = svg.getCurrentTime() % LOOP;
     /* the drive is back at its start under the call list (from 29.1 s), so the

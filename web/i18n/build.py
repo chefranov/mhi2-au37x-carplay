@@ -17,6 +17,7 @@ and each language gets the date in its own words.
 Text that is not translated on purpose (M.I.B. menu items, the Green Engineering
 Menu, firmware names, file names) is simply not listed.
 """
+import hashlib
 import html
 import json
 import os
@@ -31,8 +32,13 @@ sys.dont_write_bytecode = True
 sys.path.insert(0, HERE)
 from strings_uk import UK  # noqa: E402
 from strings_ru import RU  # noqa: E402
+from strings_zh import ZH  # noqa: E402
 
-LANGS = {"uk": UK, "ru": RU}
+# en/ is the English page again, without the redirect, so a link to it opens
+# in English whatever the browser's language; its canonical stays the root.
+LANGS = {"en": [], "uk": UK, "ru": RU, "zh": ZH}
+HTML_LANG = {"en": "en", "uk": "uk", "ru": "ru", "zh": "zh-CN"}
+OG_LOCALE = {"en": "en_US", "uk": "uk_UA", "ru": "ru_RU", "zh": "zh_CN"}
 REPO = "https://github.com/chefranov/mhi2-au37x-carplay"
 AUTHOR = {"@type": "Person", "name": "Yevhen Chefranov", "url": "https://github.com/chefranov"}
 RELEASE_RE = re.compile(r'data-released="(\d{4})-(\d\d)-(\d\d)">v(\d+\.\d+\.\d+)<')
@@ -44,6 +50,8 @@ MONTHS = {
 
 
 def long_date(y, m, d, lang):
+    if lang == "zh":
+        return "%s年%d月%d日" % (y, int(m), int(d))
     month = MONTHS[lang].split()[int(m) - 1]
     if lang == "en":
         return "%s %d, %s" % (month, int(d), y)
@@ -101,7 +109,7 @@ def schema(page, url, lang):
 
     graph = [
         {"@type": "WebSite", "@id": SITE + "#site", "url": SITE,
-         "name": "A3/Q2 CarPlay Patches", "inLanguage": ["en", "uk", "ru"]},
+         "name": "A3/Q2 CarPlay Patches", "inLanguage": ["en", "uk", "ru", "zh-CN"]},
         {"@type": "WebPage", "@id": url + "#page", "url": url, "name": title,
          "description": desc, "inLanguage": lang, "isPartOf": {"@id": SITE + "#site"},
          "primaryImageOfPage": image, "mainEntity": {"@id": url + "#app"}},
@@ -148,20 +156,32 @@ def build(lang, pairs, src):
     out = out.replace(long_date(y, m, d, "en"), long_date(y, m, d, lang))
 
     # one level down: shared files are in the parent directory
-    out = out.replace('<html lang="en">', '<html lang="%s">' % lang, 1)
+    out = out.replace('<html lang="en">', '<html lang="%s">' % HTML_LANG[lang], 1)
     out = re.sub(r'(href|src)="(assets/|shots/)',
                  r'\1="../\2', out)
     # only the English page redirects by browser language
     out = re.sub(r"<!-- lang-redirect:start -->.*?<!-- lang-redirect:end -->\n", "", out, flags=re.S)
     out = out.replace('<meta property="og:type" content="website">',
                       '<meta property="og:type" content="website">\n'
-                      '<meta property="og:locale" content="%s">' % {"uk": "uk_UA", "ru": "ru_RU"}[lang])
+                      '<meta property="og:locale" content="%s">' % OG_LOCALE[lang])
+    if lang == "en":
+        return with_schema(out, SITE, "en")
     out = out.replace('<meta property="og:url" content="%s">' % SITE,
                       '<meta property="og:url" content="%s%s/">' % (SITE, lang))
     out = out.replace(SITE + "assets/img/og-en.png", SITE + "assets/img/og-%s.png" % lang)
     out = out.replace('<link rel="canonical" href="%s">' % SITE,
                       '<link rel="canonical" href="%s%s/">' % (SITE, lang))
-    return with_schema(out, "%s%s/" % (SITE, lang), lang)
+    return with_schema(out, "%s%s/" % (SITE, lang), HTML_LANG[lang])
+
+
+def with_asset_versions(page):
+    """?v= on the stylesheet and the script is a hash of the file, so a
+    change to either reaches visitors past their cache and the CDN's."""
+    for name in ("site.css", "site.js"):
+        with open(os.path.join(WEB, "assets", name), "rb") as f:
+            h = hashlib.sha1(f.read()).hexdigest()[:10]
+        page = re.sub(r"assets/%s\?v=[0-9a-z]+" % re.escape(name), "assets/%s?v=%s" % (name, h), page)
+    return page
 
 
 def main():
@@ -172,8 +192,8 @@ def main():
     if tag or date:
         src = set_release(src, tag or "", date or "")
         print("release %s, %s" % (tag, date))
-    # the English page gets its JSON-LD written in place
-    src = with_schema(src, SITE, "en")
+    # the English page gets its JSON-LD and asset versions written in place
+    src = with_asset_versions(with_schema(src, SITE, "en"))
     with open(path, "w", encoding="utf-8") as f:
         f.write(src)
     print("web/index.html (schema)")

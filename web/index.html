@@ -31,7 +31,8 @@
    "inLanguage": [
     "en",
     "uk",
-    "ru"
+    "ru",
+    "zh-CN"
    ]
   },
   {
@@ -145,15 +146,15 @@
 <!-- schema:end -->
 <!-- lang-redirect:start -->
 <script>
-/* The English page sends a Ukrainian or Russian browser to its own page: the
+/* The English page sends a Ukrainian, Russian or Chinese browser to its own page: the
    first of the browser's languages that the site has wins.  Only this page
-   redirects, so a link to /uk/ or /ru/ always opens as sent. */
+   redirects, so a link to /en/, /uk/, /ru/ or /zh/ always opens as sent. */
 (function () {
   var l = navigator.languages || [navigator.language || ""];
   for (var i = 0; i < l.length; i++) {
     var c = String(l[i]).toLowerCase().slice(0, 2);
     if (c === "en") return;
-    if (c === "uk" || c === "ru") { location.replace(c + "/" + location.hash); return; }
+    if (c === "uk" || c === "ru" || c === "zh") { location.replace(c + "/" + location.hash); return; }
   }
 })();
 </script>
@@ -161,8 +162,9 @@
 <link rel="alternate" hreflang="en" href="https://chefranov.github.io/mhi2-au37x-carplay/">
 <link rel="alternate" hreflang="uk" href="https://chefranov.github.io/mhi2-au37x-carplay/uk/">
 <link rel="alternate" hreflang="ru" href="https://chefranov.github.io/mhi2-au37x-carplay/ru/">
+<link rel="alternate" hreflang="zh-Hans" href="https://chefranov.github.io/mhi2-au37x-carplay/zh/">
 <link rel="alternate" hreflang="x-default" href="https://chefranov.github.io/mhi2-au37x-carplay/">
-<link rel="stylesheet" href="assets/site.css?v=16">
+<link rel="stylesheet" href="assets/site.css?v=a259771d66">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2330d158'/%3E%3Cpath d='M9 21l7-11 7 11-7-3z' fill='white'/%3E%3C/svg%3E">
 </head>
 <body>
@@ -200,10 +202,8 @@
         <a class="btn" href="#install">How to install</a>
       </div>
       <ul class="hero-points">
-        <li><i></i>Latest <b data-version>v1.2.7</b> · <span data-date>December 19, 2026</span></li>
         <li><i></i><b>Apple Maps, Google Maps, Waze</b> in the cluster</li>
         <li><i></i>Installed from an <b>SD card</b></li>
-        <li><i></i>Fully <b>reversible</b></li>
         <li><i></i><b>Free</b></li>
       </ul>
     </div>
@@ -798,12 +798,12 @@
                   <g transform="translate(420 158)"><rect x="1" y="0" width="17" height="30" rx="2.5" fill="url(#g-metal)"/><rect x="3.5" y="3" width="12" height="20" fill="#2a2d33"/><circle cx="9.5" cy="26.5" r="1.6" fill="#2a2d33"/><path d="M30 12.5h-9v-4.5l-8 7.5 8 7.5v-4.5h9z" fill="#8fd14f" stroke="#17191d" stroke-width="1"/></g>
                   <text x="470" y="181" font-size="30" font-weight="700">Office</text>
                   <text x="470" y="209" font-size="23" fill="#9aa1ab">+1 555 0142</text>
-                  <text x="1104" y="181" font-size="30" font-weight="700" text-anchor="end">17:12</text>
+                  <text id="call-t0" x="1104" y="181" font-size="30" font-weight="700" text-anchor="end">17:12</text>
                   <text x="1104" y="209" font-size="23" fill="#9aa1ab" text-anchor="end">Today</text>
                   <g transform="translate(420 230)"><rect x="1" y="0" width="17" height="30" rx="2.5" fill="url(#g-metal)"/><rect x="3.5" y="3" width="12" height="20" fill="#2a2d33"/><circle cx="9.5" cy="26.5" r="1.6" fill="#2a2d33"/><path d="M13 12.5h9v-4.5l8 7.5-8 7.5v-4.5h-9z" fill="#8fd14f" stroke="#17191d" stroke-width="1"/></g>
                   <text x="470" y="253" font-size="30" font-weight="700">Mom</text>
                   <text x="470" y="281" font-size="23" fill="#9aa1ab">+1 555 0178</text>
-                  <text x="1104" y="253" font-size="30" font-weight="700" text-anchor="end">16:40</text>
+                  <text id="call-t1" x="1104" y="253" font-size="30" font-weight="700" text-anchor="end">16:40</text>
                   <text x="1104" y="281" font-size="23" fill="#9aa1ab" text-anchor="end">Today</text>
                   <g transform="translate(420 302)"><rect x="1" y="0" width="17" height="30" rx="2.5" fill="url(#g-metal)"/><rect x="3.5" y="3" width="12" height="20" fill="#2a2d33"/><circle cx="9.5" cy="26.5" r="1.6" fill="#2a2d33"/><path d="M28 7l-8 8.5-4-4v11h11l-4-4 8-8.5z" fill="#e8322a" stroke="#17191d" stroke-width="1"/></g>
                   <text x="470" y="325" font-size="30" font-weight="700">Pizza Roma</text>
@@ -838,7 +838,7 @@
                  and spaced along the bottom bar as on the car -->
             <path d="M0 476.5H1548" stroke="#9fb4cf" stroke-opacity=".55" stroke-width="2"/>
             <g fill="#f2f5f9" text-anchor="middle">
-              <text x="658" y="511" font-size="28">17:25</text>
+              <text id="vc-clock" x="658" y="511" font-size="28">17:25</text>
               <text x="890" y="511" font-size="26">+18.5°C</text>
               <circle cx="1000" cy="505" r="18" fill="#fff" stroke="#e0201b" stroke-width="4.5"/>
               <text x="1000" y="512" font-size="17" font-weight="700" fill="#111">50</text>
@@ -1116,6 +1116,6 @@
   <button type="button" class="lightbox-close" aria-label="Close">&times;</button>
 </dialog>
 
-<script src="assets/site.js?v=17"></script>
+<script src="assets/site.js?v=e158adb0b1"></script>
 </body>
 </html>
