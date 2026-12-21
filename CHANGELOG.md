@@ -3,6 +3,18 @@
 Each release is on the [Releases](https://github.com/chefranov/mhi2-au37x-carplay/releases)
 page, with a ready-made SD card archive.
 
+## v1.2.12 — 2026-12-21
+
+**Wireless CarPlay**
+
+- **No more lost connection after a drop.** When the Wi-Fi connection dropped, the head
+  unit closed the CarPlay session twice in a row, and on some firmware the second close
+  crashed the CarPlay service. It then did not come back until an MMI restart (#106,
+  #115). Now a session is closed only once. Not yet tried on a car.
+- **Deleted devices:** a deleted phone or adapter no longer reappears just because the
+  head unit failed to reach it at startup. It comes back only when it really connects.
+  Not yet tried on a car.
+
 ## v1.2.11 — 2026-12-20
 
 **Firmware**
