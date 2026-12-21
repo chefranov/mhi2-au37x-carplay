@@ -607,7 +607,7 @@
                   <path d="M-200 620H1800" stroke="#86abee" stroke-width="9"/>
                   <path d="M760 150Q860 150 880 200T880 268" fill="none" stroke="#86abee" stroke-width="8"/>
                   <path d="M1080 268Q1080 330 1130 345H1225" fill="none" stroke="#86abee" stroke-width="8"/>
-                  <animateTransform attributeName="transform" type="translate" values="0 0;0 200;0 200" keyTimes="0;.92;1" dur="9s" repeatCount="indefinite"/>
+                  <animateTransform attributeName="transform" type="translate" values="0 0;0 200;0 200;0 0;0 0" keyTimes="0;.276;.97;.9703;1" dur="30s" repeatCount="indefinite"/>
                 </g>
                 <!-- the route ahead of the car only: what's driven is gone -->
                 <g clip-path="url(#clip-ahead)">
@@ -617,10 +617,10 @@
                     <path d="M969 700V117H-200" fill="none" stroke="#48e2ff" stroke-width="18" stroke-linejoin="round"/>
                     <rect x="790" y="102" width="52" height="30" rx="4" fill="#1d6ad8" stroke="#fff" stroke-width="3"/>
                     <text x="816" y="124" font-size="18" font-weight="700" fill="#fff" text-anchor="middle">M10</text>
-                    <animateTransform attributeName="transform" type="translate" values="0 0;0 200;0 200" keyTimes="0;.92;1" dur="9s" repeatCount="indefinite"/>
+                    <animateTransform attributeName="transform" type="translate" values="0 0;0 200;0 200;0 0;0 0" keyTimes="0;.276;.97;.9703;1" dur="30s" repeatCount="indefinite"/>
                   </g>
                 </g>
-                <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.04;.94;1" dur="9s" repeatCount="indefinite"/>
+                <animate attributeName="opacity" values="1;1;0;0;1;1" keyTimes="0;.3;.3003;.9833;.985;1" dur="30s" repeatCount="indefinite"/>
               </g>
               <!-- car -->
               <g transform="translate(969 338)">
@@ -645,7 +645,7 @@
             <!-- our maneuver tile: frames of the real renderer (native/maneuver_render,
                  a left turn at a crossroads over the stock 981 backing: the old maneuver is
                  pushed out, the junction comes in,
-                 the arrow bends left and fills as the turn gets closer), one 9 s loop
+                 the arrow bends left and fills as the turn gets closer), the first 9 s of the 30 s loop
                  driven by site.js from the SVG's clock -->
             <g transform="translate(1158 92)">
               <path d="M6 0H202L224 22V226H6Q0 226 0 220V6Q0 0 6 0Z" fill="#1c1d20" stroke="#4a4d52" stroke-width="1.5"/>
@@ -673,6 +673,165 @@
               <circle cx="1120" cy="445" r="12" fill="none" stroke="#eef3fa" stroke-width="2.5"/>
               <path d="M1134.1 430.9l-11.9 2.1 9.8 9.8z" stroke="#0a1322" stroke-width="1.5" stroke-linejoin="round"/>
               <text x="1120" y="449.5" text-anchor="middle" font-size="12" font-weight="700">N</text>
+            </g>
+            <!-- the cluster's media screen with CarPlay cover art (the stock one stays
+                 empty for CarPlay), 9 to 19.5 s of the 30 s loop: as on the car, over the
+                 whole map, the black band below stays.  Track and cover are made up. -->
+            <g opacity="0" clip-path="url(#clip-vc-map)">
+              <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;.2867;.3;.65;.6503;1" dur="30s" repeatCount="indefinite"/>
+              <!-- the floor of tiles, after the cluster's own back_grid -->
+              <g id="floor-tiles" transform="scale(1.075 .937)">
+                <radialGradient id="m-floor" cx="720" cy="122" r="900" gradientTransform="translate(0 122) scale(1 .5) translate(0 -122)" gradientUnits="userSpaceOnUse">
+                  <stop offset="0" stop-color="#232425"/><stop offset=".55" stop-color="#151617"/><stop offset="1" stop-color="#0d0d0e"/>
+                </radialGradient>
+                <radialGradient id="m-sky" cx="720" cy="122" r="620" gradientTransform="translate(0 122) scale(1 .14) translate(0 -122)" gradientUnits="userSpaceOnUse">
+                  <stop offset="0" stop-color="#2e2f31"/><stop offset="1" stop-color="#000"/>
+                </radialGradient>
+                <linearGradient id="m-horizon" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".3"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+                </linearGradient>
+                <rect width="1440" height="122" fill="url(#m-sky)"/>
+                <rect y="122" width="1440" height="386" fill="url(#m-floor)"/>
+                <linearGradient id="m-fade-g" x1="0" y1="122" x2="0" y2="230" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff" stop-opacity=".15"/><stop offset="1" stop-color="#fff"/></linearGradient>
+                <mask id="m-fade" maskUnits="userSpaceOnUse" x="0" y="122" width="1440" height="386"><rect y="122" width="1440" height="386" fill="url(#m-fade-g)"/></mask>
+                <path d="M0 124.3H1440M0 126.5H1440M0 128.9H1440M0 131.3H1440M0 133.9H1440M0 136.7H1440M0 139.7H1440M0 142.8H1440M0 146.2H1440M0 149.8H1440M0 153.7H1440M0 157.9H1440M0 162.4H1440M0 167.3H1440M0 172.7H1440M0 178.5H1440M0 184.9H1440M0 192.0H1440M0 199.8H1440M0 208.5H1440M0 218.2H1440M0 229.2H1440M0 241.7H1440M0 256.0H1440M0 272.6H1440M0 292.0H1440M0 315.0H1440M0 342.8H1440M0 377.0H1440M0 420.0H1440M0 476.0H1440M4.0 122L-3632.3 508M21.3 122L-3527.4 508M38.5 122L-3422.5 508M55.8 122L-3317.6 508M73.0 122L-3212.8 508M90.3 122L-3107.9 508M107.6 122L-3003.0 508M124.8 122L-2898.2 508M142.1 122L-2793.3 508M159.3 122L-2688.4 508M176.6 122L-2583.5 508M193.8 122L-2478.7 508M211.1 122L-2373.8 508M228.3 122L-2268.9 508M245.6 122L-2164.0 508M262.8 122L-2059.2 508M280.1 122L-1954.3 508M297.3 122L-1849.4 508M314.6 122L-1744.5 508M331.8 122L-1639.7 508M349.1 122L-1534.8 508M366.3 122L-1429.9 508M383.6 122L-1325.0 508M400.8 122L-1220.2 508M418.1 122L-1115.3 508M435.3 122L-1010.4 508M452.6 122L-905.5 508M469.8 122L-800.7 508M487.1 122L-695.8 508M504.4 122L-590.9 508M521.6 122L-486.1 508M538.9 122L-381.2 508M556.1 122L-276.3 508M573.4 122L-171.4 508M590.6 122L-66.6 508M607.9 122L38.3 508M625.1 122L143.2 508M642.4 122L248.1 508M659.6 122L352.9 508M676.9 122L457.8 508M694.1 122L562.7 508M711.4 122L667.6 508M728.6 122L772.4 508M745.9 122L877.3 508M763.1 122L982.2 508M780.4 122L1087.1 508M797.6 122L1191.9 508M814.9 122L1296.8 508M832.1 122L1401.7 508M849.4 122L1506.6 508M866.6 122L1611.4 508M883.9 122L1716.3 508M901.1 122L1821.2 508M918.4 122L1926.1 508M935.6 122L2030.9 508M952.9 122L2135.8 508M970.2 122L2240.7 508M987.4 122L2345.5 508M1004.7 122L2450.4 508M1021.9 122L2555.3 508M1039.2 122L2660.2 508M1056.4 122L2765.0 508M1073.7 122L2869.9 508M1090.9 122L2974.8 508M1108.2 122L3079.7 508M1125.4 122L3184.5 508M1142.7 122L3289.4 508M1159.9 122L3394.3 508M1177.2 122L3499.2 508M1194.4 122L3604.0 508M1211.7 122L3708.9 508M1228.9 122L3813.8 508M1246.2 122L3918.7 508M1263.4 122L4023.5 508M1280.7 122L4128.4 508M1297.9 122L4233.3 508M1315.2 122L4338.2 508M1332.4 122L4443.0 508M1349.7 122L4547.9 508M1367.0 122L4652.8 508M1384.2 122L4757.6 508M1401.5 122L4862.5 508M1418.7 122L4967.4 508M1436.0 122L5072.3 508" stroke="#000" stroke-opacity=".6" stroke-width="2.2" fill="none" mask="url(#m-fade)"/>
+                <rect y="121" width="1440" height="2" fill="url(#m-horizon)"/>
+              </g>
+              <text x="774" y="86" font-size="36" font-weight="700" fill="#f4bf1e" text-anchor="middle">Apple CarPlay playback</text>
+              <!-- the song block, centred between the dials (inner edges 378 and 1170) -->
+              <g transform="translate(-21 0)">
+              <!-- list icons after the cluster's own (a note, a studio microphone, an album),
+                   30-unit glyphs in brushed metal -->
+              <linearGradient id="g-metal" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#d4d6da"/><stop offset="1" stop-color="#8e9196"/>
+              </linearGradient>
+              <g fill="url(#g-metal)">
+                <g transform="translate(424 170)">
+                  <path d="M8 6.5L25.5 2.5V21h-2.6V7.6L10.6 10.4V24H8z"/>
+                  <ellipse cx="5.6" cy="24" rx="4.8" ry="3.5" transform="rotate(-18 5.6 24)"/>
+                  <ellipse cx="20.4" cy="21" rx="4.8" ry="3.5" transform="rotate(-18 20.4 21)"/>
+                </g>
+                <g transform="translate(425 214) scale(.95)">
+                  <rect x="9" y="0" width="12" height="18" rx="6"/>
+                  <path d="M10 3.5h10M9.2 6h11.6M9 8.5h12M9.2 13.5h11.6M10 16h10" stroke="#17181a" stroke-width="1.1"/>
+                  <circle cx="15" cy="11" r="1.6" fill="#17181a"/>
+                  <path d="M13.6 18h2.8v8.6h-2.8zM8 26.6h14V28.5H8z"/>
+                </g>
+                <g transform="translate(425 256) scale(.95)">
+                  <path d="M8 2h19v19h-2V4H8z" opacity=".75"/>
+                  <rect x="3" y="6" width="20" height="20" rx="1"/>
+                  <g fill="#17181a">
+                    <path d="M9.5 11.5l9-2v10.8h-1.6v-8.7l-5.8 1.3v9.1H9.5z"/>
+                    <ellipse cx="8.6" cy="21.2" rx="2.4" ry="1.8"/>
+                    <ellipse cx="16" cy="19.8" rx="2.4" ry="1.8"/>
+                  </g>
+                </g>
+              </g>
+              <g fill="#f2f4f7">
+                <text x="462" y="195" font-size="34" font-weight="700">Neon Highway</text>
+                <text x="462" y="240" font-size="28">Lumen Coast</text>
+                <text x="462" y="280" font-size="28">Night Drive</text>
+                <text id="m-elapsed" x="420" y="352" font-size="28">1:24</text>
+                <text id="m-left" x="840" y="352" font-size="28">-2:07</text>
+              </g>
+              <!-- the progress bar: a sunken track and a glossy amber fill with a lit top edge -->
+              <linearGradient id="g-track" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#1e1f22"/><stop offset="1" stop-color="#46484c"/>
+              </linearGradient>
+              <linearGradient id="g-bar" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#ffe199"/><stop offset=".22" stop-color="#ffc23a"/><stop offset=".55" stop-color="#e39a12"/><stop offset="1" stop-color="#9c5f06"/>
+              </linearGradient>
+              <rect x="494" y="337" width="334" height="14" rx="3" fill="url(#g-track)" stroke="#6a6d72" stroke-width="1.5"/>
+              <rect x="494" y="337" width="133" height="14" rx="3" fill="url(#g-bar)">
+                <animate attributeName="width" values="133;133;150;150" keyTimes="0;.3;.65;1" dur="30s" repeatCount="indefinite"/>
+              </rect>
+              <rect x="497" y="339" width="127" height="3.5" rx="1.75" fill="#fff" fill-opacity=".45">
+                <animate attributeName="width" values="127;127;144;144" keyTimes="0;.3;.65;1" dur="30s" repeatCount="indefinite"/>
+              </rect>
+              <!-- a made-up cover (a road into a sunset) and its reflection below -->
+              <linearGradient id="g-cover" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#2a1458"/><stop offset=".55" stop-color="#d9476b"/><stop offset="1" stop-color="#f6a93b"/>
+              </linearGradient>
+              <linearGradient id="m-refl-g" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#fff" stop-opacity=".32"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/>
+              </linearGradient>
+              <mask id="m-refl" maskUnits="userSpaceOnUse" x="960" y="384" width="210" height="100">
+                <rect x="960" y="384" width="210" height="100" fill="url(#m-refl-g)"/>
+              </mask>
+              <!-- the cover stands at a slight angle, its right edge nearer, as on the car;
+                   the reflection lies a little apart from it, on the floor -->
+              <g transform="translate(965 260) skewY(2.2) translate(-965 -260)">
+              <g id="m-cover" transform="translate(965 160) scale(.909) translate(-955 -122)">
+                <rect x="955" y="122" width="220" height="220" fill="url(#g-cover)"/>
+                <circle cx="1065" cy="244" r="52" fill="#ffd36e"/>
+                <path d="M955 258h220M955 271h220M955 286h220M955 303h220" stroke="#2a1458" stroke-opacity=".55" stroke-width="5"/>
+                <path d="M955 342V262h220V342z" fill="#1b0f33"/>
+                <path d="M1045 262L1000 342h130L1085 262z" fill="#3b2b5c"/>
+                <path d="M1065 268v9M1065 288v13M1065 314v24" stroke="#ffd36e" stroke-width="4"/>
+                <text x="968" y="154" font-size="22" font-weight="700" fill="#fff" fill-opacity=".9" letter-spacing="2">LUMEN COAST</text>
+              </g>
+              <g mask="url(#m-refl)"><use href="#m-cover" transform="translate(0 744) scale(1 -1)"/></g>
+              </g>
+            </g>
+            </g>
+            <!-- the cluster's call list, read from the phone over CarPlay: 19.1 to 30 s of
+                 the loop, faded in over the song and out over the drive (which is back at
+                 its start underneath by then), so no screen shows between two others.  The selection steps down three rows, then the list scrolls
+                 under it.  Names and numbers are made up (555 numbers). -->
+            <g opacity="0" clip-path="url(#clip-vc-map)">
+              <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.6367;.65;.9867;1" dur="30s" repeatCount="indefinite"/>
+              <!-- the same floor of tiles as under the song -->
+              <use href="#floor-tiles"/>
+              <clipPath id="c-list"><rect x="402" y="148" width="744" height="294" rx="5"/></clipPath>
+              <text x="774" y="86" font-size="36" font-weight="700" fill="#8fd14f" text-anchor="middle">Call list</text>
+              <rect x="400" y="146" width="748" height="298" rx="6" fill="#0f1216" fill-opacity=".55" stroke="#5d636c" stroke-width="2"/>
+              <rect x="1136" y="154" width="3" height="282" rx="1.5" fill="#3a3f47"/>
+              <rect x="1134" y="154" width="7" height="161" rx="3.5" fill="#c9ced6">
+                <animateTransform attributeName="transform" type="translate" values="0 0;0 0;0 40;0 40;0 81;0 81;0 121;0 121" keyTimes="0;0.82;0.83;0.86;0.87;0.9;0.91;1" dur="30s" repeatCount="indefinite"/>
+              </rect>
+              <g clip-path="url(#c-list)">
+                <rect x="408" y="150" width="720" height="68" rx="5" fill="#1b2a12" fill-opacity=".35" stroke="#8fd14f" stroke-width="3">
+                  <animateTransform attributeName="transform" type="translate" values="0 0;0 0;0 72;0 72;0 144;0 144;0 216;0 216" keyTimes="0;0.7;0.71;0.74;0.75;0.78;0.79;1" dur="30s" repeatCount="indefinite"/>
+                </rect>
+                <g fill="#f2f4f7">
+                  <animateTransform attributeName="transform" type="translate" values="0 0;0 0;0 -72;0 -72;0 -144;0 -144;0 -216;0 -216" keyTimes="0;0.82;0.83;0.86;0.87;0.9;0.91;1" dur="30s" repeatCount="indefinite"/>
+                  <g transform="translate(420 158)"><rect x="1" y="0" width="17" height="30" rx="2.5" fill="url(#g-metal)"/><rect x="3.5" y="3" width="12" height="20" fill="#2a2d33"/><circle cx="9.5" cy="26.5" r="1.6" fill="#2a2d33"/><path d="M30 12.5h-9v-4.5l-8 7.5 8 7.5v-4.5h9z" fill="#8fd14f" stroke="#17191d" stroke-width="1"/></g>
+                  <text x="470" y="181" font-size="30" font-weight="700">Office</text>
+                  <text x="470" y="209" font-size="23" fill="#9aa1ab">+1 555 0142</text>
+                  <text x="1104" y="181" font-size="30" font-weight="700" text-anchor="end">17:12</text>
+                  <text x="1104" y="209" font-size="23" fill="#9aa1ab" text-anchor="end">Today</text>
+                  <g transform="translate(420 230)"><rect x="1" y="0" width="17" height="30" rx="2.5" fill="url(#g-metal)"/><rect x="3.5" y="3" width="12" height="20" fill="#2a2d33"/><circle cx="9.5" cy="26.5" r="1.6" fill="#2a2d33"/><path d="M13 12.5h9v-4.5l8 7.5-8 7.5v-4.5h-9z" fill="#8fd14f" stroke="#17191d" stroke-width="1"/></g>
+                  <text x="470" y="253" font-size="30" font-weight="700">Mom</text>
+                  <text x="470" y="281" font-size="23" fill="#9aa1ab">+1 555 0178</text>
+                  <text x="1104" y="253" font-size="30" font-weight="700" text-anchor="end">16:40</text>
+                  <text x="1104" y="281" font-size="23" fill="#9aa1ab" text-anchor="end">Today</text>
+                  <g transform="translate(420 302)"><rect x="1" y="0" width="17" height="30" rx="2.5" fill="url(#g-metal)"/><rect x="3.5" y="3" width="12" height="20" fill="#2a2d33"/><circle cx="9.5" cy="26.5" r="1.6" fill="#2a2d33"/><path d="M28 7l-8 8.5-4-4v11h11l-4-4 8-8.5z" fill="#e8322a" stroke="#17191d" stroke-width="1"/></g>
+                  <text x="470" y="325" font-size="30" font-weight="700">Pizza Roma</text>
+                  <text x="470" y="353" font-size="23" fill="#9aa1ab">+1 555 0103</text>
+                  <text x="1104" y="325" font-size="30" font-weight="700" text-anchor="end">13:05</text>
+                  <text x="1104" y="353" font-size="23" fill="#9aa1ab" text-anchor="end">Yesterday</text>
+                  <g transform="translate(420 374)"><rect x="1" y="0" width="17" height="30" rx="2.5" fill="url(#g-metal)"/><rect x="3.5" y="3" width="12" height="20" fill="#2a2d33"/><circle cx="9.5" cy="26.5" r="1.6" fill="#2a2d33"/><path d="M30 12.5h-9v-4.5l-8 7.5 8 7.5v-4.5h9z" fill="#8fd14f" stroke="#17191d" stroke-width="1"/></g>
+                  <text x="470" y="397" font-size="30" font-weight="700">Alex</text>
+                  <text x="470" y="425" font-size="23" fill="#9aa1ab">+1 555 0169</text>
+                  <text x="1104" y="397" font-size="30" font-weight="700" text-anchor="end">09:47</text>
+                  <text x="1104" y="425" font-size="23" fill="#9aa1ab" text-anchor="end">Yesterday</text>
+                  <g transform="translate(420 446)"><rect x="1" y="0" width="17" height="30" rx="2.5" fill="url(#g-metal)"/><rect x="3.5" y="3" width="12" height="20" fill="#2a2d33"/><circle cx="9.5" cy="26.5" r="1.6" fill="#2a2d33"/><path d="M13 12.5h9v-4.5l8 7.5-8 7.5v-4.5h-9z" fill="#8fd14f" stroke="#17191d" stroke-width="1"/></g>
+                  <text x="470" y="469" font-size="30" font-weight="700">Garage</text>
+                  <text x="470" y="497" font-size="23" fill="#9aa1ab">+1 555 0121</text>
+                  <text x="1104" y="469" font-size="30" font-weight="700" text-anchor="end">18:20</text>
+                  <text x="1104" y="497" font-size="23" fill="#9aa1ab" text-anchor="end">Monday</text>
+                  <g transform="translate(420 518)"><rect x="1" y="0" width="17" height="30" rx="2.5" fill="url(#g-metal)"/><rect x="3.5" y="3" width="12" height="20" fill="#2a2d33"/><circle cx="9.5" cy="26.5" r="1.6" fill="#2a2d33"/><path d="M28 7l-8 8.5-4-4v11h11l-4-4 8-8.5z" fill="#e8322a" stroke="#17191d" stroke-width="1"/></g>
+                  <text x="470" y="541" font-size="30" font-weight="700">Anna</text>
+                  <text x="470" y="569" font-size="23" fill="#9aa1ab">+1 555 0187</text>
+                  <text x="1104" y="541" font-size="30" font-weight="700" text-anchor="end">12:02</text>
+                  <text x="1104" y="569" font-size="23" fill="#9aa1ab" text-anchor="end">Monday</text>
+                  <g transform="translate(420 590)"><rect x="1" y="0" width="17" height="30" rx="2.5" fill="url(#g-metal)"/><rect x="3.5" y="3" width="12" height="20" fill="#2a2d33"/><circle cx="9.5" cy="26.5" r="1.6" fill="#2a2d33"/><path d="M13 12.5h9v-4.5l8 7.5-8 7.5v-4.5h-9z" fill="#8fd14f" stroke="#17191d" stroke-width="1"/></g>
+                  <text x="470" y="613" font-size="30" font-weight="700">Dentist</text>
+                  <text x="470" y="641" font-size="23" fill="#9aa1ab">+1 555 0134</text>
+                  <text x="1104" y="613" font-size="30" font-weight="700" text-anchor="end">10:30</text>
+                  <text x="1104" y="641" font-size="23" fill="#9aa1ab" text-anchor="end">Monday</text>
+                </g>
+              </g>
             </g>
             <!-- line under the map: the map's lit lower edge, then the clock, outside
                  temperature, speed limit and the range marks, centred in the black band

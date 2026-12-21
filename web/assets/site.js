@@ -102,7 +102,7 @@
   }
 
   /* ---------------------------------------------------------- hero maneuver
-   * One 9 s loop, read off the SVG's own clock so it stays in step with the
+   * One loop, read off the SVG's own clock so it stays in step with the
    * scrolling map: the distance counts down on the card, the tile and the
    * phone, and the tile's bar empties as the turn gets closer. */
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -126,12 +126,34 @@
     if (p < 0.92) return 22;
     return 22 + 26 * ease((p - 0.92) / 0.08);
   }
+  /* on the song and call screens (NAV..LOOP s) the car keeps going: a slow
+   * wander round 48, faded in and out so both ends join the drive without a
+   * jump in speed or in its rate */
+  function speedT(lt) {
+    if (lt <= NAV) return speedAt(lt / NAV);
+    var u = (lt - NAV) / (LOOP - NAV), w = ease((lt - NAV) / 1.5) * ease((LOOP - lt) / 1.5);
+    return 48 + w * (3.5 * Math.sin(2 * Math.PI * 2.5 * u) + 2 * Math.sin(2 * Math.PI * 4 * u + 1));
+  }
   var shownV = -1, ang = 135 + 48 * 1.05, pang = 196, lastT = 0;
   var unit = card ? card.getAttribute("data-unit") || " m" : " m";
   var nowWord = card ? card.getAttribute("data-now") || "Now" : "Now";
-  var LOOP = 9, START = 400, last = "";
+  /* 30 s: the drive takes the first 9, the media screen with the cover art
+   * 9 to 19.5, the call list the rest (index.html); the track clock runs from
+   * 1:24 of a 3:31 track */
+  var LOOP = 30, NAV = 9, START = 400, last = "";
+  var mEl = document.getElementById("m-elapsed"), mLeft = document.getElementById("m-left"), lastSec = -1;
+  function mmss(s) { return Math.floor(s / 60) + ":" + (s % 60 < 10 ? "0" : "") + (s % 60); }
   function frame() {
-    var p = (svg.getCurrentTime() % LOOP) / LOOP;
+    var lt = svg.getCurrentTime() % LOOP;
+    /* the drive is back at its start under the call list (from 29.1 s), so the
+     * distances and the tile are reset before that screen fades out */
+    var p = lt > LOOP - 0.9 ? 0 : Math.min(1, lt / NAV);
+    var sec = 84 + Math.max(0, Math.min(10, Math.floor(lt - NAV)));
+    if (mEl && sec !== lastSec) {
+      lastSec = sec;
+      mEl.textContent = mmss(sec);
+      if (mLeft) mLeft.textContent = "-" + mmss(211 - sec);
+    }
     /* distance over the drive (0..0.92); the frames were captured on the
      * same timeline, the fill running 0.22..0.92 */
     var k = Math.min(1, p / 0.92);
@@ -152,7 +174,8 @@
      * needle off the acceleration (down into charge when braking), both
      * eased a little so they move like the cluster's, not in steps */
     var t = svg.getCurrentTime(), dt = Math.min(0.1, Math.max(0, t - lastT)); lastT = t;
-    var v = speedAt(p), acc = (speedAt(Math.min(1, p + 0.004)) - speedAt(Math.max(0, p - 0.004))) / 0.008;
+    /* acc in km/h per drive (NAV s), the scale the power needle was tuned on */
+    var v = speedT(lt), acc = (speedT(Math.min(LOOP, lt + 0.036)) - speedT(Math.max(0, lt - 0.036))) / 0.072 * NAV;
     var f = 1 - Math.exp(-dt * 12);
     ang += (135 + v * 1.05 - ang) * f;
     pang += (Math.max(150, Math.min(250, 196 + acc * 0.35)) - pang) * (1 - Math.exp(-dt * 5));
