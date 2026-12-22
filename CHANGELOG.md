@@ -3,6 +3,23 @@
 Each release is on the [Releases](https://github.com/chefranov/mhi2-au37x-carplay/releases)
 page, with a ready-made SD card archive.
 
+## v1.2.14 — 2026-12-22
+
+**CarPlay by cable, with wireless CarPlay installed**
+
+- **The cable no longer only charges an iPhone that was once deleted.** Since v1.2.9 the
+  mod kept a phone deleted in Connection manager hidden from the MMI, so CarPlay never
+  started on the cable, even with wireless CarPlay switched off. Only removing wireless
+  CarPlay helped. Wired phones and USB adapters are never hidden now. The other side of
+  this: a deleted one can show up in the list again, as on the factory firmware. A deleted
+  wireless phone still stays hidden until it connects.
+- **Cable while wireless CarPlay is running:** the cable now takes over when the phone
+  reports itself just as "iPhone" and it is the only phone known to wireless CarPlay.
+  Before, it was taken for somebody else's phone and only charged. With one known phone, a
+  passenger's iPhone on the cable takes over too.
+
+Neither change has been tried on a car yet.
+
 ## v1.2.13 — 2026-12-22
 
 **Wireless CarPlay**
