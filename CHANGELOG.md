@@ -3,6 +3,16 @@
 Each release is on the [Releases](https://github.com/chefranov/mhi2-au37x-carplay/releases)
 page, with a ready-made SD card archive.
 
+## v1.2.13 — 2026-12-22
+
+**Wireless CarPlay**
+
+- **CarPlay comes back after a dropped connection on A3 P4203, Q2 TW P0901 and CN P0817.**
+  On these three builds the head unit never finished closing a wireless session, so it
+  went on treating CarPlay as busy. Neither Wi-Fi nor the cable could start it again until
+  an MMI restart (#119, #106). Other builds were not affected. Checked against the
+  firmware code of every supported build, not yet tried on a car.
+
 ## v1.2.12 — 2026-12-21
 
 **Wireless CarPlay**
