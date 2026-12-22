@@ -117,6 +117,8 @@ RU = [
     ("<h2>Will it work in my car?</h2>", "<h2>Заработает ли в моей машине?</h2>"),
     ("If you have an Audi A3 8V or a Q2 with the large MMI and a Virtual Cockpit, very likely yes. The installer tells you for sure.",
      "Если у вас Audi A3 8V или Q2 с большим MMI и Virtual Cockpit, скорее всего, да. Точно скажет установщик."),
+    ('alt="Audi A3 8V, front three-quarter view"', 'alt="Audi A3 8V, вид спереди сбоку"'),
+    ('alt="Audi A3 8V, front view"', 'alt="Audi A3 8V, вид спереди"'),
     ("<h3>Cars</h3>", "<h3>Машины</h3>"),
     ("<li>Audi A3, S3, RS3 (8V) with MMI Navigation plus</li>", "<li>Audi A3, S3, RS3 (8V) с MMI Navigation plus</li>"),
     ("<li>Audi Q2 (GA) with MMI Navigation plus</li>", "<li>Audi Q2 (GA) с MMI Navigation plus</li>"),

@@ -117,6 +117,8 @@ UK = [
     ("<h2>Will it work in my car?</h2>", "<h2>Чи запрацює в моїй машині?</h2>"),
     ("If you have an Audi A3 8V or a Q2 with the large MMI and a Virtual Cockpit, very likely yes. The installer tells you for sure.",
      "Якщо у вас Audi A3 8V або Q2 з великим MMI та Virtual Cockpit, найімовірніше, так. Точно скаже інсталятор."),
+    ('alt="Audi A3 8V, front three-quarter view"', 'alt="Audi A3 8V, вигляд спереду збоку"'),
+    ('alt="Audi A3 8V, front view"', 'alt="Audi A3 8V, вигляд спереду"'),
     ("<h3>Cars</h3>", "<h3>Машини</h3>"),
     ("<li>Audi A3, S3, RS3 (8V) with MMI Navigation plus</li>", "<li>Audi A3, S3, RS3 (8V) з MMI Navigation plus</li>"),
     ("<li>Audi Q2 (GA) with MMI Navigation plus</li>", "<li>Audi Q2 (GA) з MMI Navigation plus</li>"),

@@ -115,6 +115,8 @@ ZH = [
     ("<h2>Will it work in my car?</h2>", "<h2>我的车能用吗？</h2>"),
     ("If you have an Audi A3 8V or a Q2 with the large MMI and a Virtual Cockpit, very likely yes. The installer tells you for sure.",
      "如果您的 Audi A3 8V 或 Q2 配有大屏 MMI 和虚拟座舱，基本可以。安装程序会给出确切结果。"),
+    ('alt="Audi A3 8V, front three-quarter view"', 'alt="Audi A3 8V 前侧视图"'),
+    ('alt="Audi A3 8V, front view"', 'alt="Audi A3 8V 正面视图"'),
     ("<h3>Cars</h3>", "<h3>车型</h3>"),
     ("<li>Audi A3, S3, RS3 (8V) with MMI Navigation plus</li>", "<li>配 MMI Navigation plus 的 Audi A3、S3、RS3（8V）</li>"),
     ("<li>Audi Q2 (GA) with MMI Navigation plus</li>", "<li>配 MMI Navigation plus 的 Audi Q2（GA）</li>"),

@@ -191,6 +191,14 @@ h3 { font-size: 19px; margin-bottom: 8px; }
   color: var(--accent-2); border: 1px solid rgba(52, 199, 163, .45); border-radius: 999px; padding: 2px 8px;
 }
 .card.wide { grid-column: span 2; }
+/* a dark car on a dark page: the light behind it brings out the roof line */
+.car-head { display: grid; grid-template-columns: 1.1fr 1fr; gap: 40px; align-items: center; }
+.car-head > * { min-width: 0; }
+.car-head img {
+  width: 100%; max-width: 420px; height: auto; justify-self: center; padding: 4% 0;
+  background: radial-gradient(50% 50% at 50% 50%, rgba(126, 160, 200, .38), rgba(61, 155, 255, .09) 65%, transparent 100%);
+}
+.car-head img.front { max-width: 340px; }
 
 /* ------------------------------------------------------------ gallery */
 .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
@@ -326,6 +334,8 @@ footer p { margin: 0 0 6px; }
 /* ------------------------------------------------------------ responsive */
 @media (max-width: 960px) {
   .grid, .notes { grid-template-columns: 1fr 1fr; }
+  .card.wide.last { grid-column: auto; }
+  .car-head { gap: 24px; }
   /* narrow: the same route, top to bottom, stops on the left */
   .stops { grid-template-columns: 1fr; gap: 28px; }
   .stop { text-align: left; position: relative; padding-left: calc(var(--node) + 22px); min-height: var(--node); }
@@ -354,6 +364,9 @@ footer p { margin: 0 0 6px; }
   .grid, .notes, .compat, .faq, .gallery { grid-template-columns: 1fr; }
   .lightbox-close { top: 8px; right: 8px; }
   .card.wide { grid-column: auto; }
+  .car-head { grid-template-columns: 1fr; gap: 12px; }
+  .car-head img { max-width: 360px; }
+  .car-head img.front { max-width: 260px; }
   .version { font-size: 42px; }
   .compat .card { padding: 22px 20px; }
   .brand { font-size: 15px; gap: 8px; }
