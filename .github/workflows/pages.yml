@@ -18,9 +18,11 @@ permissions:
   pages: write
   id-token: write
 
+# A release push starts this twice (the push and the release workflow): the second
+# run waits for the first, so that the commit does not show a cancelled check.
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   build:
