@@ -22,17 +22,14 @@ if [ "$WLOG" != "-" ]; then
     exec >> "$WLOG" 2>&1
     echo "[wireless-si-runtime] start pid=$$ $(date 2>/dev/null || true)"
 fi
-# Switched off in our CarPlay settings menu (notes/carplay/67): no daemon, so
-# the phone is never offered wireless; btstack graft and SI stay transparent
-# and the cable works as stock.  Read at every respawn, applied from the next
-# start (the menu says "after restarting the MMI").
+# Switched off in our CarPlay settings menu (notes/carplay/67): no daemon, and
+# the btstack graft reads the same marker at its own start and registers
+# nothing, so the phone is not offered wireless.  The menu applies the switch
+# after an MMI restart, so sleep until then: exiting would have rc.local start
+# this script again every few seconds for nothing (#120).
 if [ -f /mnt/app/carplay_wireless_off ]; then
-    if [ ! -f /tmp/.carplay_wireless_off_logged ]; then
-        echo "[wireless-si-runtime] switched off in the MMI; staying idle"
-        : > /tmp/.carplay_wireless_off_logged 2>/dev/null || true
-    fi
-    sleep 15
-    exit 76
+    echo "[wireless-si-runtime] switched off in the MMI; idle until the next start"
+    while :; do sleep 3600; done
 fi
 IPL_CONFIG_DIR=${IPL_CONFIG_DIR:-/etc/eso/production}
 IPL_CONFIG_DIR_DIO_MANAGER=${IPL_CONFIG_DIR_DIO_MANAGER:-$IPL_CONFIG_DIR}

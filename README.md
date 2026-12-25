@@ -23,14 +23,15 @@ CarPlay additions for Audi MHI2 head units on the **`MHI2_ER_AU37x`** train:
   Bluetooth phone: caller, call state and timer, accept, end, hold, mute, recents and
   favourites, signal and carrier. The **Tel** key and the phone menu go straight to
   CarPlay, and a **short press of the voice key** starts Siri.
-- **Wireless CarPlay** (beta, opt-in; A3 on P5089/P5153/P5169 and P4203, Q2 on P5088 and P5600, Chinese and Taiwanese firmware listed below) — the iPhone connects over the MMI's
+- **Wireless CarPlay** (beta, opt-in; A3 on P5089/P5153/P5169, P4203 and US K5512, Q2 on P5088 and P5600, Chinese and Taiwanese firmware listed below) — the iPhone connects over the MMI's
   own Wi-Fi hotspot, no cable and no adapter. The cluster map, route guidance, cover art,
   the phone tab and Siri work over it too.
 - **Parking sensors over CarPlay** — the side sensors open their small popup beside
   CarPlay instead of taking the whole screen. Off by default; switched on in the CarPlay
   settings, on the firmware it was checked against.
 - **Touchpad cursor** — a pointer on the CarPlay screen driven by the touchpad, with
-  two-finger drag and pinch. Off by default; switched on in the CarPlay settings.
+  two-finger drag and pinch, and a click by tapping the pad if you like. Off by default;
+  switched on in the CarPlay settings.
 
 Prebuilt binaries, installed from an M.I.B. SD card or over a network cable.
 
@@ -139,9 +140,10 @@ Step by step, and what gets changed on the unit:
 | CarPlay calls in the cluster | on | after reconnecting the iPhone |
 | Parking aid over CarPlay (on firmware it was checked against) | off | after an MMI restart |
 | Touchpad cursor | off | after an MMI restart |
-| Wireless CarPlay (when installed) | on | at once |
+| Tap to click — a double or single tap on the touchpad clicks at the pointer | off | at once |
+| Wireless CarPlay (when installed) | on | after an MMI restart |
 | Console key that opens CarPlay besides TEL: TEL (only), NAV, MEDIA, RADIO or MENU | TEL | at once |
-| Copy logs to SD card (for a bug report; they can contain phone numbers and contact names) | — | at once, into `carplay_logs/` on the card |
+| Copy logs to SD card (for a bug report; they can contain phone numbers and contact names); grey while no card is inserted | — | at once, into `carplay_logs/` on the card |
 
 - **Cluster map**: comes up with the phone, after a short intro. A **long press of the
   left steering-wheel roller** swaps between the CarPlay map and the stock one; the
@@ -164,19 +166,20 @@ Step by step, and what gets changed on the unit:
 Beta, installed on request (`WIRELESS_CARPLAY`), on:
 
 - A3: `MHI2_ER_AU37x_P5089` (and `P5153`/`P5169`, the same software under a later
-  label), `MHI2_ER_AU37x_P4203`, `MHI2_CN_AU37x_P0817`, `MHI2_CN_AU37x_P0916`,
-  `MHI2_CN_AU37x_P1003`;
+  label), `MHI2_ER_AU37x_P4203`, `MHI2_US_AU37x_K5512`, `MHI2_CN_AU37x_P0727`,
+  `MHI2_CN_AU37x_P0817`, `MHI2_CN_AU37x_P0916`, `MHI2_CN_AU37x_P1003`;
 - Q2: `MHI2_ER_AU276_P5088`, `MHI2_ER_AU276_P5600`, `MHI2_CN_AU276_P1215`,
   `MHI2_CN_AU276_P1603`, `MHI2_TW_AU276_P0901`.
 
-Tried on a car so far: P5089, TW P0901 and CN P1215. Other firmware needs its own patch:
+Tried on a car so far: P5089, P4203, US K5512, CN P0727, CN P0817, TW P0901 and CN P1215. Other firmware needs its own patch:
 see [#99](https://github.com/chefranov/mhi2-au37x-carplay/issues/99) if you can help.
 
 - **A CarPlay-capable USB module has to stay connected to the MMI.** The MMI reaches
   Apple's authentication chip through that module's USB hub, and wireless CarPlay needs
   the chip too. A car with only a charge-only USB port needs such a module retrofitted;
   it can stay hidden, and no phone has to be plugged into it
-  ([#127](https://github.com/chefranov/mhi2-au37x-carplay/issues/127)).
+  ([#127](https://github.com/chefranov/mhi2-au37x-carplay/issues/127)). The installer
+  warns if the chip does not answer.
 - **Switch the MMI's Wi-Fi hotspot on** and leave it on its 2.4 GHz band. The iPhone
   joins it by itself; the hotspot's name and password are in the MMI's Wi-Fi menu.
 - **Pair the iPhone with the MMI over Bluetooth** as usual. The phone then offers
@@ -220,6 +223,7 @@ This project is free and stays free. Donations are optional and don't change wha
   (GPL-3.0; the daemon here is built from his source).
 - [emotional-lau](https://github.com/emotional-lau/Audi-MHI2-Wireless-CarPlay) — the
   idea behind steady wireless audio: a short stock buffer fed by its play position.
+- [hsravat-4590](https://github.com/hsravat-4590) — tap to click on the touchpad (#114).
 - [Mich795](https://github.com/Mich795) — cover-art fixes from a version of their own.
 - [aberbic](https://github.com/aberbic/Audi-MHI2-Virtual-Cockpit-Altscreen-CarPlay-AndroidAuto)
   — the hardware-decoder layer setup that lit the cluster map.

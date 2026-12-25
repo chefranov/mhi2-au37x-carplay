@@ -292,11 +292,11 @@ PDC=1
 PDC_JAR=pdc_hook.jar
 case "$FW" in
     MHI2_ER_AU37[xX]_P5089*|MHI2_ER_AU276_P5088*) ;;
-    MHI2_ER_AU276_P5600*) PDC_JAR=pdc_hook_p5600.jar ;;
+    MHI2_ER_AU276_P5600*|MHI2_US_AU37[xX]_K5512*) PDC_JAR=pdc_hook_p5600.jar ;;
     MHI2_CN_AU37[xX]_P0916*|MHI2_CN_AU37[xX]_P1003*) PDC_JAR=pdc_hook_cn-p0916.jar ;;
     MHI2_CN_AU37[xX]_P0817*|MHI2_TW_AU276_P0901*) PDC_JAR=pdc_hook_cn-p0817.jar ;;
     MHI2_CN_AU276_P1215*) PDC_JAR=pdc_hook_q2-cn-p1215.jar ;;
-    MHI2_ER_AU37[xX]_P4203*) PDC_JAR=pdc_hook_a3-p4203.jar ;;
+    MHI2_ER_AU37[xX]_P4203*|MHI2_CN_AU37[xX]_P0727*) PDC_JAR=pdc_hook_a3-p4203.jar ;;
     *) PDC=0
        say "parking popup beside CarPlay: not checked on this firmware - left out" ;;
 esac
@@ -314,10 +314,12 @@ fi
 CURSOR=0
 CURSOR_JAR=cursor_hook.jar
 case "$FW" in
-    MHI2_ER_AU37[xX]_P5089*|MHI2_ER_AU276_P5088*|MHI2_ER_AU276_P5600*) CURSOR=1 ;;
+    MHI2_ER_AU37[xX]_P5089*|MHI2_ER_AU276_P5088*|MHI2_ER_AU276_P5600*|\
+    MHI2_US_AU37[xX]_K5512*) CURSOR=1 ;;
     MHI2_CN_AU37[xX]_P0817*|MHI2_CN_AU37[xX]_P0916*|MHI2_CN_AU37[xX]_P1003*|MHI2_ER_AU37[xX]_P4203*|\
     MHI2_CN_AU276_P1215*|MHI2_CN_AU276_P1603*|MHI2_TW_AU276_P0901*)
         CURSOR=1; CURSOR_JAR=cursor_hook_cn.jar ;;
+    MHI2_CN_AU37[xX]_P0727*) CURSOR=1; CURSOR_JAR=cursor_hook_cn0727.jar ;;
     *) say "touchpad cursor: not checked on this firmware - left out" ;;
 esac
 if [ "$CURSOR" = "1" ]; then
@@ -327,14 +329,15 @@ if [ "$CURSOR" = "1" ]; then
 fi
 
 # Two-finger drag and pinch on the touchpad: a patch of the stock touchpad
-# widget (VirtualButton), the same class on P5089 and Q2 P5088/P5600; CN
+# widget (VirtualButton), the same class on P5089, US K5512 and Q2 P5088/P5600; CN
 # builds have another and get a jar of their own.
 TOUCHPAD=0
 TOUCHPAD_JAR=touchpad_widget.jar
 case "$FW" in
-    MHI2_ER_AU37[xX]_P5089*|MHI2_ER_AU276_P5088*|MHI2_ER_AU276_P5600*) TOUCHPAD=1 ;;
+    MHI2_ER_AU37[xX]_P5089*|MHI2_ER_AU276_P5088*|MHI2_ER_AU276_P5600*|\
+    MHI2_US_AU37[xX]_K5512*) TOUCHPAD=1 ;;
     MHI2_CN_AU37[xX]_P0817*|MHI2_CN_AU37[xX]_P0916*|MHI2_CN_AU37[xX]_P1003*|MHI2_ER_AU37[xX]_P4203*|\
-    MHI2_CN_AU276_P1215*|MHI2_CN_AU276_P1603*|MHI2_TW_AU276_P0901*)
+    MHI2_CN_AU37[xX]_P0727*|MHI2_CN_AU276_P1215*|MHI2_CN_AU276_P1603*|MHI2_TW_AU276_P0901*)
         TOUCHPAD=1; TOUCHPAD_JAR=touchpad_widget_cn.jar ;;
 esac
 [ -f "$BIN_DIR/$TOUCHPAD_JAR" ] || TOUCHPAD=0
@@ -379,6 +382,16 @@ case "$FW" in
         WL_BT_STOCK=1846440; WL_BT_PATCH=btstack.1846440
         WL_SI_STOCK=806523; WL_SI_PATCH=smartphone_integrator.806523
         WL_RESUME_JAR=wireless_resume_cn0817.jar ;;
+    # CN P0727: an older source, everything of its own.  Two builds carry this
+    # name, one per skin (EvoHigh, EvoHighScale): their integrators differ in
+    # size, btstack only in its build stamp.
+    MHI2_CN_AU37[xX]_P0727*)
+        WL_BT_STOCK=1865815; WL_BT_PATCH=btstack.1865815
+        WL_SI_STOCK=793137; WL_SI_PATCH=smartphone_integrator.793137
+        if [ "$(fsize "$WL_SI")" = "793145" ] || [ "$(fsize "$WL_SI.carplay-stock")" = "793145" ]; then
+            WL_SI_STOCK=793145; WL_SI_PATCH=smartphone_integrator.793145
+        fi
+        WL_RESUME_JAR=wireless_resume_cn0727.jar ;;
     # Q2 of the Chinese HMI generation: CN P1215 has programs of its own, TW
     # P0901 shares btstack's patch and the resume hook with CN P0817.
     MHI2_CN_AU276_P1215*)
@@ -405,6 +418,11 @@ case "$FW" in
     MHI2_ER_AU276_P5600*)
         WL_BT_STOCK=1854449; WL_BT_PATCH=btstack.1854449
         WL_SI_STOCK=813027; WL_SI_PATCH=smartphone_integrator.813027 ;;
+    # US K5512: P5089's HMI classes too, btstack and smartphone_integrator of
+    # its own.
+    MHI2_US_AU37[xX]_K5512*)
+        WL_BT_STOCK=1849609; WL_BT_PATCH=btstack.1849609
+        WL_SI_STOCK=811619; WL_SI_PATCH=smartphone_integrator.811619 ;;
 esac
 WL_INSTALLED=0
 [ -f "$WL_SI.carplay-stock" ] && { [ -f /mnt/app/carplay_wireless ] || [ -f /mnt/app/carplay_wireless_off ]; } \
@@ -434,7 +452,8 @@ wl_stock_ok() {
 
 # wl_pf PROFILE - which known stock this firewall profile is: "SIZE DIR", DIR
 # the payload folder of our profile made from it (. = M.I.B.'s, with its SSH
-# rules; factory = the factory one).  Nothing when the stock is unknown.  A
+# rules; factory = the factory one; mib6031 = M.I.B.'s with port 6031 opened
+# on carplay0 by another mod, #121).  Nothing when the stock is unknown.  A
 # copy kept aside by an earlier install decides first.
 wl_pf() {
     while read -r _p _sz _dir; do
@@ -450,10 +469,10 @@ wl_pf() {
 
 if [ "$WL" = "1" ]; then
     case "$FW" in
-        MHI2_ER_AU37[xX]_P5089*|MHI2_ER_AU37[xX]_P4203*|MHI2_ER_AU276_P5088*|MHI2_ER_AU276_P5600*) ;;
-        MHI2_CN_AU37[xX]_P0817*|MHI2_CN_AU37[xX]_P0916*|MHI2_CN_AU37[xX]_P1003*) ;;
+        MHI2_ER_AU37[xX]_P5089*|MHI2_ER_AU37[xX]_P4203*|MHI2_ER_AU276_P5088*|MHI2_ER_AU276_P5600*|MHI2_US_AU37[xX]_K5512*) ;;
+        MHI2_CN_AU37[xX]_P0727*|MHI2_CN_AU37[xX]_P0817*|MHI2_CN_AU37[xX]_P0916*|MHI2_CN_AU37[xX]_P1003*) ;;
         MHI2_CN_AU276_P1215*|MHI2_CN_AU276_P1603*|MHI2_TW_AU276_P0901*) ;;
-        *) wl_why "made for A3 P5089/P5153/P5169/P4203, CN P0817/P0916/P1003, Q2 P5088/P5600, CN P1215/P1603 and TW P0901 only, this unit runs $TRAIN" ;;
+        *) wl_why "made for A3 P5089/P5153/P5169/P4203, US K5512, CN P0727/P0817/P0916/P1003, Q2 P5088/P5600, CN P1215/P1603 and TW P0901 only, this unit runs $TRAIN" ;;
     esac
 fi
 if [ "$WL" = "1" ] && [ "$RGI" = "0" ]; then
@@ -501,7 +520,7 @@ if [ "$WL" = "1" ]; then
 elif [ "$WIRELESS_CARPLAY" = "0" ] && [ "$WL_INSTALLED" = "1" ]; then
     say "wireless CarPlay: will be removed"
 else
-    say "wireless CarPlay: off (WIRELESS_CARPLAY installs it on A3 P5089/P5153/P5169/P4203, CN P0817/P0916/P1003, Q2 P5088/P5600/CN P1215/CN P1603/TW P0901)"
+    say "wireless CarPlay: off (WIRELESS_CARPLAY installs it on A3 P5089/P5153/P5169/P4203, US K5512, CN P0727/P0817/P0916/P1003, Q2 P5088/P5600/CN P1215/CN P1603/TW P0901)"
 fi
 
 if [ ! -f /mnt/app/armle/usr/lib/libiap2client.so.1 ]; then
@@ -1086,6 +1105,42 @@ wl_keep_stock() {
     [ "$(fsize "$1.carplay-stock")" = "$2" ]
 }
 
+# wl_mfi_chip - MFI_CHIP=present|absent|unknown: does Apple's authentication
+# chip answer?  It sits behind the USB hub of a CarPlay-capable USB module and
+# is reached as /dev/i2c8, which only the mmx node has, while the M.I.B. menu
+# runs this script on rcc: hence `on -f mmx`.  The daemon reads the chip's
+# certificate and writes nothing.  Judged by its words, not by an exit status
+# that has to come back across nodes; anything unexpected is "unknown".
+MFI_CHIP=unknown
+wl_mfi_chip() {
+    _mo=/tmp/carplay_mfi_probe.txt
+    : > "$_mo" 2>/dev/null || return 0
+    on -f mmx sh -c "LD_LIBRARY_PATH=/lib:/mnt/app/root/lib-target:/eso/lib:/mnt/app/usr/lib:/mnt/app/armle/lib:/mnt/app/armle/lib/dll:/mnt/app/armle/usr/lib; export LD_LIBRARY_PATH; exec $WL_H/wireless-daemon --probe-mfi" \
+        > "$_mo" 2>&1 &
+    _mp=$!
+    # Its own retries end after about 4 s; a stuck driver must not hold us.
+    _mi=0
+    while [ "$_mi" -lt 10 ] && kill -0 "$_mp" 2>/dev/null; do
+        sleep 1
+        _mi=$((_mi+1))
+    done
+    kill "$_mp" 2>/dev/null
+    if grep -q "hardware MFi chip present" "$_mo"; then
+        MFI_CHIP=present
+    elif grep -q -E "open MFi I2C failed: errno (2|6|19)([^0-9]|$)|MFi I2C read 0x|invalid MFi certificate length" "$_mo"; then
+        MFI_CHIP=absent
+    fi
+    cat "$_mo" >> "$LOG" 2>/dev/null
+    rm -f "$_mo"
+}
+
+wl_mfi_warn() {
+    say "!! WARNING: Apple's authentication chip did not answer."
+    say "!! Wireless CarPlay will not connect without it.  The chip is reached"
+    say "!! through a CarPlay-capable USB module: keep one connected to the MMI"
+    say "!! (no phone in it is needed).  A charge-only USB port has no chip."
+}
+
 if [ "$WL" = "1" ]; then
     say ""
     say "--- wireless CarPlay ---"
@@ -1104,9 +1159,13 @@ if [ "$WL" = "1" ]; then
     say "ok: $WL_H, $WL_SIW"
 
     # The daemon wants iap2.accessoryIdentification.displayName, which the
-    # stock dio_manager.json lacks; it reads a copy with the field added.
-    LD_LIBRARY_PATH=/mnt/app/armle/lib:/mnt/app/armle/usr/lib /mnt/app/armle/usr/bin/sed \
-        's/"accessoryIdentification":{/"accessoryIdentification":{ "displayName":"AUDI MMI",/' \
+    # stock dio_manager.json lacks; it reads a copy with the field added.  CN
+    # P0727 has no accessoryIdentification at all: the whole block, with the
+    # manufacturer the other CN builds name.
+    WL_ID='s/"accessoryIdentification":{/"accessoryIdentification":{ "displayName":"AUDI MMI",/'
+    grep -q accessoryIdentification /etc/eso/production/dio_manager.json || \
+        WL_ID='s/"iap2":{/"iap2":{ "accessoryIdentification":{ "displayName":"AUDI MMI", "manufacturer":"AISIN", "firmwareVersion":"MHI2_CN_AU37x_P0727" },/'
+    LD_LIBRARY_PATH=/mnt/app/armle/lib:/mnt/app/armle/usr/lib /mnt/app/armle/usr/bin/sed "$WL_ID" \
         /etc/eso/production/dio_manager.json > "$WL_H/conf/dio_manager.json.new" \
         && grep -q displayName "$WL_H/conf/dio_manager.json.new" \
         && mv "$WL_H/conf/dio_manager.json.new" "$WL_H/conf/dio_manager.json" \
@@ -1144,6 +1203,14 @@ if [ "$WL" = "1" ]; then
     else
         say "note: could not check that the hotspot announces its name (the MMI did not answer) - not needed if it does"
     fi
+
+    # Only a warning: the module may be plugged in later.
+    wl_mfi_chip
+    case "$MFI_CHIP" in
+        present) say "ok: Apple's authentication chip answers" ;;
+        absent)  wl_mfi_warn ;;
+        *)       say "note: could not check for Apple's authentication chip" ;;
+    esac
 elif [ "$WIRELESS_CARPLAY" = "0" ] && [ "$WL_INSTALLED" = "1" ]; then
     say ""
     say "--- wireless CarPlay: removing it ---"
@@ -1281,6 +1348,10 @@ if [ "$ALTSCREEN" != "0" ]; then
     say "The CarPlay map is in the cluster in place of the stock one.  A long"
     say "press of the left steering-wheel roller swaps it for the stock map and"
     say "back; the choice is kept."
+fi
+if [ "$MFI_CHIP" = "absent" ]; then
+    say ""
+    wl_mfi_warn
 fi
 say ""
 say "This log: $LOG"

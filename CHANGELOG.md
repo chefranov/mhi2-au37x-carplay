@@ -3,6 +3,61 @@
 Each release is on the [Releases](https://github.com/chefranov/mhi2-au37x-carplay/releases)
 page, with a ready-made SD card archive.
 
+## v1.2.15 — 2026-12-25
+
+**Firmware**
+
+- **A3 CN P0727 and A3 US K5512:** wireless CarPlay (beta, `WIRELESS_CARPLAY`), the
+  touchpad cursor, two-finger gestures and the parking popup now install on both (#99).
+  Wireless CarPlay works on a car with each. There are two versions of P0727; on the
+  second one (`smartphone_integrator` of 793145 bytes) it has not been tried on a car yet.
+  The parking popup has not been tried on K5512.
+- **P0727:** CarPlay comes back after reverse gear. The factory software kept the screen
+  for itself. Confirmed on a car.
+- **A3 P5089 with port 6031 opened by another mod:** the installer no longer skips
+  wireless CarPlay (#121). Confirmed on a car.
+
+**Calls over wireless CarPlay**
+
+- **The phone key on the steering wheel answers a call again.** Over Wi-Fi one press was
+  sent to the iPhone twice, so a ringing call was answered and ended at once. The cable was
+  not affected. Not yet tried on a car.
+- **Sound in both directions, and volume control.** Bluetooth calling could stay connected
+  beside CarPlay and compete for the call. The car now drops it once CarPlay runs, and a
+  call that is already going on moves to CarPlay. Confirmed on CN P0817 with iOS 16.3.
+
+**Cluster map**
+
+- **Maneuver card on the left** is now asked for explicitly, and the car on the map follows
+  the place of the card.
+- **iOS 16 and older:** the maneuver card and the car have positions of their own. With the
+  card in the center it no longer disappears when you switch between the large and the
+  Sport view, and the car stands just above the street name. This is confirmed on a car;
+  the last small corrections, and the new positions for a card on the left or right, are
+  not. On the left or right the iPhone still hides the card after a switch, until the next
+  maneuver.
+
+**Touchpad cursor**
+
+- **Tap to click** (#114): a new row in the CarPlay settings, *Off*, *Double tap* or *Single
+  tap*, so the knob does not have to be pressed. Off by default. Based on a patch by
+  [hsravat-4590](https://github.com/hsravat-4590). Confirmed on CN P1003.
+- **Two-finger drag near an edge** starts from the middle of the screen instead of stopping
+  early. Not yet tried on a car. Very fast two-finger swipes can still be missed.
+
+**Settings and installer**
+
+- **Wireless CarPlay switched off** in the CarPlay settings now switches off its Bluetooth
+  part too, after an MMI restart (#120). Before, the iPhone was still offered wireless
+  CarPlay. Not yet tried on a car.
+- **Copy logs to SD card** is grey while no card is inserted. Not yet tried on a car.
+- **Deleted devices** stay deleted when the MMI is restarted with the button combination.
+  Confirmed on CN P0817.
+- **The "Switch to Apple CarPlay" message** is confirmed three times in a row at most. It
+  could repeat endlessly while the iPhone refused.
+- **The installer checks Apple's authentication chip** when it installs wireless CarPlay,
+  and warns if the chip does not answer (#127). Wireless CarPlay cannot connect without it.
+
 ## v1.2.14 — 2026-12-22
 
 **CarPlay by cable, with wireless CarPlay installed**

@@ -6,6 +6,10 @@ pf.mlan0.conf 11460 .
 pf.mlan0.conf 11183 factory
 pf.ppp0.conf 10450 .
 pf.ppp0.conf 10173 factory
+pf.conf 10479 mib6031
+pf.ecm0.conf 11100 mib6031
+pf.mlan0.conf 11465 mib6031
+pf.ppp0.conf 10455 mib6031
 pf.conf 10827 cn
 pf.ecm0.conf 11448 cn
 pf.mlan0.conf 11813 cn
@@ -36,3 +40,15 @@ pf.conf 10582 q2p1603-factory
 pf.ecm0.conf 10925 q2p1603-factory
 pf.mlan0.conf 11567 q2p1603-factory
 pf.ppp0.conf 10557 q2p1603-factory
+pf.conf 13146 cn0727-factory
+pf.ecm0.conf 13499 cn0727-factory
+pf.mlan0.conf 14160 cn0727-factory
+pf.ppp0.conf 12375 cn0727-factory
+pf.conf 10443 cn0727b-factory
+pf.ecm0.conf 10796 cn0727b-factory
+pf.mlan0.conf 11457 cn0727b-factory
+pf.ppp0.conf 9672 cn0727b-factory
+pf.conf 10236 us5512-factory
+pf.ecm0.conf 10580 us5512-factory
+pf.mlan0.conf 11222 us5512-factory
+pf.ppp0.conf 10151 us5512-factory

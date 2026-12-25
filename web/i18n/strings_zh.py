@@ -126,8 +126,8 @@ ZH = [
     ("<li>Europe / rest of world: <code>", "<li>欧洲及其他地区：<code>"),
     ("</code> and <code>MHI2_ER_AU276</code>", "</code> 和 <code>MHI2_ER_AU276</code>"),
     ("<li>China and Taiwan builds of the A3 and Q2</li>", "<li>A3 和 Q2 的中国大陆及台湾版本</li>"),
-    ("<li>Wireless CarPlay: A3 P5089/P5153/P5169/P4203, Q2 P5088/P5600, several CN/TW builds</li>",
-     "<li>无线 CarPlay：A3 P5089/P5153/P5169/P4203、Q2 P5088/P5600，以及部分 CN/TW 版本</li>"),
+    ("<li>Wireless CarPlay: A3 P5089/P5153/P5169/P4203, US K5512, Q2 P5088/P5600, several CN/TW builds</li>",
+     "<li>无线 CarPlay：A3 P5089/P5153/P5169/P4203、US K5512、Q2 P5088/P5600，以及部分 CN/TW 版本</li>"),
     ('<li class="no">The exact list: <a href="https://github.com/chefranov/mhi2-au37x-carplay/wiki/Compatibility">Compatibility</a></li>',
      '<li class="no">完整列表：<a href="https://github.com/chefranov/mhi2-au37x-carplay/wiki/Compatibility">Compatibility</a>（英文）</li>'),
 

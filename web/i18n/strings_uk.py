@@ -128,8 +128,8 @@ UK = [
     ("<li>Europe / rest of world: <code>", "<li>Європа й решта світу: <code>"),
     ("</code> and <code>MHI2_ER_AU276</code>", "</code> і <code>MHI2_ER_AU276</code>"),
     ("<li>China and Taiwan builds of the A3 and Q2</li>", "<li>Збірки A3 і Q2 для Китаю й Тайваню</li>"),
-    ("<li>Wireless CarPlay: A3 P5089/P5153/P5169/P4203, Q2 P5088/P5600, several CN/TW builds</li>",
-     "<li>Бездротовий CarPlay: A3 P5089/P5153/P5169/P4203, Q2 P5088/P5600, частина збірок CN/TW</li>"),
+    ("<li>Wireless CarPlay: A3 P5089/P5153/P5169/P4203, US K5512, Q2 P5088/P5600, several CN/TW builds</li>",
+     "<li>Бездротовий CarPlay: A3 P5089/P5153/P5169/P4203, US K5512, Q2 P5088/P5600, частина збірок CN/TW</li>"),
     ('<li class="no">The exact list: <a href="https://github.com/chefranov/mhi2-au37x-carplay/wiki/Compatibility">Compatibility</a></li>',
      '<li class="no">Точний перелік: <a href="https://github.com/chefranov/mhi2-au37x-carplay/wiki/Compatibility">Compatibility</a> (англійською)</li>'),
 

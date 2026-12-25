@@ -224,7 +224,8 @@ if [ -d "$LIB_DIR/altscreen_shaders" ]; then
     say "removed: $LIB_DIR/altscreen_shaders"
 fi
 rm -f /mnt/app/altscreen_inject /mnt/app/altscreen_force /mnt/app/altscreen_cluster_off \
-      /mnt/app/altscreen_no_cluster_night /mnt/app/carplay_cursor \
+      /mnt/app/altscreen_card_left /mnt/app/altscreen_card_center /mnt/app/altscreen_card_right \
+      /mnt/app/altscreen_no_cluster_night /mnt/app/carplay_cursor /mnt/app/carplay_tap_double /mnt/app/carplay_tap_single \
       /mnt/app/altscreen_render.log /mnt/app/altscreen_probe.log \
       /mnt/app/altscreen_sw /mnt/app/altscreen_url /mnt/app/altscreen_toggle_key 2>/dev/null
 
