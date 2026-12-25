@@ -172,6 +172,11 @@ Beta, installed on request (`WIRELESS_CARPLAY`), on:
 Tried on a car so far: P5089, TW P0901 and CN P1215. Other firmware needs its own patch:
 see [#99](https://github.com/chefranov/mhi2-au37x-carplay/issues/99) if you can help.
 
+- **A CarPlay-capable USB module has to stay connected to the MMI.** The MMI reaches
+  Apple's authentication chip through that module's USB hub, and wireless CarPlay needs
+  the chip too. A car with only a charge-only USB port needs such a module retrofitted;
+  it can stay hidden, and no phone has to be plugged into it
+  ([#127](https://github.com/chefranov/mhi2-au37x-carplay/issues/127)).
 - **Switch the MMI's Wi-Fi hotspot on** and leave it on its 2.4 GHz band. The iPhone
   joins it by itself; the hotspot's name and password are in the MMI's Wi-Fi menu.
 - **Pair the iPhone with the MMI over Bluetooth** as usual. The phone then offers
