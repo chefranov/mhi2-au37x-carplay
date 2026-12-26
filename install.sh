@@ -291,7 +291,7 @@ fi
 PDC=1
 PDC_JAR=pdc_hook.jar
 case "$FW" in
-    MHI2_ER_AU37[xX]_P5089*|MHI2_ER_AU276_P5088*) ;;
+    MHI2_ER_AU37[xX]_P5089*|MHI2_ER_AU276_P5088*|MHI2_US_AU37[xX]_P5107*) ;;
     MHI2_ER_AU276_P5600*|MHI2_US_AU37[xX]_K5512*) PDC_JAR=pdc_hook_p5600.jar ;;
     MHI2_CN_AU37[xX]_P0916*|MHI2_CN_AU37[xX]_P1003*) PDC_JAR=pdc_hook_cn-p0916.jar ;;
     MHI2_CN_AU37[xX]_P0817*|MHI2_TW_AU276_P0901*) PDC_JAR=pdc_hook_cn-p0817.jar ;;
@@ -315,7 +315,7 @@ CURSOR=0
 CURSOR_JAR=cursor_hook.jar
 case "$FW" in
     MHI2_ER_AU37[xX]_P5089*|MHI2_ER_AU276_P5088*|MHI2_ER_AU276_P5600*|\
-    MHI2_US_AU37[xX]_K5512*) CURSOR=1 ;;
+    MHI2_US_AU37[xX]_K5512*|MHI2_US_AU37[xX]_P5107*) CURSOR=1 ;;
     MHI2_CN_AU37[xX]_P0817*|MHI2_CN_AU37[xX]_P0916*|MHI2_CN_AU37[xX]_P1003*|MHI2_ER_AU37[xX]_P4203*|\
     MHI2_CN_AU276_P1215*|MHI2_CN_AU276_P1603*|MHI2_TW_AU276_P0901*)
         CURSOR=1; CURSOR_JAR=cursor_hook_cn.jar ;;
@@ -329,13 +329,13 @@ if [ "$CURSOR" = "1" ]; then
 fi
 
 # Two-finger drag and pinch on the touchpad: a patch of the stock touchpad
-# widget (VirtualButton), the same class on P5089, US K5512 and Q2 P5088/P5600; CN
+# widget (VirtualButton), the same class on P5089, US K5512/P5107 and Q2 P5088/P5600; CN
 # builds have another and get a jar of their own.
 TOUCHPAD=0
 TOUCHPAD_JAR=touchpad_widget.jar
 case "$FW" in
     MHI2_ER_AU37[xX]_P5089*|MHI2_ER_AU276_P5088*|MHI2_ER_AU276_P5600*|\
-    MHI2_US_AU37[xX]_K5512*) TOUCHPAD=1 ;;
+    MHI2_US_AU37[xX]_K5512*|MHI2_US_AU37[xX]_P5107*) TOUCHPAD=1 ;;
     MHI2_CN_AU37[xX]_P0817*|MHI2_CN_AU37[xX]_P0916*|MHI2_CN_AU37[xX]_P1003*|MHI2_ER_AU37[xX]_P4203*|\
     MHI2_CN_AU37[xX]_P0727*|MHI2_CN_AU276_P1215*|MHI2_CN_AU276_P1603*|MHI2_TW_AU276_P0901*)
         TOUCHPAD=1; TOUCHPAD_JAR=touchpad_widget_cn.jar ;;
@@ -423,6 +423,10 @@ case "$FW" in
     MHI2_US_AU37[xX]_K5512*)
         WL_BT_STOCK=1849609; WL_BT_PATCH=btstack.1849609
         WL_SI_STOCK=811619; WL_SI_PATCH=smartphone_integrator.811619 ;;
+    # US P5107: the same, close to P5089.
+    MHI2_US_AU37[xX]_P5107*)
+        WL_BT_STOCK=1846757; WL_BT_PATCH=btstack.1846757
+        WL_SI_STOCK=811749; WL_SI_PATCH=smartphone_integrator.811749 ;;
 esac
 WL_INSTALLED=0
 [ -f "$WL_SI.carplay-stock" ] && { [ -f /mnt/app/carplay_wireless ] || [ -f /mnt/app/carplay_wireless_off ]; } \
@@ -469,10 +473,10 @@ wl_pf() {
 
 if [ "$WL" = "1" ]; then
     case "$FW" in
-        MHI2_ER_AU37[xX]_P5089*|MHI2_ER_AU37[xX]_P4203*|MHI2_ER_AU276_P5088*|MHI2_ER_AU276_P5600*|MHI2_US_AU37[xX]_K5512*) ;;
+        MHI2_ER_AU37[xX]_P5089*|MHI2_ER_AU37[xX]_P4203*|MHI2_ER_AU276_P5088*|MHI2_ER_AU276_P5600*|MHI2_US_AU37[xX]_K5512*|MHI2_US_AU37[xX]_P5107*) ;;
         MHI2_CN_AU37[xX]_P0727*|MHI2_CN_AU37[xX]_P0817*|MHI2_CN_AU37[xX]_P0916*|MHI2_CN_AU37[xX]_P1003*) ;;
         MHI2_CN_AU276_P1215*|MHI2_CN_AU276_P1603*|MHI2_TW_AU276_P0901*) ;;
-        *) wl_why "made for A3 P5089/P5153/P5169/P4203, US K5512, CN P0727/P0817/P0916/P1003, Q2 P5088/P5600, CN P1215/P1603 and TW P0901 only, this unit runs $TRAIN" ;;
+        *) wl_why "made for A3 P5089/P5153/P5169/P4203, US K5512/P5107, CN P0727/P0817/P0916/P1003, Q2 P5088/P5600, CN P1215/P1603 and TW P0901 only, this unit runs $TRAIN" ;;
     esac
 fi
 if [ "$WL" = "1" ] && [ "$RGI" = "0" ]; then
@@ -520,7 +524,7 @@ if [ "$WL" = "1" ]; then
 elif [ "$WIRELESS_CARPLAY" = "0" ] && [ "$WL_INSTALLED" = "1" ]; then
     say "wireless CarPlay: will be removed"
 else
-    say "wireless CarPlay: off (WIRELESS_CARPLAY installs it on A3 P5089/P5153/P5169/P4203, US K5512, CN P0727/P0817/P0916/P1003, Q2 P5088/P5600/CN P1215/CN P1603/TW P0901)"
+    say "wireless CarPlay: off (WIRELESS_CARPLAY installs it on A3 P5089/P5153/P5169/P4203, US K5512/P5107, CN P0727/P0817/P0916/P1003, Q2 P5088/P5600/CN P1215/CN P1603/TW P0901)"
 fi
 
 if [ ! -f /mnt/app/armle/usr/lib/libiap2client.so.1 ]; then
