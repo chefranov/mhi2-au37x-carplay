@@ -1,4 +1,6 @@
-/* MHI2 AU37x CarPlay patches - landing page.  Shared by every language. */
+/* MHI2 AU37x CarPlay patches - landing page.  Shared by every language.
+ * (c) 2026 Yevhen Chefranov, github.com/chefranov/mhi2-au37x-carplay.  All rights
+ * reserved: the cluster animation is the author's own work, ask before reusing it. */
 (function () {
   "use strict";
 

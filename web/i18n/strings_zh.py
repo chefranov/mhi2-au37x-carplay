@@ -179,11 +179,9 @@ ZH = [
     ('>Call list</text>', '>通话记录</text>'),
     ('>Office</text>', '>办公室</text>'),
     ('>Mom</text>', '>妈妈</text>'),
-    ('>Alex</text>', '>李明</text>'),
     ('>Today</text>', '>今天</text>'),
     ('>Yesterday</text>', '>昨天</text>'),
     ('>Garage</text>', '>汽修店</text>'),
     ('>Anna</text>', '>安娜</text>'),
-    ('>Dentist</text>', '>牙医</text>'),
     ('>Monday</text>', '>星期一</text>'),
 ]

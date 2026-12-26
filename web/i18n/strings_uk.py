@@ -183,11 +183,11 @@ UK = [
     ('>Call list</text>', '>Список дзвінків</text>'),
     ('>Office</text>', '>Офіс</text>'),
     ('>Mom</text>', '>Мама</text>'),
-    ('>Alex</text>', '>Олександр</text>'),
+    ('>Yevhen Chefranov</text>', '>Євген Чефранов</text>'),
+    ('>Luka</text>', '>Люка</text>'),
     ('>Today</text>', '>Сьогодні</text>'),
     ('>Yesterday</text>', '>Вчора</text>'),
     ('>Garage</text>', '>Автосервіс</text>'),
     ('>Anna</text>', '>Анна</text>'),
-    ('>Dentist</text>', '>Стоматолог</text>'),
     ('>Monday</text>', '>Понеділок</text>'),
 ]

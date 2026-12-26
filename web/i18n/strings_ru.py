@@ -183,11 +183,11 @@ RU = [
     ('>Call list</text>', '>Список вызовов</text>'),
     ('>Office</text>', '>Офис</text>'),
     ('>Mom</text>', '>Мама</text>'),
-    ('>Alex</text>', '>Александр</text>'),
+    ('>Yevhen Chefranov</text>', '>Евгений Чефранов</text>'),
+    ('>Luka</text>', '>Люка</text>'),
     ('>Today</text>', '>Сегодня</text>'),
     ('>Yesterday</text>', '>Вчера</text>'),
     ('>Garage</text>', '>Автосервис</text>'),
     ('>Anna</text>', '>Анна</text>'),
-    ('>Dentist</text>', '>Стоматолог</text>'),
     ('>Monday</text>', '>Понедельник</text>'),
 ]

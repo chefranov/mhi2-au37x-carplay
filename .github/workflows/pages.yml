@@ -46,6 +46,8 @@ jobs:
           rsync -aL --exclude 'i18n/' web/ _site/
           test -f _site/index.html -a -f _site/en/index.html -a -f _site/uk/index.html -a -f _site/ru/index.html -a -f _site/zh/index.html
           test -f _site/shots/altscreen.jpg
+          # the hero animation goes out packed, web/ keeps it readable
+          python3 web/i18n/pack.py _site
 
       - uses: actions/configure-pages@v5
 
