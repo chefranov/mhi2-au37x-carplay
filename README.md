@@ -174,12 +174,12 @@ Beta, installed on request (`WIRELESS_CARPLAY`), on:
 Tried on a car so far: P5089, P4203, US K5512, CN P0727, CN P0817, TW P0901 and CN P1215. Other firmware needs its own patch:
 see [#99](https://github.com/chefranov/mhi2-au37x-carplay/issues/99) if you can help.
 
-- **A CarPlay-capable USB module has to stay connected to the MMI.** The MMI reaches
-  Apple's authentication chip through that module's USB hub, and wireless CarPlay needs
-  the chip too. A car with only a charge-only USB port needs such a module retrofitted;
-  it can stay hidden, and no phone has to be plugged into it
-  ([#127](https://github.com/chefranov/mhi2-au37x-carplay/issues/127)). The installer
-  warns if the chip does not answer.
+- **Apple MFi authentication works with or without the CarPlay USB module's hub.**
+  When the installer finds the authentication chip, wireless CarPlay uses it as before.
+  If the chip is definitely absent (for example, a car with only a charge-only USB port),
+  the installer enables the bundled file-backed MFi identity instead, so no USB module
+  retrofit is needed ([#127](https://github.com/chefranov/mhi2-au37x-carplay/issues/127)).
+  An inconclusive chip probe leaves the existing configuration unchanged.
 - **Switch the MMI's Wi-Fi hotspot on** and leave it on its 2.4 GHz band. The iPhone
   joins it by itself; the hotspot's name and password are in the MMI's Wi-Fi menu.
 - **Pair the iPhone with the MMI over Bluetooth** as usual. The phone then offers
@@ -219,8 +219,8 @@ This project is free and stays free. Donations are optional and don't change wha
   renderer and lane guidance, the cluster phone tab and Siri, and the parking popup,
   here ported to the HARMAN iAP2 stack.
 - [luka-dev/mib2q-carplay-rgi](https://github.com/luka-dev/mib2q-carplay-rgi) again —
-  the wireless CarPlay daemon, the Bluetooth graft and the smartphone_integrator adapter
-  (GPL-3.0; the daemon here is built from his source).
+  the wireless CarPlay daemon, the Bluetooth graft, the smartphone_integrator adapter
+  and the file-backed MFi implementation (GPL-3.0; those parts are built from his source).
 - [emotional-lau](https://github.com/emotional-lau/Audi-MHI2-Wireless-CarPlay) — the
   idea behind steady wireless audio: a short stock buffer fed by its play position.
 - [hsravat-4590](https://github.com/hsravat-4590) — tap to click on the touchpad (#114).

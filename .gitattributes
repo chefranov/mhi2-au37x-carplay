@@ -14,5 +14,7 @@
 *.gif  binary
 *.bin  binary
 *.rgba binary
+*.p7b  binary
+*.pk8  binary
 bin/maneuver_render binary
 bin/altscreen_render binary

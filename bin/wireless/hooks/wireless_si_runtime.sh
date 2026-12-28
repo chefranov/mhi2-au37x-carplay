@@ -4,6 +4,14 @@
 # wireless_autoconf, beside SI's wireless_policy.conf); there is no copy under hooks.
 H=${H:-/mnt/app/root/hooks}
 export H
+# The installer creates this marker only when Apple's USB-hub chip is absent.
+# Both the daemon and the AirPlay child then use the bundled file identity;
+# a working chip uses hardware, while an unknown probe keeps the prior choice.
+if [ -f "$H/mfi/active" ]; then
+    CP_MFI_CERT_FILE=$H/mfi/certificate.p7b
+    CP_MFI_KEY_FILE=$H/mfi/identity.pk8
+    export CP_MFI_CERT_FILE CP_MFI_KEY_FILE
+fi
 # P5089 (notes/carplay/67): wc/date live in /mnt/app/armle, and the factory
 # dio_manager.json lacks iap2.accessoryIdentification.displayName, so the
 # daemon reads the copy wl.sh put in $H/conf.

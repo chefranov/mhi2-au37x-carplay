@@ -19,7 +19,9 @@ jobs:
       - name: Check the scripts parse
         run: |
           set -eu
-          for f in install.sh uninstall.sh custom.sh command.sh bin/altscreen_sup.sh bin/cursor_sup.sh bin/wireless/hooks/rc_local_manage.sh bin/wireless/hooks/wireless_si_runtime.sh; do sh -n "$f"; done
+          for f in install.sh uninstall.sh custom.sh command.sh bin/altscreen_sup.sh bin/cursor_sup.sh bin/wireless/hooks/rc_local_manage.sh bin/wireless/hooks/wireless_si_runtime.sh bin/wireless/mfi_file_config.sh bin/wireless/mfi_file_only/build-qnx.sh bin/wireless/mfi_file_only/build-qnx-inner.sh; do sh -n "$f"; done
+          sh tests/mfi_file_config_test.sh
+          sh tests/mfi_runtime_test.sh
 
       - name: Build the SD card archives
         run: |

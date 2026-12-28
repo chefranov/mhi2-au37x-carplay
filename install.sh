@@ -361,6 +361,10 @@ WL_SI=$APPS/smartphone_integrator
 WL_H=/mnt/app/root/hooks
 WL_SIW=/mnt/app/root/si-wireless
 WL_PAY=$BIN_DIR/wireless
+MFI_CONFIG=$WL_PAY/mfi_file_config.sh
+MFI_SO_DEST=$LIB_DIR/libcarplay_mfi_file.so
+MFI_ID_DIR=$WL_H/mfi
+MFI_ID_ACTIVE=$MFI_ID_DIR/active
 WL_PF="pf.conf pf.ecm0.conf pf.mlan0.conf pf.ppp0.conf"
 WL_BT_STOCK=1846756
 WL_BT_PATCH=btstack
@@ -486,6 +490,8 @@ if [ "$WL" = "1" ]; then
     for f in lib/libcarplay_hook.so lib/librgd_wireless.so si/libsi_adapter.so si/si_startup \
              si/wifi_visible hooks/rc_local_manage.sh hooks/wireless_si_runtime.sh \
              hooks/wireless-daemon hooks/wireless_runtime hooks/wireless_autoconf \
+             mfi_file_config.sh mfi_file_only/libcarplay_mfi_file.so \
+             mfi_file_only/identity/certificate.p7b mfi_file_only/identity/identity.pk8 \
              patch/$WL_BT_PATCH/list patch/$WL_SI_PATCH/list pf/stock-sizes; do
         [ -f "$WL_PAY/$f" ] || { wl_why "missing payload file $WL_PAY/$f"; break; }
     done
@@ -1138,11 +1144,20 @@ wl_mfi_chip() {
     rm -f "$_mo"
 }
 
+# Remove only the file-MFi additions, leaving chefranov's own preload and all
+# stock backups alone.  Used for hardware-chip installs, NO_WIRELESS_CARPLAY
+# and stale files from an earlier wireless install.
+wl_mfi_remove() {
+    sh "$MFI_CONFIG" disable "$CFG" || return 1
+    rm -f "$MFI_SO_DEST" "$MFI_ID_ACTIVE" \
+          "$MFI_ID_DIR/certificate.p7b" "$MFI_ID_DIR/identity.pk8" 2>/dev/null
+    rm -r "$MFI_ID_DIR" 2>/dev/null
+    return 0
+}
+
 wl_mfi_warn() {
-    say "!! WARNING: Apple's authentication chip did not answer."
-    say "!! Wireless CarPlay will not connect without it.  The chip is reached"
-    say "!! through a CarPlay-capable USB module: keep one connected to the MMI"
-    say "!! (no phone in it is needed).  A charge-only USB port has no chip."
+    say "note: Apple's USB-hub authentication chip did not answer."
+    say "ok: wireless CarPlay uses the bundled file-backed MFi identity instead."
 }
 
 if [ "$WL" = "1" ]; then
@@ -1208,12 +1223,34 @@ if [ "$WL" = "1" ]; then
         say "note: could not check that the hotspot announces its name (the MMI did not answer) - not needed if it does"
     fi
 
-    # Only a warning: the module may be plugged in later.
+    # A present chip keeps the existing hardware path.  Only a definite absent
+    # result enables the file identity; an unknown probe never downgrades a
+    # working installation or enables a fallback on a new one.
     wl_mfi_chip
     case "$MFI_CHIP" in
-        present) say "ok: Apple's authentication chip answers" ;;
-        absent)  wl_mfi_warn ;;
-        *)       say "note: could not check for Apple's authentication chip" ;;
+        present)
+            say "ok: Apple's authentication chip answers - hardware MFi stays in use"
+            wl_mfi_remove || die "could not remove the old file-MFi configuration"
+            ;;
+        absent)
+            wl_mfi_warn
+            mkdir -p "$MFI_ID_DIR" || die "could not create $MFI_ID_DIR"
+            put_file "$WL_PAY/mfi_file_only/libcarplay_mfi_file.so" "$MFI_SO_DEST" 755 \
+                || die "copy libcarplay_mfi_file.so failed"
+            put_file "$WL_PAY/mfi_file_only/identity/certificate.p7b" "$MFI_ID_DIR/certificate.p7b" 600 \
+                || die "copy the file-MFi certificate failed"
+            put_file "$WL_PAY/mfi_file_only/identity/identity.pk8" "$MFI_ID_DIR/identity.pk8" 600 \
+                || die "copy the file-MFi key failed"
+            touch "$MFI_ID_ACTIVE" || die "could not activate the file-MFi identity"
+            if ! sh "$MFI_CONFIG" enable "$CFG"; then
+                rm -f "$MFI_ID_ACTIVE"
+                die "could not add file-MFi to the CarPlay child config"
+            fi
+            say "ok: file-MFi library, identity and CarPlay child preload installed"
+            ;;
+        *)
+            say "note: could not check for Apple's authentication chip - existing MFi configuration kept"
+            ;;
     esac
 elif [ "$WIRELESS_CARPLAY" = "0" ] && [ "$WL_INSTALLED" = "1" ]; then
     say ""
@@ -1236,6 +1273,7 @@ elif [ "$WIRELESS_CARPLAY" = "0" ] && [ "$WL_INSTALLED" = "1" ]; then
                 && say "restored /mnt/system/etc/$p" || say "!! could not restore /mnt/system/etc/$p"
         fi
     done
+    wl_mfi_remove || die "could not remove the file-MFi configuration"
     for f in "$WL_PAY"/hooks/*; do rm -f "$WL_H/${f##*/}"; done
     rm -f "$WL_H/conf/dio_manager.json" "$WL_SIW/smartphone_integrator" "$WL_SIW/libsi_adapter.so" \
           "$WL_SIW/wifi_visible" "$LIB_DIR/librgd_wireless.so" "$JARS_DIR/wireless_resume.jar" \
@@ -1243,6 +1281,7 @@ elif [ "$WIRELESS_CARPLAY" = "0" ] && [ "$WL_INSTALLED" = "1" ]; then
     rm -r "$WL_H/conf" "$WL_SIW" 2>/dev/null
     say "ok: removed"
 else
+    wl_mfi_remove || die "could not remove the stale file-MFi configuration"
     rm -f "$JARS_DIR/wireless_resume.jar" "$LIB_DIR/librgd_wireless.so" 2>/dev/null
 fi
 

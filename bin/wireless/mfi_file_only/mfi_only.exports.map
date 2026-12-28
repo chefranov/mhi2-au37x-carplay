@@ -1,0 +1,9 @@
+{
+  global:
+    APSMFiPlatform_CreateSignature;
+    APSMFiPlatform_CopyCertificate;
+    SHA1_Init_compat;
+    SHA1_Update_compat;
+    SHA1_Final_compat;
+  local: *;
+};

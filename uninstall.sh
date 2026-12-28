@@ -15,6 +15,15 @@ LIB_DIR=/mnt/app/eso/hmi/lib
 SO_DEST=$LIB_DIR/libcarplay_hook.so
 CFG=/mnt/system/etc/eso/production/smartphone_integrator.json
 LOG=/tmp/carplay_uninstall.log
+if [ -z "${SRC_DIR:-}" ]; then
+    case $0 in
+        */*) SRC_DIR=${0%/*} ;;
+        *)   SRC_DIR=. ;;
+    esac
+fi
+MFI_CONFIG=$SRC_DIR/bin/wireless/mfi_file_config.sh
+MFI_SO_DEST=$LIB_DIR/libcarplay_mfi_file.so
+MFI_ID_DIR=/mnt/app/root/hooks/mfi
 
 # Route guidance (RGI)
 RGD_SO=$LIB_DIR/librgd_hook.so
@@ -50,6 +59,15 @@ replace_cfg() {
     rm -f "$CFG.new"
     return 1
 }
+
+# Canonicalise a file-MFi preload back to chefranov's own entry before either
+# restoring a backup or running strip_cfg below.  This also upgrades uninstall
+# cleanly from the standalone probes used before the fallback was integrated.
+mfi_disable() {
+    [ -f "$MFI_CONFIG" ] || return 0
+    sh "$MFI_CONFIG" disable "$CFG"
+}
+mfi_disable || say "!! could not remove file-MFi settings before config restore"
 
 # strip_cfg - take our LD_PRELOAD entry off the carplay child's env line,
 # line-based.  Only our entry, never the stock LD_PRELOAD on the other child.
@@ -96,7 +114,10 @@ fi
 # Also after a restore: a backup taken from a config that already carried the
 # hook (added by hand before the first install) puts the hook straight back,
 # and the library it names is deleted below.
-if grep "libcarplay_hook.so" "$CFG" > /dev/null 2>&1; then
+mfi_disable || say "!! could not remove file-MFi settings after config restore"
+if grep -E 'libcarplay_mfi_file.so|CP_MFI_CERT_FILE|CP_MFI_KEY_FILE' "$CFG" > /dev/null 2>&1; then
+    say "!! file-MFi settings remain in $CFG - edit it by hand"
+elif grep "libcarplay_hook.so" "$CFG" > /dev/null 2>&1; then
     strip_cfg && say "LD_PRELOAD removed" \
         || say "!! could not strip LD_PRELOAD automatically - edit $CFG by hand"
 elif [ ! -f "$CFG.orig" ]; then
@@ -146,6 +167,9 @@ if [ -f /mnt/app/carplay_wireless ] || [ -f /mnt/app/carplay_wireless_off ]; the
     rm -r /mnt/persist/carplay/pairing 2>/dev/null
     say "removed: wireless CarPlay"
 fi
+rm -f "$MFI_SO_DEST" "$MFI_ID_DIR/active" "$MFI_ID_DIR/certificate.p7b" \
+      "$MFI_ID_DIR/identity.pk8" 2>/dev/null
+rm -r "$MFI_ID_DIR" 2>/dev/null
 rm -f "$LIB_DIR/librgd_wireless.so" "$JARS_DIR/wireless_resume.jar" "$JARS_DIR/touchpad_widget.jar" \
       /mnt/app/carplay_wireless /mnt/app/carplay_wireless_off /mnt/app/carplay_bt_keep 2>/dev/null
 
