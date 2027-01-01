@@ -8,8 +8,8 @@ page, with a ready-made SD card archive.
 **Firmware**
 
 - **Wireless CarPlay on more cars** (beta, `WIRELESS_CARPLAY`, #99). Works on a car with A3
-  `P3620`, US S3 `P4163`, US RS3 `P4219`, US A3 `P5107`, Q2 `P4206` and Q2 `P5515`. Not tried
-  on a car yet: Q2 `P5154` and Q2 `P5510`.
+  `P3620`, US S3 `P4163`, US RS3 `P4219`, US A3 `P5107`, Q2 `P4206`, Q2 `P5510` and Q2
+  `P5515`. Not tried on a car yet: Q2 `P5154`.
 - **The same firmware** also gets the touchpad cursor, two-finger gestures and the parking
   popup. These are not confirmed on all of it yet.
 - **Q2 CN P1603:** the parking popup beside CarPlay. Confirmed on a car.
