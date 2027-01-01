@@ -3,6 +3,80 @@
 Each release is on the [Releases](https://github.com/chefranov/mhi2-au37x-carplay/releases)
 page, with a ready-made SD card archive.
 
+## v1.2.16 — 2027-01-01
+
+**Firmware**
+
+- **Wireless CarPlay on more cars** (beta, `WIRELESS_CARPLAY`, #99). Works on a car with A3
+  `P3620`, US S3 `P4163`, US RS3 `P4219`, Q2 `P4206` and Q2 `P5515`. Not tried on a car yet:
+  US `P5107`, Q2 `P5154` and Q2 `P5510`.
+- **The same firmware** also gets the touchpad cursor, two-finger gestures and the parking
+  popup. These are not confirmed on all of it yet.
+- **Q2 CN P1603:** the parking popup beside CarPlay. Confirmed on a car.
+- **A charge-only USB port, or no answer from Apple's authentication chip** (#127):
+  wireless CarPlay can use a certificate and key of your own from the SD card. None come
+  with the mod; the README says how they have to be named. Confirmed on a car by
+  [EasyRecoil](https://github.com/EasyRecoil), who also found what was missing (#134).
+
+**Analogue cluster** (#122)
+
+- **Maneuvers work on the analogue cluster too.** The line under the arrow shows the time
+  now and the time left, and a bar counts down the last 200 m before a turn. The 200 m are
+  not tried on a car yet; 150 m worked.
+
+**Route guidance and cluster map**
+
+- **A CarPlay route stops the MMI's own route guidance** (#122). Both could run at once, and
+  folding the screen then ended the CarPlay route.
+- **Hide the street name** and **Reverse the map zoom** (#130): two new rows in the CarPlay
+  settings. The zoom is confirmed on a car, the last fix of the street name is not.
+- **Fill the turn arrow** is a row in the settings now. Not tried on a car yet.
+- **iOS 16 and older:** the car stands in the right place beside the card, in the large and
+  in the Sport view. Confirmed on CN P0817.
+
+**Keys and touchpad**
+
+- **Each console key can open a CarPlay screen of its own** (#133): NAV, MEDIA, TEL, MENU and
+  RADIO, each set to the home screen, Maps, Now Playing, Phone, or CarPlay where you left it.
+  The key also raises the folded screen. Held for about a second, it does what it did before;
+  TEL opens CarPlay either way while the iPhone is in CarPlay. Confirmed on cars.
+- **Scrolling with one finger:** push the pointer past the top or bottom edge and the list
+  scrolls. Confirmed on a car.
+- **Two-finger gestures** are missed less often (#114): fast swipes, a finger the pad loses
+  for a moment, and the first ones after opening a map or a list. Confirmed on cars.
+- **After turning the knob, a tap selects the highlighted item** (with *Tap to click* on).
+  Confirmed on a car.
+
+**Wireless CarPlay**
+
+- **Car's mobile internet** (#120): a new row, off by default. The iPhone uses the MMI's SIM
+  card without switching its Wi-Fi off and on. Confirmed on a car. The first connection
+  after a cold start then waits until the MMI is online, up to about two minutes.
+- **A changed hotspot name or password** reaches the iPhone at once, not one MMI start later
+  (#99). Confirmed on a car.
+- **Music in the cluster:** the progress bar, artist and album stay when only the title
+  changes. Confirmed on CN P0817.
+- **A lost Bluetooth link is restored** while CarPlay runs. On iOS 16 the track, calls and
+  maneuvers in the cluster froze without it. Not tried on a car yet.
+- **Two iPhones** (#139): choosing the other iPhone in the Connection manager works, and
+  switching one off there lets the other one in first. Not tried on a car yet.
+- **The car is called "AUDI MMI"** on the iPhone, not by the name of a manufacturer. Not
+  tried on a car yet.
+
+**Settings and installer**
+
+- **The CarPlay settings are in four groups,** and their entry is the last one in the Options
+  of the Connection manager. Your choices stay. Confirmed on a car.
+- **A Wi-Fi or USB sign** before each phone in the Connection manager. Not tried on a car yet.
+- **An interrupted install or removal of wireless CarPlay** is finished by the next run.
+  Before, a removal cut short could leave changed files behind. Found by
+  [kru5e](https://github.com/kru5e) (#99).
+- **The log says more** about the cluster map, the track and the route: sizes, distances and
+  times, no titles, streets or destinations.
+
+The Wi-Fi and USB signs, opening a CarPlay screen by key and parts of the wireless code are
+based on the work of [LuKa](https://github.com/luka-dev/mib2q-carplay-rgi) (GPL-3.0).
+
 ## v1.2.15 — 2026-12-25
 
 **Firmware**

@@ -252,6 +252,14 @@ case "$TRAIN" in
         else
             say "HMI: /ifs/lsd.jxe is not P5089's (size $(fsize /ifs/lsd.jxe)) - parts made for P5089 only are left out"
         fi ;;
+    # The same on the Q2: P5154 carries P5088's software file for file.
+    MHI2_ER_AU276_P5154*)
+        if [ "$(fsize /ifs/lsd.jxe)" = 60618295 ]; then
+            FW=MHI2_ER_AU276_P5088
+            say "HMI: the same as P5088 - P5088's build of every part"
+        else
+            say "HMI: /ifs/lsd.jxe is not P5088's (size $(fsize /ifs/lsd.jxe)) - parts made for P5088 only are left out"
+        fi ;;
 esac
 
 # ---------------------------------------------------------------- payload
@@ -292,11 +300,12 @@ PDC=1
 PDC_JAR=pdc_hook.jar
 case "$FW" in
     MHI2_ER_AU37[xX]_P5089*|MHI2_ER_AU276_P5088*|MHI2_US_AU37[xX]_P5107*) ;;
-    MHI2_ER_AU276_P5600*|MHI2_US_AU37[xX]_K5512*) PDC_JAR=pdc_hook_p5600.jar ;;
+    MHI2_ER_AU276_P5510*|MHI2_ER_AU276_P5515*|MHI2_ER_AU276_P5600*|MHI2_US_AU37[xX]_K5512*) PDC_JAR=pdc_hook_p5600.jar ;;
     MHI2_CN_AU37[xX]_P0916*|MHI2_CN_AU37[xX]_P1003*) PDC_JAR=pdc_hook_cn-p0916.jar ;;
     MHI2_CN_AU37[xX]_P0817*|MHI2_TW_AU276_P0901*) PDC_JAR=pdc_hook_cn-p0817.jar ;;
     MHI2_CN_AU276_P1215*) PDC_JAR=pdc_hook_q2-cn-p1215.jar ;;
-    MHI2_ER_AU37[xX]_P4203*|MHI2_CN_AU37[xX]_P0727*) PDC_JAR=pdc_hook_a3-p4203.jar ;;
+    MHI2_CN_AU276_P1603*) PDC_JAR=pdc_hook_q2-cn-p1603.jar ;;
+    MHI2_ER_AU37[xX]_P4203*|MHI2_ER_AU276_P4206*|MHI2_US_AU37[xX]_P4163*|MHI2_US_AU37[xX]_P4219*|MHI2_CN_AU37[xX]_P0727*|MHI2_ER_AU37[xX]_P3620*) PDC_JAR=pdc_hook_a3-p4203.jar ;;
     *) PDC=0
        say "parking popup beside CarPlay: not checked on this firmware - left out" ;;
 esac
@@ -309,17 +318,19 @@ fi
 # The touchpad cursor on the CarPlay screen. Installed switched off; the
 # CarPlay settings screen turns it on. Its overlay of the phone-service proxy
 # has to match the stock class: CN builds name the superclass differently and
-# get a jar of their own (so does A3 P4203, which has the CN classes). Only
+# get a jar of their own (so do A3 P4203, Q2 P4206 and US P4163/P4219, which have the CN classes). Only
 # builds whose classes were compared are listed.
 CURSOR=0
 CURSOR_JAR=cursor_hook.jar
 case "$FW" in
-    MHI2_ER_AU37[xX]_P5089*|MHI2_ER_AU276_P5088*|MHI2_ER_AU276_P5600*|\
+    MHI2_ER_AU37[xX]_P5089*|MHI2_ER_AU276_P5088*|MHI2_ER_AU276_P5510*|MHI2_ER_AU276_P5515*|\
+    MHI2_ER_AU276_P5600*|\
     MHI2_US_AU37[xX]_K5512*|MHI2_US_AU37[xX]_P5107*) CURSOR=1 ;;
     MHI2_CN_AU37[xX]_P0817*|MHI2_CN_AU37[xX]_P0916*|MHI2_CN_AU37[xX]_P1003*|MHI2_ER_AU37[xX]_P4203*|\
+    MHI2_ER_AU276_P4206*|MHI2_US_AU37[xX]_P4163*|MHI2_US_AU37[xX]_P4219*|\
     MHI2_CN_AU276_P1215*|MHI2_CN_AU276_P1603*|MHI2_TW_AU276_P0901*)
         CURSOR=1; CURSOR_JAR=cursor_hook_cn.jar ;;
-    MHI2_CN_AU37[xX]_P0727*) CURSOR=1; CURSOR_JAR=cursor_hook_cn0727.jar ;;
+    MHI2_CN_AU37[xX]_P0727*|MHI2_ER_AU37[xX]_P3620*) CURSOR=1; CURSOR_JAR=cursor_hook_cn0727.jar ;;
     *) say "touchpad cursor: not checked on this firmware - left out" ;;
 esac
 if [ "$CURSOR" = "1" ]; then
@@ -329,15 +340,17 @@ if [ "$CURSOR" = "1" ]; then
 fi
 
 # Two-finger drag and pinch on the touchpad: a patch of the stock touchpad
-# widget (VirtualButton), the same class on P5089, US K5512/P5107 and Q2 P5088/P5600; CN
+# widget (VirtualButton), the same class on P5089, US K5512/P5107 and Q2 P5088/P5510/P5515/P5600; CN
 # builds have another and get a jar of their own.
 TOUCHPAD=0
 TOUCHPAD_JAR=touchpad_widget.jar
 case "$FW" in
-    MHI2_ER_AU37[xX]_P5089*|MHI2_ER_AU276_P5088*|MHI2_ER_AU276_P5600*|\
+    MHI2_ER_AU37[xX]_P5089*|MHI2_ER_AU276_P5088*|MHI2_ER_AU276_P5510*|MHI2_ER_AU276_P5515*|\
+    MHI2_ER_AU276_P5600*|\
     MHI2_US_AU37[xX]_K5512*|MHI2_US_AU37[xX]_P5107*) TOUCHPAD=1 ;;
     MHI2_CN_AU37[xX]_P0817*|MHI2_CN_AU37[xX]_P0916*|MHI2_CN_AU37[xX]_P1003*|MHI2_ER_AU37[xX]_P4203*|\
-    MHI2_CN_AU37[xX]_P0727*|MHI2_CN_AU276_P1215*|MHI2_CN_AU276_P1603*|MHI2_TW_AU276_P0901*)
+    MHI2_ER_AU276_P4206*|MHI2_US_AU37[xX]_P4163*|MHI2_US_AU37[xX]_P4219*|\
+    MHI2_CN_AU37[xX]_P0727*|MHI2_ER_AU37[xX]_P3620*|MHI2_CN_AU276_P1215*|MHI2_CN_AU276_P1603*|MHI2_TW_AU276_P0901*)
         TOUCHPAD=1; TOUCHPAD_JAR=touchpad_widget_cn.jar ;;
 esac
 [ -f "$BIN_DIR/$TOUCHPAD_JAR" ] || TOUCHPAD=0
@@ -392,6 +405,12 @@ case "$FW" in
             WL_SI_STOCK=793145; WL_SI_PATCH=smartphone_integrator.793145
         fi
         WL_RESUME_JAR=wireless_resume_cn0727.jar ;;
+    # A3 P3620: CN P0727's source and HMI classes; its integrator is as long as
+    # P0727's but is another file, hence a patch of its own name.
+    MHI2_ER_AU37[xX]_P3620*)
+        WL_BT_STOCK=1865807; WL_BT_PATCH=btstack.1865807
+        WL_SI_STOCK=793137; WL_SI_PATCH=smartphone_integrator.793137-p3620
+        WL_RESUME_JAR=wireless_resume_cn0727.jar ;;
     # Q2 of the Chinese HMI generation: CN P1215 has programs of its own, TW
     # P0901 shares btstack's patch and the resume hook with CN P0817.
     MHI2_CN_AU276_P1215*)
@@ -413,24 +432,52 @@ case "$FW" in
         WL_BT_STOCK=1846436; WL_BT_PATCH=btstack.1846436
         WL_SI_STOCK=806516; WL_SI_PATCH=smartphone_integrator.806516
         WL_RESUME_JAR=wireless_resume_cn0817.jar ;;
+    # Q2 P4206: P4203's classes, libairplay and btstack (its build stamp apart),
+    # an integrator of its own.
+    MHI2_ER_AU276_P4206*)
+        WL_BT_STOCK=1846436; WL_BT_PATCH=btstack.1846436
+        WL_SI_STOCK=806524; WL_SI_PATCH=smartphone_integrator.806524
+        WL_RESUME_JAR=wireless_resume_cn0817.jar ;;
+    # US P4163: P4203's classes and libairplay, btstack and the integrator of
+    # its own (one byte shorter each).
+    MHI2_US_AU37[xX]_P4163*)
+        WL_BT_STOCK=1846435; WL_BT_PATCH=btstack.1846435
+        WL_SI_STOCK=806515; WL_SI_PATCH=smartphone_integrator.806515
+        WL_RESUME_JAR=wireless_resume_cn0817.jar ;;
+    # US P4219: the same classes and libairplay; btstack has P4203's size but
+    # is another file, hence a patch of its own name.
+    MHI2_US_AU37[xX]_P4219*)
+        WL_BT_STOCK=1846436; WL_BT_PATCH=btstack.1846436-us4219
+        WL_SI_STOCK=806540; WL_SI_PATCH=smartphone_integrator.806540-us4219
+        WL_RESUME_JAR=wireless_resume_cn0817.jar ;;
     # Q2 P5600: P5089's HMI classes (the resume hook is P5089's), its own
     # btstack and smartphone_integrator.
     MHI2_ER_AU276_P5600*)
         WL_BT_STOCK=1854449; WL_BT_PATCH=btstack.1854449
         WL_SI_STOCK=813027; WL_SI_PATCH=smartphone_integrator.813027 ;;
     # US K5512: P5089's HMI classes too, btstack and smartphone_integrator of
-    # its own.
-    MHI2_US_AU37[xX]_K5512*)
+    # its own.  Q2 P5515 has the same two programs but for their build stamps.
+    MHI2_US_AU37[xX]_K5512*|MHI2_ER_AU276_P5515*)
         WL_BT_STOCK=1849609; WL_BT_PATCH=btstack.1849609
+        WL_SI_STOCK=811619; WL_SI_PATCH=smartphone_integrator.811619 ;;
+    # Q2 P5510: P5515 with a shorter version string in btstack.
+    MHI2_ER_AU276_P5510*)
+        WL_BT_STOCK=1849601; WL_BT_PATCH=btstack.1849601
         WL_SI_STOCK=811619; WL_SI_PATCH=smartphone_integrator.811619 ;;
     # US P5107: the same, close to P5089.
     MHI2_US_AU37[xX]_P5107*)
         WL_BT_STOCK=1846757; WL_BT_PATCH=btstack.1846757
         WL_SI_STOCK=811749; WL_SI_PATCH=smartphone_integrator.811749 ;;
 esac
+# The markers alone say it is here.  WL_PART is one of them: it stands from
+# before the first program is touched until the last part is in place, so an
+# install cut short is taken for ours by the next run, which can finish it or
+# (NO_WIRELESS_CARPLAY) take it back.
+WL_PART=/mnt/app/carplay_wireless_part
 WL_INSTALLED=0
-[ -f "$WL_SI.carplay-stock" ] && { [ -f /mnt/app/carplay_wireless ] || [ -f /mnt/app/carplay_wireless_off ]; } \
-    && WL_INSTALLED=1
+if [ -f /mnt/app/carplay_wireless ] || [ -f /mnt/app/carplay_wireless_off ] || [ -f "$WL_PART" ]; then
+    WL_INSTALLED=1
+fi
 WL=0
 case "$WIRELESS_CARPLAY" in
     1) WL=1 ;;
@@ -473,10 +520,10 @@ wl_pf() {
 
 if [ "$WL" = "1" ]; then
     case "$FW" in
-        MHI2_ER_AU37[xX]_P5089*|MHI2_ER_AU37[xX]_P4203*|MHI2_ER_AU276_P5088*|MHI2_ER_AU276_P5600*|MHI2_US_AU37[xX]_K5512*|MHI2_US_AU37[xX]_P5107*) ;;
+        MHI2_ER_AU37[xX]_P5089*|MHI2_ER_AU37[xX]_P3620*|MHI2_ER_AU37[xX]_P4203*|MHI2_ER_AU276_P4206*|MHI2_ER_AU276_P5088*|MHI2_ER_AU276_P5510*|MHI2_ER_AU276_P5515*|MHI2_ER_AU276_P5600*|MHI2_US_AU37[xX]_K5512*|MHI2_US_AU37[xX]_P5107*|MHI2_US_AU37[xX]_P4163*|MHI2_US_AU37[xX]_P4219*) ;;
         MHI2_CN_AU37[xX]_P0727*|MHI2_CN_AU37[xX]_P0817*|MHI2_CN_AU37[xX]_P0916*|MHI2_CN_AU37[xX]_P1003*) ;;
         MHI2_CN_AU276_P1215*|MHI2_CN_AU276_P1603*|MHI2_TW_AU276_P0901*) ;;
-        *) wl_why "made for A3 P5089/P5153/P5169/P4203, US K5512/P5107, CN P0727/P0817/P0916/P1003, Q2 P5088/P5600, CN P1215/P1603 and TW P0901 only, this unit runs $TRAIN" ;;
+        *) wl_why "made for A3 P3620/P4203/P5089/P5153/P5169, US K5512/P5107/P4163/P4219, CN P0727/P0817/P0916/P1003, Q2 P4206/P5088/P5154/P5510/P5515/P5600, CN P1215/P1603 and TW P0901 only, this unit runs $TRAIN" ;;
     esac
 fi
 if [ "$WL" = "1" ] && [ "$RGI" = "0" ]; then
@@ -524,7 +571,7 @@ if [ "$WL" = "1" ]; then
 elif [ "$WIRELESS_CARPLAY" = "0" ] && [ "$WL_INSTALLED" = "1" ]; then
     say "wireless CarPlay: will be removed"
 else
-    say "wireless CarPlay: off (WIRELESS_CARPLAY installs it on A3 P5089/P5153/P5169/P4203, US K5512/P5107, CN P0727/P0817/P0916/P1003, Q2 P5088/P5600/CN P1215/CN P1603/TW P0901)"
+    say "wireless CarPlay: off (WIRELESS_CARPLAY installs it on A3 P3620/P4203/P5089/P5153/P5169, US K5512/P5107/P4163/P4219, CN P0727/P0817/P0916/P1003, Q2 P4206/P5088/P5154/P5510/P5515/P5600/CN P1215/CN P1603/TW P0901)"
 fi
 
 if [ ! -f /mnt/app/armle/usr/lib/libiap2client.so.1 ]; then
@@ -736,8 +783,7 @@ is_elf() {
 # reboot.  lsd.sh takes *.jar and *.zip only, so a leftover .new is inert.
 put_file() {
     cp "$1" "$2.new" || { rm -f "$2.new"; return 1; }
-    chmod "$3" "$2.new"
-    mv "$2.new" "$2" || { rm -f "$2.new"; return 1; }
+    chmod "$3" "$2.new" && mv "$2.new" "$2" || { rm -f "$2.new"; return 1; }
 }
 
 say ""
@@ -760,7 +806,7 @@ put_file "$BIN_DIR/coverart_hook.jar" "$JARS_DIR/coverart_hook.jar" 755 || die "
 HOOK_SRC=$BIN_DIR/libcarplay_hook.so
 [ "$WL" = "1" ] && HOOK_SRC=$WL_PAY/lib/libcarplay_hook.so
 cp "$HOOK_SRC" "$SO_DEST.new" || die "copy libcarplay_hook.so failed"
-chmod 755 "$SO_DEST.new"
+chmod 755 "$SO_DEST.new" || die "could not set the mode of $SO_DEST.new"
 mv "$SO_DEST.new" "$SO_DEST" || die "could not put libcarplay_hook.so in place"
 
 # Set the modes explicitly. cp gives whatever the umask and the source
@@ -768,7 +814,8 @@ mv "$SO_DEST.new" "$SO_DEST" || die "could not put libcarplay_hook.so in place"
 # card, which carries no Unix modes at all. Every stock file in the jars
 # directory is world-readable (-rwxrwxrwx root:root), so an unreadable jar
 # would simply be skipped by lsd with no error anywhere.
-chmod 755 "$JARS_DIR/dpad_hook.jar" "$JARS_DIR/coverart_hook.jar" "$SO_DEST"
+chmod 755 "$JARS_DIR/dpad_hook.jar" "$JARS_DIR/coverart_hook.jar" "$SO_DEST" \
+    || die "could not set the modes of the jars and libcarplay_hook.so"
 
 say "ok: $JARS_DIR/dpad_hook.jar"
 say "ok: $JARS_DIR/coverart_hook.jar"
@@ -902,7 +949,7 @@ if [ "$RGI" != "0" ]; then
     say "ok: $RGD_JAR"
 
     cp "$BIN_DIR/librgd_hook.so" "$RGD_SO.new" || die "copy librgd_hook.so failed"
-    chmod 755 "$RGD_SO.new"
+    chmod 755 "$RGD_SO.new" || die "could not set the mode of $RGD_SO.new"
     mv "$RGD_SO.new" "$RGD_SO" || die "could not put librgd_hook.so in place"
     say "ok: $RGD_SO"
 
@@ -910,13 +957,13 @@ if [ "$RGI" != "0" ]; then
     # window of its own that the cluster composites over the head unit's map,
     # and the jar above tells it what to draw.
     cp "$BIN_DIR/maneuver_render" "$RENDER.new" || die "copy maneuver_render failed"
-    chmod 755 "$RENDER.new"
+    chmod 755 "$RENDER.new" || die "could not set the mode of $RENDER.new"
     mv "$RENDER.new" "$RENDER" || die "could not put maneuver_render in place"
     say "ok: $RENDER"
 
     cp "$BIN_DIR/flag_atlas.rgba" "$ATLAS" || die "copy flag_atlas.rgba failed"
     cp "$BIN_DIR/rgd_blank.png" "$BLANK" || die "copy rgd_blank.png failed"
-    chmod 644 "$ATLAS" "$BLANK"
+    chmod 644 "$ATLAS" "$BLANK" || die "could not set the modes of the pictures"
     say "ok: $ATLAS"
     # A fully transparent bitmap. The HMI creates the overlay displayable from
     # it before the renderer has drawn anything; with no readable bitmap there
@@ -931,7 +978,7 @@ if [ "$RGI" != "0" ]; then
     for s in $SHADERS; do
         cp "$BIN_DIR/shaders/$s.bin" "$SHADER_DIR/$s.bin" || die "copy $s.bin failed"
     done
-    chmod 644 "$SHADER_DIR"/*.bin 2>/dev/null
+    chmod 644 "$SHADER_DIR"/*.bin || die "could not set the modes in $SHADER_DIR"
     say "ok: $SHADER_DIR"
 
     # The supervisor keeps exactly one renderer alive. Started by the shim
@@ -976,7 +1023,7 @@ while [ ! -f /mnt/app/rgd_disable ]; do
 done
 rm -f "$LOCK"
 SUP
-    chmod 755 "$SUPERVISOR.new"
+    chmod 755 "$SUPERVISOR.new" || die "could not set the mode of $SUPERVISOR.new"
     mv "$SUPERVISOR.new" "$SUPERVISOR" || die "could not install $SUPERVISOR"
     say "ok: $SUPERVISOR"
 
@@ -1036,7 +1083,7 @@ if [ ! -f /mnt/app/rgd_disable ]; then
 fi
 exec /mnt/app/armle/usr/sbin/rgd_real/mm-ipod "$@"
 SHIM
-    chmod 755 "$SBIN/mm-ipod.new"
+    chmod 755 "$SBIN/mm-ipod.new" || die "could not set the mode of $SBIN/mm-ipod.new"
     mv "$SBIN/mm-ipod.new" "$SBIN/mm-ipod" || die "could not install the shim"
     say "ok: $SBIN/mm-ipod (shim)"
 fi
@@ -1046,12 +1093,12 @@ if [ "$ALTSCREEN" != "0" ]; then
     say ""
     say "--- CarPlay map in the cluster ---"
     cp "$BIN_DIR/altscreen_render" "$ALT_RENDER.new" || die "copy altscreen_render failed"
-    chmod 755 "$ALT_RENDER.new"
+    chmod 755 "$ALT_RENDER.new" || die "could not set the mode of $ALT_RENDER.new"
     mv "$ALT_RENDER.new" "$ALT_RENDER" || die "could not put altscreen_render in place"
     say "ok: $ALT_RENDER"
 
     cp "$BIN_DIR/altscreen_sup.sh" "$ALT_SUP.new" || die "copy altscreen_sup.sh failed"
-    chmod 755 "$ALT_SUP.new"
+    chmod 755 "$ALT_SUP.new" || die "could not set the mode of $ALT_SUP.new"
     mv "$ALT_SUP.new" "$ALT_SUP" || die "could not put altscreen_sup.sh in place"
     say "ok: $ALT_SUP"
 
@@ -1059,7 +1106,7 @@ if [ "$ALTSCREEN" != "0" ]; then
     for s in $ALT_SHADERS; do
         cp "$BIN_DIR/altscreen_shaders/$s.bin" "$ALT_SHADER_DIR/$s.bin" || die "copy $s.bin failed"
     done
-    chmod 644 "$ALT_SHADER_DIR"/*.bin 2>/dev/null
+    chmod 644 "$ALT_SHADER_DIR"/*.bin || die "could not set the modes in $ALT_SHADER_DIR"
     say "ok: $ALT_SHADER_DIR"
 
     touch "$ALT_ON" || die "could not create $ALT_ON"
@@ -1096,8 +1143,7 @@ wl_build() {
         dd if="$_d/$_o.bin" of="$3.new" bs=1 seek="$_o" conv=notrunc 2>/dev/null || { rm -f "$3.new"; return 1; }
     done < "$_d/list"
     [ "$(fsize "$3.new")" = "$_ps" ] || { rm -f "$3.new"; return 1; }
-    chmod 755 "$3.new"
-    mv "$3.new" "$3" || { rm -f "$3.new"; return 1; }
+    chmod 755 "$3.new" && mv "$3.new" "$3" || { rm -f "$3.new"; return 1; }
 }
 
 # wl_keep_stock FILE STOCK_SIZE - FILE.carplay-stock holds the stock file.
@@ -1138,6 +1184,38 @@ wl_mfi_chip() {
     rm -f "$_mo"
 }
 
+# wl_mfi_files - a car without the chip can authenticate with a certificate
+# and key of the owner's, put on the card as mod/carplay/mfi/certificate.p7b and
+# identity.pk8.  None come with the mod.  The daemon checks that they are a
+# pair before anything uses them.  MFI_FILES=1: they are in place.
+WL_MFI=$WL_H/mfi
+MFI_FILES=0
+wl_mfi_files() {
+    if [ -f "$SRC_DIR/mfi/certificate.p7b" ] && [ -f "$SRC_DIR/mfi/identity.pk8" ]; then
+        rm -r "$WL_MFI.new" 2>/dev/null
+        mkdir -p "$WL_MFI.new" && chmod 700 "$WL_MFI.new" \
+            && put_file "$SRC_DIR/mfi/certificate.p7b" "$WL_MFI.new/certificate.p7b" 600 \
+            && put_file "$SRC_DIR/mfi/identity.pk8" "$WL_MFI.new/identity.pk8" 600 \
+            || { rm -r "$WL_MFI.new" 2>/dev/null; say "!! could not copy the authentication files"; return 1; }
+        _mo=/tmp/carplay_mfi_check.txt
+        on -f mmx sh -c "LD_LIBRARY_PATH=/lib:/mnt/app/root/lib-target:/eso/lib:/mnt/app/usr/lib:/mnt/app/armle/lib:/mnt/app/armle/lib/dll:/mnt/app/armle/usr/lib; CP_MFI_CERT_FILE=$WL_MFI.new/certificate.p7b; CP_MFI_KEY_FILE=$WL_MFI.new/identity.pk8; export LD_LIBRARY_PATH CP_MFI_CERT_FILE CP_MFI_KEY_FILE; exec $WL_H/wireless-daemon --check-mfi" \
+            > "$_mo" 2>&1
+        cat "$_mo" >> "$LOG" 2>/dev/null
+        if grep -q "mfi-check. valid" "$_mo"; then
+            rm -r "$WL_MFI" 2>/dev/null
+            mv "$WL_MFI.new" "$WL_MFI" || { say "!! could not put the authentication files in place"; return 1; }
+            say "ok: authentication files from the card installed"
+        else
+            rm -r "$WL_MFI.new" 2>/dev/null
+            say "!! the authentication files in mod/carplay/mfi are not a valid pair - not installed"
+        fi
+        rm -f "$_mo"
+    elif [ -f "$SRC_DIR/mfi/certificate.p7b" ] || [ -f "$SRC_DIR/mfi/identity.pk8" ]; then
+        say "!! mod/carplay/mfi needs both certificate.p7b and identity.pk8 - not installed"
+    fi
+    [ -f "$WL_MFI/certificate.p7b" ] && [ -f "$WL_MFI/identity.pk8" ] && MFI_FILES=1
+}
+
 wl_mfi_warn() {
     say "!! WARNING: Apple's authentication chip did not answer."
     say "!! Wireless CarPlay will not connect without it.  The chip is reached"
@@ -1148,8 +1226,11 @@ wl_mfi_warn() {
 if [ "$WL" = "1" ]; then
     say ""
     say "--- wireless CarPlay ---"
+    touch "$WL_PART" || die "could not create $WL_PART"
+    sync
     wl_keep_stock "$WL_BT" "$WL_BT_STOCK" || die "could not keep the stock btstack aside"
     wl_keep_stock "$WL_SI" "$WL_SI_STOCK" || die "could not keep the stock smartphone_integrator aside"
+    sync
     say "ok: stock copies $WL_BT.carplay-stock, $WL_SI.carplay-stock"
 
     mkdir -p "$WL_H/conf" "$WL_SIW" || die "could not create $WL_H and $WL_SIW"
@@ -1164,11 +1245,13 @@ if [ "$WL" = "1" ]; then
 
     # The daemon wants iap2.accessoryIdentification.displayName, which the
     # stock dio_manager.json lacks; it reads a copy with the field added.  CN
-    # P0727 has no accessoryIdentification at all: the whole block, with the
-    # manufacturer the other CN builds name.
+    # P0727 and A3 P3620 have no accessoryIdentification at all: the whole
+    # block, with the manufacturer the later builds of their region name.
     WL_ID='s/"accessoryIdentification":{/"accessoryIdentification":{ "displayName":"AUDI MMI",/'
+    WL_MAKER=AISIN; WL_VER=MHI2_CN_AU37x_P0727
+    case "$FW" in MHI2_ER_AU37[xX]_P3620*) WL_MAKER=HARMAN; WL_VER=MHI2_ER_AU37x_P3620 ;; esac
     grep -q accessoryIdentification /etc/eso/production/dio_manager.json || \
-        WL_ID='s/"iap2":{/"iap2":{ "accessoryIdentification":{ "displayName":"AUDI MMI", "manufacturer":"AISIN", "firmwareVersion":"MHI2_CN_AU37x_P0727" },/'
+        WL_ID='s/"iap2":{/"iap2":{ "accessoryIdentification":{ "displayName":"AUDI MMI", "manufacturer":"'"$WL_MAKER"'", "firmwareVersion":"'"$WL_VER"'" },/'
     LD_LIBRARY_PATH=/mnt/app/armle/lib:/mnt/app/armle/usr/lib /mnt/app/armle/usr/bin/sed "$WL_ID" \
         /etc/eso/production/dio_manager.json > "$WL_H/conf/dio_manager.json.new" \
         && grep -q displayName "$WL_H/conf/dio_manager.json.new" \
@@ -1199,6 +1282,7 @@ if [ "$WL" = "1" ]; then
     PATH=$PATH:/mnt/app/armle/usr/bin sh "$WL_H/rc_local_manage.sh" install \
         /mnt/app/root/rc.local /mnt/system/etc/boot/boot.sh >> "$LOG" 2>&1 \
         || die "could not add the start line to /mnt/system/etc/boot/boot.sh"
+    rm -f "$WL_PART" || die "could not remove $WL_PART"
     say "ok: firewall profiles and the start line in boot.sh (stock copies *.carplay-stock)"
 
     # The hotspot has to announce its name for the phone to find it.  Not fatal.
@@ -1211,9 +1295,23 @@ if [ "$WL" = "1" ]; then
     # Only a warning: the module may be plugged in later.
     wl_mfi_chip
     case "$MFI_CHIP" in
-        present) say "ok: Apple's authentication chip answers" ;;
-        absent)  wl_mfi_warn ;;
-        *)       say "note: could not check for Apple's authentication chip" ;;
+        present)
+            say "ok: Apple's authentication chip answers"
+            # The chip is the better one: files of an earlier install go.
+            [ -d "$WL_MFI" ] && rm -r "$WL_MFI" 2>/dev/null
+            [ -d "$SRC_DIR/mfi" ] && say "note: mod/carplay/mfi on the card is not needed, the chip is used"
+            ;;
+        absent)
+            wl_mfi_files
+            if [ "$MFI_FILES" = "1" ]; then
+                say "ok: no authentication chip in this car, wireless CarPlay uses the installed files"
+            else
+                wl_mfi_warn
+            fi
+            ;;
+        *)  say "note: could not check for Apple's authentication chip"
+            [ -d "$SRC_DIR/mfi" ] && say "note: mod/carplay/mfi was left alone for that reason - run the install again"
+            ;;
     esac
 elif [ "$WIRELESS_CARPLAY" = "0" ] && [ "$WL_INSTALLED" = "1" ]; then
     say ""
@@ -1225,22 +1323,36 @@ elif [ "$WIRELESS_CARPLAY" = "0" ] && [ "$WL_INSTALLED" = "1" ]; then
                 && say "restored $f" || die "could not restore $f"
         fi
     done
-    if [ -x "$WL_H/rc_local_manage.sh" ]; then
+    # What cannot be put back now keeps the markers and the hooks, so that the
+    # next run goes on from here.
+    WL_LEFT=0
+    if [ -f "$WL_H/rc_local_manage.sh" ]; then
         PATH=$PATH:/mnt/app/armle/usr/bin sh "$WL_H/rc_local_manage.sh" rollback \
             /mnt/app/root/rc.local /mnt/system/etc/boot/boot.sh >> "$LOG" 2>&1 \
-            && say "restored /mnt/system/etc/boot/boot.sh" || say "!! could not restore boot.sh - see the log"
+            && say "restored /mnt/system/etc/boot/boot.sh" \
+            || { WL_LEFT=1; say "!! could not restore boot.sh - see the log"; }
     fi
     for p in $WL_PF; do
         if [ -f "/mnt/system/etc/$p.carplay-stock" ]; then
-            cp -p "/mnt/system/etc/$p.carplay-stock" "/mnt/system/etc/$p" && rm -f "/mnt/system/etc/$p.carplay-stock" \
-                && say "restored /mnt/system/etc/$p" || say "!! could not restore /mnt/system/etc/$p"
+            cp -p "/mnt/system/etc/$p.carplay-stock" "/mnt/system/etc/$p.new" \
+                && mv "/mnt/system/etc/$p.new" "/mnt/system/etc/$p" && rm -f "/mnt/system/etc/$p.carplay-stock" \
+                && say "restored /mnt/system/etc/$p" \
+                || { WL_LEFT=1; rm -f "/mnt/system/etc/$p.new"; say "!! could not restore /mnt/system/etc/$p"; }
         fi
     done
-    for f in "$WL_PAY"/hooks/*; do rm -f "$WL_H/${f##*/}"; done
+    [ "$WL_LEFT" = "0" ] || die "wireless CarPlay is not fully removed - run this again with NO_WIRELESS_CARPLAY"
+    # The *.new ones are half-written files an interrupted run left.
+    for f in "$WL_PAY"/hooks/*; do rm -f "$WL_H/${f##*/}" "$WL_H/${f##*/}.new"; done
+    for p in $WL_PF; do rm -f "/mnt/system/etc/$p.new" "/mnt/system/etc/$p.carplay-stock.new"; done
+    rm -f "$WL_BT.new" "$WL_BT.carplay-stock.new" "$WL_SI.new" "$WL_SI.carplay-stock.new" \
+          "$LIB_DIR/librgd_wireless.so.new" "$JARS_DIR/wireless_resume.jar.new"
+    rm -r "$WL_H/mfi" 2>/dev/null
     rm -f "$WL_H/conf/dio_manager.json" "$WL_SIW/smartphone_integrator" "$WL_SIW/libsi_adapter.so" \
           "$WL_SIW/wifi_visible" "$LIB_DIR/librgd_wireless.so" "$JARS_DIR/wireless_resume.jar" \
-          /mnt/app/carplay_wireless /mnt/app/carplay_wireless_off /mnt/app/carplay_bt_keep 2>/dev/null
+          /mnt/app/carplay_wireless /mnt/app/carplay_wireless_off /mnt/app/carplay_car_internet \
+      /mnt/persist/carplay/wifi_internet /mnt/app/carplay_bt_keep 2>/dev/null
     rm -r "$WL_H/conf" "$WL_SIW" 2>/dev/null
+    rm -f "$WL_PART"
     say "ok: removed"
 else
     rm -f "$JARS_DIR/wireless_resume.jar" "$LIB_DIR/librgd_wireless.so" 2>/dev/null
@@ -1353,7 +1465,7 @@ if [ "$ALTSCREEN" != "0" ]; then
     say "press of the left steering-wheel roller swaps it for the stock map and"
     say "back; the choice is kept."
 fi
-if [ "$MFI_CHIP" = "absent" ]; then
+if [ "$MFI_CHIP" = "absent" ] && [ "$MFI_FILES" = "0" ]; then
     say ""
     wl_mfi_warn
 fi

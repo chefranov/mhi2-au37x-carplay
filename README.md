@@ -17,20 +17,25 @@ CarPlay additions for Audi MHI2 head units on the **`MHI2_ER_AU37x`** train:
   the arrow, the distance, the street and lane guidance, drawn live in 3D.
 - **Cover art** — CarPlay album artwork on the cluster's now-playing widget.
 - **Touchpad → D-pad** — the MMI touchpad navigates CarPlay menus.
-- **Maneuver arrow** fills blue as the turn gets closer. For the plain arrow:
-  `touch /mnt/app/rgd_no_arrow_fill` and reboot.
+- **Maneuver arrow** fills blue as the turn gets closer; the CarPlay settings switch to a
+  plain arrow.
+- **Analogue cluster** — the maneuvers work there too, with the time left and a bar for the
+  last 200 m. The CarPlay map needs the Virtual Cockpit.
 - **Phone tab in the cluster** — CarPlay calls in the cluster's phone tab as with a
   Bluetooth phone: caller, call state and timer, accept, end, hold, mute, recents and
   favourites, signal and carrier. The **Tel** key and the phone menu go straight to
   CarPlay, and a **short press of the voice key** starts Siri.
-- **Wireless CarPlay** (beta, opt-in; A3 on P5089/P5153/P5169, P4203 and US K5512, Q2 on P5088 and P5600, Chinese and Taiwanese firmware listed below) — the iPhone connects over the MMI's
+- **Console keys** — NAV, MEDIA, TEL, MENU and RADIO can each open a CarPlay screen of their
+  own: home, Maps, Now Playing or Phone.
+- **Wireless CarPlay** (beta, opt-in; on the [firmware listed below](#wireless-carplay)) — the iPhone connects over the MMI's
   own Wi-Fi hotspot, no cable and no adapter. The cluster map, route guidance, cover art,
   the phone tab and Siri work over it too.
 - **Parking sensors over CarPlay** — the side sensors open their small popup beside
   CarPlay instead of taking the whole screen. Off by default; switched on in the CarPlay
   settings, on the firmware it was checked against.
 - **Touchpad cursor** — a pointer on the CarPlay screen driven by the touchpad, with
-  two-finger drag and pinch, and a click by tapping the pad if you like. Off by default;
+  two-finger drag and pinch, scrolling at the screen's edge, and a click by tapping the pad
+  if you like. Off by default;
   switched on in the CarPlay settings.
 
 Prebuilt binaries, installed from an M.I.B. SD card or over a network cable.
@@ -132,17 +137,25 @@ Step by step, and what gets changed on the unit:
 
 | Row | Default | Takes effect |
 |---|---|---|
+| ***Instrument cluster*** | | |
 | Maneuvers in the cluster (off: the cluster map without route guidance) | on | after reconnecting the iPhone |
+| Fill the turn arrow (it turns blue as the turn gets closer) | on | at once |
 | Arrival time first (the line under the maneuver) | off | at the next maneuver |
 | CarPlay map in the cluster | on | at once |
 | Maneuver card — its place on the large cluster map | left | at once |
+| Hide the street name (on the CarPlay map when there is no route) | off | at once |
+| Reverse the map zoom (roller forward zooms the CarPlay map in) | off | at once |
 | Map for wireless adapters (for an adapter that does not ask for the cluster map) | off | after reconnecting |
 | CarPlay calls in the cluster | on | after reconnecting the iPhone |
-| Parking aid over CarPlay (on firmware it was checked against) | off | after an MMI restart |
+| ***Keys and touchpad*** | | |
 | Touchpad cursor | off | after an MMI restart |
 | Tap to click — a double or single tap on the touchpad clicks at the pointer | off | at once |
-| Wireless CarPlay (when installed) | on | after an MMI restart |
-| Console key that opens CarPlay besides TEL: TEL (only), NAV, MEDIA, RADIO or MENU | TEL | at once |
+| NAV, MEDIA, TEL, MENU, RADIO — what a short press opens: the home screen, Maps, Now Playing, Phone, or CarPlay where you left it | off | at once |
+| ***Wireless CarPlay*** (when installed) | | |
+| Wireless CarPlay | on | after an MMI restart |
+| Car's mobile internet (the iPhone uses the MMI's SIM card) | off | after an MMI restart |
+| ***Other*** | | |
+| Parking aid over CarPlay (on firmware it was checked against) | off | after an MMI restart |
 | Copy logs to SD card (for a bug report; they can contain phone numbers and contact names); grey while no card is inserted | — | at once, into `carplay_logs/` on the card |
 
 - **Cluster map**: comes up with the phone, after a short intro. A **long press of the
@@ -152,6 +165,10 @@ Step by step, and what gets changed on the unit:
   swaps the line under the maneuver between the next street and the arrival time with
   the time left. Off without uninstalling: `touch /mnt/app/rgd_disable` and reboot;
   delete the file to turn it back on.
+- **Console keys**: a key set to CarPlay also raises the folded screen. Hold it for about a
+  second for its usual function. TEL opens CarPlay either way while the iPhone is in CarPlay.
+- **Touchpad cursor**: push the pointer past the top or bottom edge to scroll. After turning
+  the knob, a tap selects the highlighted item (with *Tap to click* on).
 - **Phone tab in the cluster**: with CarPlay it shows the iPhone's calls, recents and
   favourites.
 - **Siri**: a short press of the voice key on the steering wheel; a long press works as
@@ -166,13 +183,18 @@ Step by step, and what gets changed on the unit:
 Beta, installed on request (`WIRELESS_CARPLAY`), on:
 
 - A3: `MHI2_ER_AU37x_P5089` (and `P5153`/`P5169`, the same software under a later
-  label), `MHI2_ER_AU37x_P4203`, `MHI2_US_AU37x_K5512`, `MHI2_CN_AU37x_P0727`,
-  `MHI2_CN_AU37x_P0817`, `MHI2_CN_AU37x_P0916`, `MHI2_CN_AU37x_P1003`;
-- Q2: `MHI2_ER_AU276_P5088`, `MHI2_ER_AU276_P5600`, `MHI2_CN_AU276_P1215`,
-  `MHI2_CN_AU276_P1603`, `MHI2_TW_AU276_P0901`.
+  label), `MHI2_ER_AU37x_P4203`, `MHI2_ER_AU37x_P3620`, `MHI2_US_AU37x_K5512`,
+  `MHI2_US_AU37x_P5107`, `MHI2_US_AU37x_P4163`, `MHI2_US_AU37x_P4219`,
+  `MHI2_CN_AU37x_P0727`, `MHI2_CN_AU37x_P0817`, `MHI2_CN_AU37x_P0916`,
+  `MHI2_CN_AU37x_P1003`;
+- Q2: `MHI2_ER_AU276_P5088` (and `P5154`, the same software under a later label),
+  `MHI2_ER_AU276_P5600`, `MHI2_ER_AU276_P5515`, `MHI2_ER_AU276_P5510`,
+  `MHI2_ER_AU276_P4206`, `MHI2_CN_AU276_P1215`, `MHI2_CN_AU276_P1603`,
+  `MHI2_TW_AU276_P0901`.
 
-Tried on a car so far: P5089, P4203, US K5512, CN P0727, CN P0817, TW P0901 and CN P1215. Other firmware needs its own patch:
-see [#99](https://github.com/chefranov/mhi2-au37x-carplay/issues/99) if you can help.
+Tried on a car so far: A3 P5089, P5153, P4203, P3620, US K5512, P4163 and P4219, CN P0727,
+P0817 and P1003, Q2 P4206, P5515, CN P1215 and P1603, TW P0901. Other firmware needs its
+own patch: see [#99](https://github.com/chefranov/mhi2-au37x-carplay/issues/99) if you can help.
 
 - **A CarPlay-capable USB module has to stay connected to the MMI.** The MMI reaches
   Apple's authentication chip through that module's USB hub, and wireless CarPlay needs
@@ -180,6 +202,11 @@ see [#99](https://github.com/chefranov/mhi2-au37x-carplay/issues/99) if you can 
   it can stay hidden, and no phone has to be plugged into it
   ([#127](https://github.com/chefranov/mhi2-au37x-carplay/issues/127)). The installer
   warns if the chip does not answer.
+- **Without the chip**, wireless CarPlay can use an authentication certificate and key of
+  your own. The mod comes with none, and we can't supply them. Before installing, put both
+  on the card: `mod/carplay/mfi/certificate.p7b` (the certificate, X.509 or PKCS#7) and
+  `mod/carplay/mfi/identity.pk8` (its private key, PKCS#8), both in DER. The installer
+  checks that they are a pair and uses them only if the chip does not answer.
 - **Switch the MMI's Wi-Fi hotspot on** and leave it on its 2.4 GHz band. The iPhone
   joins it by itself; the hotspot's name and password are in the MMI's Wi-Fi menu.
 - **Pair the iPhone with the MMI over Bluetooth** as usual. The phone then offers
@@ -224,6 +251,8 @@ This project is free and stays free. Donations are optional and don't change wha
 - [emotional-lau](https://github.com/emotional-lau/Audi-MHI2-Wireless-CarPlay) — the
   idea behind steady wireless audio: a short stock buffer fed by its play position.
 - [hsravat-4590](https://github.com/hsravat-4590) — tap to click on the touchpad (#114).
+- [EasyRecoil](https://github.com/EasyRecoil) — wireless CarPlay in a car without Apple's
+  authentication chip (#134).
 - [Mich795](https://github.com/Mich795) — cover-art fixes from a version of their own.
 - [aberbic](https://github.com/aberbic/Audi-MHI2-Virtual-Cockpit-Altscreen-CarPlay-AndroidAuto)
   — the hardware-decoder layer setup that lit the cluster map.

@@ -59,19 +59,8 @@ if [ -x "$H/wireless_autoconf" ]; then
         if [ -r "$CP_ENV" ] && ! grep -q 'MHI2Q_CP_' "$CP_ENV" 2>/dev/null; then
             # Start daemon immediately at cold boot from cached wireless_carplay.env
             # so btstack graft accepts early RFCOMM while /tmp/uaputl.cfg is still pending;
-            # keep retrying in background until AP finishes starting or reports disabled.
-            (
-                _i=0
-                while [ "$_i" -lt 30 ]; do
-                    sleep "${CP_AUTOCONF_RETRY_SECONDS:-3}"
-                    _bg_rc=0
-                    "$H/wireless_autoconf" --output "$CP_ENV" || _bg_rc=$?
-                    case "$_bg_rc" in
-                        0|76|78) break ;;
-                    esac
-                    _i=$((_i + 1))
-                done
-            ) >/dev/null 2>&1 &
+            # hotspot_watch below corrects the file once the AP is up.
+            :
         else
             sleep "${CP_WIFI_WAIT_SECONDS:-3}"
             exit 75
@@ -82,6 +71,9 @@ if [ -x "$H/wireless_autoconf" ]; then
 fi
 [ -r "$CP_ENV" ] || exit 78
 . "$CP_ENV" || exit 78
+# The daemon reads the hotspot's name and password from this file again before
+# it gives them to the phone (tools/wireless/daemon-hotspot-refresh.patch).
+export CP_ENV_FILE="$CP_ENV"
 # Luka's -2 release moved the fixed settings out of wireless_autoconf into a
 # carplay.env we do not install.  The daemon refuses to start without this one,
 # and the first boot hides it: the env file of the older kit still has the port,
@@ -97,6 +89,14 @@ if [ -d /ramdisk/var/run ] && [ -w /ramdisk/var/run ]; then
     export CARPLAY_DIO_WIRED_PRIORITY_LOCK=${CARPLAY_DIO_WIRED_PRIORITY_LOCK:-/ramdisk/var/run/.carplay_dio_wired_priority.lock}
 fi
 [ -x "$H/wireless-daemon" ] && [ -x "$H/wireless_runtime" ] || exit 78
+# A car without Apple's authentication chip: the owner's own files, put here by
+# install.sh.  The hook in dio_manager looks at the same place (mfi_file.c).
+if [ -r "$H/mfi/certificate.p7b" ] && [ -r "$H/mfi/identity.pk8" ]; then
+    export CP_MFI_CERT_FILE="$H/mfi/certificate.p7b" CP_MFI_KEY_FILE="$H/mfi/identity.pk8"
+fi
+# The car's name on the phone.  Left out, the daemon gives the manufacturer from
+# dio_manager.json, "AISIN" on the CN units (#120).
+export CP_VEHICLE_DISPLAY_NAME="${CP_VEHICLE_DISPLAY_NAME:-AUDI MMI}"
 "$H/wireless-daemon" --check-config || exit 78
 # Low-latency QNX TCP stack tuning for Wireless CarPlay video streams (110/111):
 # stock delack_ticks=23 (~193 ms at hz=119) + ack_on_push=0 stalls iOS AirPlay
@@ -119,4 +119,29 @@ RSUP=/mnt/app/eso/hmi/lib/rgd_render_sup.sh
 # all: opt-in, by the same marker as over the cable (dest_hook.c).  Luka's
 # daemon has it on unless told otherwise.
 [ -f /mnt/app/rgd_dest ] || export IAP2_DESTINATION_SHARING=0
+# Keep the env file in step with the hotspot: at a cold boot the AP comes up
+# after the daemon, and its password can be changed in the MMI at any time.  A
+# phone given the old one joins and drops off after 6 s, over and over (#99,
+# P4163).  rc 75 is "not yet" and 78 "the new password is not in the database
+# yet"; both are tried again.  $$ is the runtime below: the watch ends with it.
+hotspot_watch() {
+    _seen=; _try=0; _said=
+    while kill -0 $$ 2>/dev/null; do
+        _cfg=$(cat /tmp/uaputl.cfg 2>/dev/null)
+        [ "$_cfg" = "$_seen" ] || { _seen=$_cfg; _try=30; }
+        if [ "$_try" -gt 0 ]; then
+            _try=$((_try - 1))
+            _rc=0
+            _msg=$("$H/wireless_autoconf" --output "$CP_ENV" 2>&1) || _rc=$?
+            case "$_rc" in
+                0) _try=0; _said=; echo "[hotspot-watch] settings checked" ;;
+                76) _try=0 ;;
+                75) ;;
+                *) [ "$_said" = "$_rc" ] || echo "[hotspot-watch] rc=$_rc $_msg"; _said=$_rc ;;
+            esac
+        fi
+        if [ "$_try" -gt 0 ]; then sleep 3; else sleep 10; fi
+    done
+}
+[ ! -x "$H/wireless_autoconf" ] || hotspot_watch </dev/null &
 exec "$H/wireless_runtime" "$H/wireless-daemon"

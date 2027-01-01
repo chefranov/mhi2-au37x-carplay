@@ -112,33 +112,51 @@ put_back() {
 }
 APPS=/mnt/app/eso/bin/apps
 WL_H=/mnt/app/root/hooks
-if [ -f /mnt/app/carplay_wireless ] || [ -f /mnt/app/carplay_wireless_off ]; then
+# 1: something of it could not be put back.  Its markers, hooks and stock copies
+# stay then, so that the next run goes on from here.
+WL_LEFT=0
+# carplay_wireless_part: an install of it that was cut short.
+WL_WAS=0
+if [ -f /mnt/app/carplay_wireless ] || [ -f /mnt/app/carplay_wireless_off ] || [ -f /mnt/app/carplay_wireless_part ]; then
+    WL_WAS=1
     say ""
     say "--- wireless CarPlay ---"
     for f in "$APPS/btstack" "$APPS/smartphone_integrator"; do
         if [ -f "$f.carplay-stock" ]; then
             put_back "$f.carplay-stock" "$f" && rm -f "$f.carplay-stock" \
-                && say "restored $f" || say "!! could not restore $f - copy $f.carplay-stock over it by hand"
+                && say "restored $f" || { WL_LEFT=1; say "!! could not restore $f"; }
         fi
     done
     if [ -f "$WL_H/rc_local_manage.sh" ]; then
         PATH=$PATH:/mnt/app/armle/usr/bin sh "$WL_H/rc_local_manage.sh" rollback \
             /mnt/app/root/rc.local /mnt/system/etc/boot/boot.sh >> "$LOG" 2>&1 \
             && say "restored /mnt/system/etc/boot/boot.sh" \
-            || say "!! could not restore boot.sh - see $LOG"
+            || { WL_LEFT=1; say "!! could not restore boot.sh - see $LOG"; }
     fi
     for p in pf.conf pf.ecm0.conf pf.mlan0.conf pf.ppp0.conf; do
         if [ -f "/mnt/system/etc/$p.carplay-stock" ]; then
-            cp -p "/mnt/system/etc/$p.carplay-stock" "/mnt/system/etc/$p" \
+            cp -p "/mnt/system/etc/$p.carplay-stock" "/mnt/system/etc/$p.new" \
+                && mv "/mnt/system/etc/$p.new" "/mnt/system/etc/$p" \
                 && rm -f "/mnt/system/etc/$p.carplay-stock" \
-                && say "restored /mnt/system/etc/$p" || say "!! could not restore /mnt/system/etc/$p"
+                && say "restored /mnt/system/etc/$p" \
+                || { WL_LEFT=1; rm -f "/mnt/system/etc/$p.new"; say "!! could not restore /mnt/system/etc/$p"; }
         fi
     done
+fi
+if [ "$WL_LEFT" = "0" ] && [ "$WL_WAS" = "1" ]; then
     for n in dio_owner_exec mdns_probe rc_local_manage.sh wireless-daemon wireless_autoconf \
              wireless_runtime wireless_si_runtime.sh conf/dio_manager.json; do
-        rm -f "$WL_H/$n"
+        rm -f "$WL_H/$n" "$WL_H/$n.new"
     done
+    # Half-written files an interrupted run left.
+    for f in "$APPS/btstack" "$APPS/smartphone_integrator" /mnt/system/etc/pf.conf \
+             /mnt/system/etc/pf.ecm0.conf /mnt/system/etc/pf.mlan0.conf /mnt/system/etc/pf.ppp0.conf; do
+        rm -f "$f.new" "$f.carplay-stock.new"
+    done
+    rm -f "$LIB_DIR/librgd_wireless.so.new" "$JARS_DIR/wireless_resume.jar.new"
     rm -r "$WL_H/conf" 2>/dev/null
+    # Authentication files of the owner's, for a car without the chip.
+    rm -r "$WL_H/mfi" 2>/dev/null
     rm -f /mnt/app/root/si-wireless/smartphone_integrator /mnt/app/root/si-wireless/libsi_adapter.so \
           /mnt/app/root/si-wireless/wifi_visible 2>/dev/null
     rm -r /mnt/app/root/si-wireless 2>/dev/null
@@ -146,8 +164,12 @@ if [ -f /mnt/app/carplay_wireless ] || [ -f /mnt/app/carplay_wireless_off ]; the
     rm -r /mnt/persist/carplay/pairing 2>/dev/null
     say "removed: wireless CarPlay"
 fi
-rm -f "$LIB_DIR/librgd_wireless.so" "$JARS_DIR/wireless_resume.jar" "$JARS_DIR/touchpad_widget.jar" \
-      /mnt/app/carplay_wireless /mnt/app/carplay_wireless_off /mnt/app/carplay_bt_keep 2>/dev/null
+rm -f "$LIB_DIR/librgd_wireless.so" "$JARS_DIR/wireless_resume.jar" "$JARS_DIR/touchpad_widget.jar" 2>/dev/null
+if [ "$WL_LEFT" = "0" ]; then
+    rm -f /mnt/app/carplay_wireless /mnt/app/carplay_wireless_off /mnt/app/carplay_wireless_part \
+          /mnt/app/carplay_car_internet \
+          /mnt/persist/carplay/wifi_internet /mnt/app/carplay_bt_keep 2>/dev/null
+fi
 
 # ---------------------------------------------------------------- files
 # ---------------------------------------------------------------- route guidance
@@ -207,9 +229,9 @@ fi
 rm -f /mnt/app/rgd_disable /mnt/app/rgd_cluster_ctx /mnt/app/rgd_rgtype \
       /mnt/app/rgd_sport /mnt/app/rgd_hook.log /mnt/app/rgd_render.log \
       /mnt/app/rgd_render_hold /mnt/app/rgd_no_tel /mnt/app/rgd_eta_default /mnt/app/rgd_map_only /mnt/app/rgd_keep_bap_symbol /mnt/app/rgd_no_bap_symbol "$LIB_DIR/.rgd_render_hold_set" \
-      /mnt/app/rgd_no_arrow_fill /mnt/app/rgd_rearm /mnt/app/rgd_maps30 /mnt/app/pdc_log /mnt/app/rgd_tile_log \
+      /mnt/app/rgd_no_arrow_fill /mnt/app/rgd_hide_street /mnt/app/rgd_zoom_reverse /mnt/app/rgd_rearm /mnt/app/rgd_maps30 /mnt/app/pdc_log /mnt/app/rgd_tile_log \
       /mnt/app/rgd_hook.log.prev /mnt/app/carplay_hook.log /mnt/app/carplay_version \
-      /mnt/app/carplay_key_nav /mnt/app/carplay_key_media /mnt/app/carplay_key_radio /mnt/app/carplay_key_menu \
+      /mnt/app/carplay_key_nav /mnt/app/carplay_key_media /mnt/app/carplay_key_radio /mnt/app/carplay_key_menu /mnt/app/carplay_key_tel \
       /mnt/app/.mhi2_trace /mnt/app/.mhi2_trace_keep /mnt/app/.mhi2_trace_all 2>/dev/null
 
 # The CarPlay map in the cluster: its renderer, supervisor, shaders, its on
@@ -225,6 +247,7 @@ if [ -d "$LIB_DIR/altscreen_shaders" ]; then
 fi
 rm -f /mnt/app/altscreen_inject /mnt/app/altscreen_force /mnt/app/altscreen_cluster_off \
       /mnt/app/altscreen_card_left /mnt/app/altscreen_card_center /mnt/app/altscreen_card_right \
+      /mnt/app/altscreen_card_off /mnt/app/altscreen_size /mnt/app/altscreen_areas \
       /mnt/app/altscreen_no_cluster_night /mnt/app/carplay_cursor /mnt/app/carplay_tap_double /mnt/app/carplay_tap_single \
       /mnt/app/altscreen_render.log /mnt/app/altscreen_probe.log \
       /mnt/app/altscreen_sw /mnt/app/altscreen_url /mnt/app/altscreen_toggle_key 2>/dev/null
@@ -254,6 +277,12 @@ sleep 2
 sync
 
 say ""
+if [ "$WL_LEFT" = "1" ]; then
+    say "!! Wireless CarPlay is not fully removed, see \"could not restore\" above."
+    say "!! Everything else is.  Run this again to finish before you reboot."
+    say "This log: $LOG"
+    exit 1
+fi
 say "=== DONE - REBOOT to come up stock ==="
 say "The .orig backup is left in place on purpose; delete it yourself if you"
 say "want no trace: rm $CFG.orig"
