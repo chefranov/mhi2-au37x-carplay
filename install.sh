@@ -252,6 +252,14 @@ case "$TRAIN" in
         else
             say "HMI: /ifs/lsd.jxe is not P5089's (size $(fsize /ifs/lsd.jxe)) - parts made for P5089 only are left out"
         fi ;;
+    # Two builds are called P4203: MU 1168, known here by that name, and MU 0918,
+    # which is CN P1003's software - its btstack, smartphone_integrator and
+    # dio_manager but for the build stamps, its CarPlay classes (#143).
+    MHI2_ER_AU37[xX]_P4203*)
+        if [ "$(fsize /ifs/lsd.jxe)" = 60284926 ]; then
+            FW=MHI2_CN_AU37x_P1003
+            say "HMI: MU 0918's P4203, the same as CN P1003 - P1003's build of every part"
+        fi ;;
     # The same on the Q2: P5154 carries P5088's software file for file.
     MHI2_ER_AU276_P5154*)
         if [ "$(fsize /ifs/lsd.jxe)" = 60618295 ]; then
