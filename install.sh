@@ -683,8 +683,8 @@ for j in "$JARS_DIR"/*.jar "$JARS_DIR"/*.zip; do
     case "$n" in
         AppDevelopment.jar|DevelopmentStubEvo.jar|RemoteHMI-Libs-Ext.jar|diag.jar|\
         lang_data.zip|locale.zip|xEventRecorder.jar|xEventRecorderEvo.jar|\
-        xTcpKeyPanel.jar|xTcpLog.jar)
-            ;;  # stock
+        xTcpKeyPanel.jar|xTcpLog.jar|de.awtce.jpstr.jar)
+            ;;  # stock; the last one is in Japanese firmware (#126)
         dpad_hook.jar|coverart_hook.jar|rgd_hook.jar|pdc_hook.jar|vehdata_hook.jar|cursor_hook.jar|\
         touchpad_widget.jar|wireless_resume.jar)
             ;;  # this project

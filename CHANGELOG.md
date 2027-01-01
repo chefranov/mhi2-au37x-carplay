@@ -3,6 +3,14 @@
 Each release is on the [Releases](https://github.com/chefranov/mhi2-au37x-carplay/releases)
 page, with a ready-made SD card archive.
 
+## Unreleased
+
+- **A3 from Japan, `MHI2_JP_AU37x_P0902`** (#126): the installer knows the stock
+  `de.awtce.jpstr.jar` of Japanese firmware and no longer stops on it. v1.2.16 needs an empty
+  `IGNORE_CONFLICTS` file there. The cluster map, route guidance and cover art are confirmed on
+  a car with v1.2.16; wireless CarPlay, the touchpad cursor and the parking popup are not
+  available on this firmware yet.
+
 ## v1.2.16 — 2027-01-01
 
 **Firmware**
