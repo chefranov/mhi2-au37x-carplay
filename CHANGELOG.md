@@ -11,8 +11,8 @@ page, with a ready-made SD card archive.
   a car with v1.2.16; wireless CarPlay, the touchpad cursor and the parking popup are not
   available on this firmware yet.
 - **A3 `P4203` with MU 0918** (#143): this build has the software of CN `P1003`. The installer
-  recognises it and uses the matching files for wireless CarPlay and the parking popup. Not
-  tried on a car yet. Nothing changes for `P4203` with MU 1168.
+  recognises it and uses the matching files for wireless CarPlay and the parking popup.
+  Wireless CarPlay is confirmed on a car. Nothing changes for `P4203` with MU 1168.
 
 ## v1.2.16 — 2027-01-01
 
